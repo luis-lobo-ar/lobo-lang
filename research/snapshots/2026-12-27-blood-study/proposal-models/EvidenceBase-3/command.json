@@ -1,0 +1,23 @@
+{
+  "command": [
+    "java",
+    "-XX:ActiveProcessorCount=1",
+    "-Xmx256m",
+    "-cp",
+    "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261227",
+    "-config",
+    "run.cfg",
+    "-metadir",
+    "/tmp/lobo-proposal-tlc-ui_o_yuk",
+    "EvidenceBase"
+  ],
+  "exit_code": 12,
+  "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 22 and seed 20261227 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 23791] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/proposal-models-final/EvidenceBase-3/EvidenceBase.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module EvidenceBase\nStarting... (2026-12-27 17:27:30)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 16 distinct states generated at 2026-12-27 17:27:30.\nError: Invariant RequestBound is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ environment = 0\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"query\"\n/\\ receiptBase = 99\n/\\ accepted = FALSE\n/\\ base = 1\n/\\ branch = 1\n/\\ subject = \"B\"\n\nState 2: <Resolve line 13, col 12 to line 19, col 79 of module EvidenceBase>\n/\\ environment = 0\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"resolved\"\n/\\ receiptBase = 0\n/\\ accepted = TRUE\n/\\ base = 1\n/\\ branch = 1\n/\\ subject = \"B\"\n\n37 states generated, 37 distinct states found, 23 states left on queue.\nThe depth of the complete state graph search is 2.\nThe average outdegree of the complete state graph is 2 (minimum is 1, the maximum 2 and the 95th percentile is 2).\nFinished in 00s at (2026-12-27 17:27:30)\n",
+  "stderr": "",
+  "seconds": 0.7902499849442393
+}

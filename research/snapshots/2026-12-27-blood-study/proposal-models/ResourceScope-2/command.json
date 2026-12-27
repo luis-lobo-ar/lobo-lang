@@ -1,0 +1,23 @@
+{
+  "command": [
+    "java",
+    "-XX:ActiveProcessorCount=1",
+    "-Xmx256m",
+    "-cp",
+    "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261227",
+    "-config",
+    "run.cfg",
+    "-metadir",
+    "/tmp/lobo-proposal-tlc-hbwkezgr",
+    "ResourceScope"
+  ],
+  "exit_code": 12,
+  "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 30 and seed 20261227 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 23232] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/proposal-models-final/ResourceScope-2/ResourceScope.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nParsing file /tmp/TLC.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module ResourceScope\nStarting... (2026-12-27 17:27:23)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nFinished computing initial states: 1 distinct state generated at 2026-12-27 17:27:23.\nError: Invariant Lifo is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ pending = <<>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 0\n/\\ phase = \"acquire\"\n\nState 2: <Acquire line 8, col 12 to line 11, col 66 of module ResourceScope>\n/\\ pending = <<1>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 1\n/\\ phase = \"acquire\"\n\nState 3: <Acquire line 8, col 12 to line 11, col 66 of module ResourceScope>\n/\\ pending = <<2, 1>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 2\n/\\ phase = \"acquire\"\n\nState 4: <Body line 15, col 9 to line 19, col 67 of module ResourceScope>\n/\\ pending = <<2, 1>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 2\n/\\ phase = \"unwind\"\n\nState 5: <Close line 20, col 10 to line 27, col 41 of module ResourceScope>\n/\\ pending = <<2>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<1>>\n/\\ acquired = 2\n/\\ phase = \"unwind\"\n\n11 states generated, 11 distinct states found, 3 states left on queue.\nThe depth of the complete state graph search is 5.\nThe average outdegree of the complete state graph is 2 (minimum is 0, the maximum 2 and the 95th percentile is 2).\nFinished in 00s at (2026-12-27 17:27:23)\n",
+  "stderr": "",
+  "seconds": 0.7915799361653626
+}

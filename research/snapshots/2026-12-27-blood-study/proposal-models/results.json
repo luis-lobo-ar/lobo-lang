@@ -1,0 +1,365 @@
+{
+  "tlc_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+  "results": [
+    {
+      "model": "ResourceScope",
+      "mode": 0,
+      "expected_invariant": null,
+      "as_expected": true,
+      "exit_code": 0,
+      "seconds": 0.8834880900103599,
+      "states": [
+        "27 states generated, 25 distinct states found, 0 states left on queue.",
+        "27 states generated, 25 distinct states found, 0 states left on queue."
+      ]
+    },
+    {
+      "model": "ResourceScope",
+      "mode": 1,
+      "expected_invariant": "ExitDrained",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.7926120560150594,
+      "states": [
+        "8 states generated, 8 distinct states found, 3 states left on queue."
+      ]
+    },
+    {
+      "model": "ResourceScope",
+      "mode": 2,
+      "expected_invariant": "Lifo",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.7915799361653626,
+      "states": [
+        "11 states generated, 11 distinct states found, 3 states left on queue."
+      ]
+    },
+    {
+      "model": "ProviderAuthority",
+      "mode": 0,
+      "expected_invariant": null,
+      "as_expected": true,
+      "exit_code": 0,
+      "seconds": 0.8818133668974042,
+      "states": [
+        "384 states generated, 384 distinct states found, 0 states left on queue.",
+        "384 states generated, 384 distinct states found, 0 states left on queue."
+      ]
+    },
+    {
+      "model": "ProviderAuthority",
+      "mode": 1,
+      "expected_invariant": "NoMint",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.7872037831693888,
+      "states": [
+        "137 states generated, 137 distinct states found, 127 states left on queue."
+      ]
+    },
+    {
+      "model": "ProviderAuthority",
+      "mode": 2,
+      "expected_invariant": "DeclaredNativeCalls",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.8369810418225825,
+      "states": [
+        "297 states generated, 297 distinct states found, 127 states left on queue."
+      ]
+    },
+    {
+      "model": "ProviderAuthority",
+      "mode": 3,
+      "expected_invariant": "PositiveService",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.8357170878443867,
+      "states": [
+        "299 states generated, 299 distinct states found, 127 states left on queue."
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 0,
+      "expected_invariant": null,
+      "as_expected": true,
+      "exit_code": 0,
+      "seconds": 0.8225796269252896,
+      "states": [
+        "80 states generated, 72 distinct states found, 0 states left on queue.",
+        "80 states generated, 72 distinct states found, 0 states left on queue."
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 1,
+      "expected_invariant": "ValidFootprint",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.7913745681289583,
+      "states": [
+        "33 states generated, 33 distinct states found, 23 states left on queue."
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 2,
+      "expected_invariant": "ValidFootprint",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.7937139419373125,
+      "states": [
+        "22 states generated, 22 distinct states found, 18 states left on queue."
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 3,
+      "expected_invariant": "RequestBound",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.7902499849442393,
+      "states": [
+        "37 states generated, 37 distinct states found, 23 states left on queue."
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 4,
+      "expected_invariant": "PositiveReuse",
+      "as_expected": true,
+      "exit_code": 12,
+      "seconds": 0.7774127349257469,
+      "states": [
+        "18 states generated, 18 distinct states found, 16 states left on queue."
+      ]
+    }
+  ],
+  "claim": "Bounded abstract proposal safety/liveness and negative-control traces; no implementation refinement or general proof.",
+  "counterexamples": [
+    {
+      "model": "ResourceScope",
+      "mode": 0,
+      "expected_invariant": null,
+      "states": []
+    },
+    {
+      "model": "ResourceScope",
+      "mode": 1,
+      "expected_invariant": "ExitDrained",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ pending = <<>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 0\n/\\ phase = \"acquire\""
+        },
+        {
+          "index": 2,
+          "action": "Acquire line 8, col 12 to line 11, col 66 of module ResourceScope",
+          "state": "/\\ pending = <<1>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 1\n/\\ phase = \"acquire\""
+        },
+        {
+          "index": 3,
+          "action": "Acquire line 8, col 12 to line 11, col 66 of module ResourceScope",
+          "state": "/\\ pending = <<2, 1>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 2\n/\\ phase = \"acquire\""
+        },
+        {
+          "index": 4,
+          "action": "Body line 15, col 9 to line 19, col 67 of module ResourceScope",
+          "state": "/\\ pending = <<2, 1>>\n/\\ result = \"body-error\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 2\n/\\ phase = \"done\""
+        }
+      ]
+    },
+    {
+      "model": "ResourceScope",
+      "mode": 2,
+      "expected_invariant": "Lifo",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ pending = <<>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 0\n/\\ phase = \"acquire\""
+        },
+        {
+          "index": 2,
+          "action": "Acquire line 8, col 12 to line 11, col 66 of module ResourceScope",
+          "state": "/\\ pending = <<1>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 1\n/\\ phase = \"acquire\""
+        },
+        {
+          "index": 3,
+          "action": "Acquire line 8, col 12 to line 11, col 66 of module ResourceScope",
+          "state": "/\\ pending = <<2, 1>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 2\n/\\ phase = \"acquire\""
+        },
+        {
+          "index": 4,
+          "action": "Body line 15, col 9 to line 19, col 67 of module ResourceScope",
+          "state": "/\\ pending = <<2, 1>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<>>\n/\\ acquired = 2\n/\\ phase = \"unwind\""
+        },
+        {
+          "index": 5,
+          "action": "Close line 20, col 10 to line 27, col 41 of module ResourceScope",
+          "state": "/\\ pending = <<2>>\n/\\ result = \"ok\"\n/\\ closedErrors = <<>>\n/\\ attempted = <<1>>\n/\\ acquired = 2\n/\\ phase = \"unwind\""
+        }
+      ]
+    },
+    {
+      "model": "ProviderAuthority",
+      "mode": 0,
+      "expected_invariant": null,
+      "states": []
+    },
+    {
+      "model": "ProviderAuthority",
+      "mode": 1,
+      "expected_invariant": "NoMint",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ root = {}\n/\\ declared = {}\n/\\ action = \"clock\"\n/\\ osCalls = {}\n/\\ phase = \"bind\"\n/\\ admitted = FALSE\n/\\ grant = {}\n/\\ requested = {\"clock\"}"
+        },
+        {
+          "index": 2,
+          "action": "Bind line 11, col 9 to line 14, col 77 of module ProviderAuthority",
+          "state": "/\\ root = {}\n/\\ declared = {}\n/\\ action = \"clock\"\n/\\ osCalls = {}\n/\\ phase = \"call\"\n/\\ admitted = FALSE\n/\\ grant = {\"clock\"}\n/\\ requested = {\"clock\"}"
+        }
+      ]
+    },
+    {
+      "model": "ProviderAuthority",
+      "mode": 2,
+      "expected_invariant": "DeclaredNativeCalls",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ root = {\"clock\"}\n/\\ declared = {}\n/\\ action = \"clock\"\n/\\ osCalls = {}\n/\\ phase = \"bind\"\n/\\ admitted = FALSE\n/\\ grant = {}\n/\\ requested = {\"clock\"}"
+        },
+        {
+          "index": 2,
+          "action": "Bind line 11, col 9 to line 14, col 77 of module ProviderAuthority",
+          "state": "/\\ root = {\"clock\"}\n/\\ declared = {}\n/\\ action = \"clock\"\n/\\ osCalls = {}\n/\\ phase = \"call\"\n/\\ admitted = FALSE\n/\\ grant = {\"clock\"}\n/\\ requested = {\"clock\"}"
+        },
+        {
+          "index": 3,
+          "action": "Call line 15, col 9 to line 18, col 65 of module ProviderAuthority",
+          "state": "/\\ root = {\"clock\"}\n/\\ declared = {}\n/\\ action = \"clock\"\n/\\ osCalls = {\"clock\"}\n/\\ phase = \"done\"\n/\\ admitted = TRUE\n/\\ grant = {\"clock\"}\n/\\ requested = {\"clock\"}"
+        }
+      ]
+    },
+    {
+      "model": "ProviderAuthority",
+      "mode": 3,
+      "expected_invariant": "PositiveService",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ root = {\"clock\"}\n/\\ declared = {\"clock\"}\n/\\ action = \"clock\"\n/\\ osCalls = {}\n/\\ phase = \"bind\"\n/\\ admitted = FALSE\n/\\ grant = {}\n/\\ requested = {\"clock\"}"
+        },
+        {
+          "index": 2,
+          "action": "Bind line 11, col 9 to line 14, col 77 of module ProviderAuthority",
+          "state": "/\\ root = {\"clock\"}\n/\\ declared = {\"clock\"}\n/\\ action = \"clock\"\n/\\ osCalls = {}\n/\\ phase = \"call\"\n/\\ admitted = FALSE\n/\\ grant = {\"clock\"}\n/\\ requested = {\"clock\"}"
+        },
+        {
+          "index": 3,
+          "action": "Call line 15, col 9 to line 18, col 65 of module ProviderAuthority",
+          "state": "/\\ root = {\"clock\"}\n/\\ declared = {\"clock\"}\n/\\ action = \"clock\"\n/\\ osCalls = {}\n/\\ phase = \"done\"\n/\\ admitted = FALSE\n/\\ grant = {\"clock\"}\n/\\ requested = {\"clock\"}"
+        }
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 0,
+      "expected_invariant": null,
+      "states": []
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 1,
+      "expected_invariant": "ValidFootprint",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ environment = 0\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"query\"\n/\\ receiptBase = 99\n/\\ accepted = FALSE\n/\\ base = 1\n/\\ branch = 1\n/\\ subject = \"A\""
+        },
+        {
+          "index": 2,
+          "action": "Resolve line 13, col 12 to line 19, col 79 of module EvidenceBase",
+          "state": "/\\ environment = 0\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"resolved\"\n/\\ receiptBase = 1\n/\\ accepted = TRUE\n/\\ base = 1\n/\\ branch = 1\n/\\ subject = \"A\""
+        }
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 2,
+      "expected_invariant": "ValidFootprint",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ environment = 1\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"query\"\n/\\ receiptBase = 99\n/\\ accepted = FALSE\n/\\ base = 0\n/\\ branch = 0\n/\\ subject = \"A\""
+        },
+        {
+          "index": 2,
+          "action": "Resolve line 13, col 12 to line 19, col 79 of module EvidenceBase",
+          "state": "/\\ environment = 1\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"resolved\"\n/\\ receiptBase = 0\n/\\ accepted = TRUE\n/\\ base = 0\n/\\ branch = 0\n/\\ subject = \"A\""
+        }
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 3,
+      "expected_invariant": "RequestBound",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ environment = 0\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"query\"\n/\\ receiptBase = 99\n/\\ accepted = FALSE\n/\\ base = 1\n/\\ branch = 1\n/\\ subject = \"B\""
+        },
+        {
+          "index": 2,
+          "action": "Resolve line 13, col 12 to line 19, col 79 of module EvidenceBase",
+          "state": "/\\ environment = 0\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"resolved\"\n/\\ receiptBase = 0\n/\\ accepted = TRUE\n/\\ base = 1\n/\\ branch = 1\n/\\ subject = \"B\""
+        }
+      ]
+    },
+    {
+      "model": "EvidenceBase",
+      "mode": 4,
+      "expected_invariant": "PositiveReuse",
+      "states": [
+        {
+          "index": 1,
+          "action": "Initial predicate",
+          "state": "/\\ environment = 0\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"query\"\n/\\ receiptBase = 99\n/\\ accepted = FALSE\n/\\ base = 0\n/\\ branch = 0\n/\\ subject = \"A\""
+        },
+        {
+          "index": 2,
+          "action": "Resolve line 13, col 12 to line 19, col 79 of module EvidenceBase",
+          "state": "/\\ environment = 0\n/\\ published = FALSE\n/\\ actionful = FALSE\n/\\ phase = \"resolved\"\n/\\ receiptBase = 0\n/\\ accepted = FALSE\n/\\ base = 0\n/\\ branch = 0\n/\\ subject = \"A\""
+        }
+      ]
+    }
+  ],
+  "model_hashes": {
+    "check.py": "bbece0d85841d1e8a9a050e36efc5f2e7a1c073b6cf425570a6dc4e61773ecf3",
+    "ResourceScope.tla": "0eece0b2e467e2bbfb805da578451db16273fd3a72d8aabcb2950ee4aefd46fe",
+    "EvidenceBase.tla": "7d2a4cf7875bfb92487a54607dfd781540e5213ce4a0db4659e36463d57b2a39",
+    "ProviderAuthority.tla": "bb042b14eea77dd5618e83c4ab715951f9e30b6a060ddeacb8185c110b0eb15e"
+  },
+  "authoring_failures": [
+    {
+      "attempt": "proposal-models-attempt-1",
+      "cause": "Mixed integer/string result tags triggered TLC RuntimeException; not accepted as verification; changed all close result tags to strings."
+    },
+    {
+      "attempt": "proposal-models",
+      "cause": "Missing parentheses made branch=base a Publish action guard rather than a false conflict result. TLC found a stale-branch resolved-state liveness failure. Corrected assignment; retained termination property."
+    }
+  ]
+}

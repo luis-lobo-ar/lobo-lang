@@ -1,0 +1,23 @@
+{
+  "command": [
+    "java",
+    "-XX:ActiveProcessorCount=1",
+    "-Xmx256m",
+    "-cp",
+    "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261227",
+    "-config",
+    "run.cfg",
+    "-metadir",
+    "/tmp/lobo-proposal-tlc-d0k26eyx",
+    "EvidenceBase"
+  ],
+  "exit_code": 0,
+  "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 58 and seed 20261227 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 23615] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/proposal-models-final/EvidenceBase-0/EvidenceBase.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module EvidenceBase\nStarting... (2026-12-27 17:27:28)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nFinished computing initial states: 16 distinct states generated at 2026-12-27 17:27:28.\nProgress(4) at 2026-12-27 17:27:28: 80 states generated, 72 distinct states found, 0 states left on queue.\nChecking temporal properties for the complete state space with 72 total distinct states at (2026-12-27 17:27:28)\nFinished checking temporal properties in 00s at 2026-12-27 17:27:28\nModel checking completed. No error has been found.\n  Estimates of the probability that TLC did not check all reachable states\n  because two distinct states had the same fingerprint:\n  calculated (optimistic):  val = 3.1E-17\n80 states generated, 72 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 4.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 2 and the 95th percentile is 2).\nFinished in 00s at (2026-12-27 17:27:28)\n",
+  "stderr": "",
+  "seconds": 0.8225796269252896
+}

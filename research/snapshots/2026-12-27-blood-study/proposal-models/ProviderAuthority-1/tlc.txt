@@ -1,0 +1,50 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Warning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the "-XX:+UseParallelGC" property.
+(Use the -nowarning option to disable this warning.)
+Running breadth-first search Model-Checking with fp 37 and seed 20261227 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 23396] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/proposal-models-final/ProviderAuthority-1/ProviderAuthority.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module ProviderAuthority
+Starting... (2026-12-27 17:27:25)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Computed 2 initial states...
+Computed 4 initial states...
+Computed 8 initial states...
+Computed 16 initial states...
+Computed 32 initial states...
+Computed 64 initial states...
+Finished computing initial states: 128 distinct states generated at 2026-12-27 17:27:25.
+Error: Invariant NoMint is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ root = {}
+/\ declared = {}
+/\ action = "clock"
+/\ osCalls = {}
+/\ phase = "bind"
+/\ admitted = FALSE
+/\ grant = {}
+/\ requested = {"clock"}
+
+State 2: <Bind line 11, col 9 to line 14, col 77 of module ProviderAuthority>
+/\ root = {}
+/\ declared = {}
+/\ action = "clock"
+/\ osCalls = {}
+/\ phase = "call"
+/\ admitted = FALSE
+/\ grant = {"clock"}
+/\ requested = {"clock"}
+
+137 states generated, 137 distinct states found, 127 states left on queue.
+The depth of the complete state graph search is 2.
+The average outdegree of the complete state graph is 1 (minimum is 1, the maximum 1 and the 95th percentile is 1).
+Finished in 00s at (2026-12-27 17:27:25)
