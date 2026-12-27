@@ -1,0 +1,225 @@
+{
+  "format": "lobo-blood-comparison/1",
+  "reviewed_on_utc": "2026-12-27",
+  "initial_observation_utc": "2026-12-27T22:42:27Z",
+  "review_kind": "Documentation and selected-source artifact comparison, not a benchmark or compiler/security audit",
+  "blood": {
+    "repository": "https://github.com/anomalyco/blood",
+    "branch_at_retrieval": "dev",
+    "commit": "fbdba9430def73bc6dbebe93411939c080f4e462",
+    "commit_metadata": {
+      "sha": "fbdba9430def73bc6dbebe93411939c080f4e462",
+      "committed_at": "2026-12-27T22:29:34Z",
+      "message": "test(syntax): assert skipped inner, prop, and member bodies (#9597)"
+    },
+    "source_files": [
+      {
+        "path": "README.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/README.md",
+        "sha256": "53c090d0a4761d9d4f4baa1c221ef37db48cbd7aefb810317af6e7c843dd3998",
+        "bytes": 9949,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "compiler/README.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/compiler/README.md",
+        "sha256": "d37a9035686609db9e24e6ed1604280501a82a58ac4c3637d4dda2b7f864a0b4",
+        "bytes": 1165,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "docs/compiler-workflow.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/docs/compiler-workflow.md",
+        "sha256": "e9f66254b2bbc57de086991969a54f838a8b4395547d2abe2b4e1a822e96d68e",
+        "bytes": 7472,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "docs/guide/README.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/docs/guide/README.md",
+        "sha256": "dada03239bebf0f9fda8df673c38280033daf0cc0f33d2af21978af154ea447e",
+        "bytes": 2427,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "docs/guide/language.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/docs/guide/language.md",
+        "sha256": "4744d0b3f3c234043ff0d82928a422f3fd39b74c4587081ee13d8db8a90c8209",
+        "bytes": 4698,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "docs/guide/effects.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/docs/guide/effects.md",
+        "sha256": "0bcaacc9664c4869d945b8e43c764ea68d2efba84a0ddbc6914394f921c9e88d",
+        "bytes": 4599,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "docs/guide/testing.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/docs/guide/testing.md",
+        "sha256": "e5c3d55c1649b2e7616e4250c910eb8cdca23e2b69b0014de7383ea6c4ed6e21",
+        "bytes": 3895,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "docs/guide/ownership.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/docs/guide/ownership.md",
+        "sha256": "458eefc66e524381190ab512365c98305c05ffe6300e8e0014216ebbf899bffc",
+        "bytes": 3996,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "docs/guide/packages.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/docs/guide/packages.md",
+        "sha256": "012f4563900b50e2ef9d36c04fdfa8a883af5769ad28a0b69d2f76a9bc0cbe46",
+        "bytes": 8475,
+        "review_scope": "Documentation read; no executable validation"
+      },
+      {
+        "path": "skills/blood/SKILL.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/skills/blood/SKILL.md",
+        "sha256": "229b422e4c19981d71ca5089f0a2f88c01ab3bedc91f214568ad218232958de5",
+        "bytes": 17873,
+        "review_scope": "Language/API/lookup/tool workflow and installation instructions read as data; no instructions executed"
+      },
+      {
+        "path": "compiler/store_v2/model.blood",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/compiler/store_v2/model.blood",
+        "sha256": "25532e650eaaad6b173eb65976e030c198466bcc9cb476aa977768d0a1ac499b",
+        "bytes": 23310,
+        "review_scope": "Selected indexes, definitions, workspace-image and identity mappings; not a complete store audit"
+      },
+      {
+        "path": "compiler/store_v2/history.blood",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/compiler/store_v2/history.blood",
+        "sha256": "46c3ae5663519b619db1d74ca8a41bcbb1f098a95dadd8b8c3201695bd9eea48",
+        "bytes": 21769,
+        "review_scope": "Selected snapshot/parent/publication/history replay code; not a correctness audit"
+      },
+      {
+        "path": "compiler/drive/scalpel_cli.blood",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/compiler/drive/scalpel_cli.blood",
+        "sha256": "e887ec75f5137fe553794723886fcd0797d8e26aca4e7742b7e3dd372e151cf6",
+        "bytes": 36562,
+        "review_scope": "Selected agent-environment and output-mode handling"
+      },
+      {
+        "path": ".github/SECURITY.md",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/.github/SECURITY.md",
+        "sha256": "9c8a5da0d85a878b8cfb977b933db4ca2cb6f04e9c817aa002ea8fb7e566f95b",
+        "bytes": 4006,
+        "review_scope": "Published safety boundaries and known limitations; no cryptographic implementation or vulnerability analysis"
+      },
+      {
+        "path": "LICENSE",
+        "url": "https://raw.githubusercontent.com/anomalyco/blood/fbdba9430def73bc6dbebe93411939c080f4e462/LICENSE",
+        "sha256": "b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021",
+        "bytes": 1064,
+        "review_scope": "License metadata only"
+      }
+    ],
+    "source_cache": "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-comparison-20261227/sources",
+    "license": "MIT per pinned LICENSE; original sources retained locally, not reproduced in this report",
+    "repository_owner": "anomalyco"
+  },
+  "lobo": {
+    "commit": "525887355ce34d5ef9b4b3e7049f4527ed051f8e",
+    "compiler_extension": "1.11.2",
+    "language": "Core1.11",
+    "sources": [
+      {
+        "path": "README.md",
+        "sha256": "ad2e5f1d96e13509ed67b34588e5ffb1cd3c5087016554989a5638236073fc3c"
+      },
+      {
+        "path": "VISION.md",
+        "sha256": "555e3f073a6c6c2429adc83140e702245ca8aa5eacafcd2da29e844489570955"
+      },
+      {
+        "path": "docs/architecture.md",
+        "sha256": "1fe255df7bb2377abdddac14013cfa72d519f8a21b608da824bb28491098c933"
+      },
+      {
+        "path": "docs/state-and-context.md",
+        "sha256": "718528849fa9dd07b35f0b18684a1b11618e6d47f01f2a0a6363c7b1039b5b96"
+      },
+      {
+        "path": "docs/testing-and-tdd.md",
+        "sha256": "814bbb62437f1aff3d047b79cc6404af7bc5234dc5126db12ec930d74d69f072"
+      },
+      {
+        "path": "spec/agent-testing-v0.1.md",
+        "sha256": "dc9c1fb4b7f3aca5cc70a2cb844139190ec16218ee3ddb7759653f2d0fc4ab0e"
+      },
+      {
+        "path": "spec/core-v1.0.md",
+        "sha256": "8dbc2ca888f49b84125a8faedf39160bb1eab27e0f25b336b1ef8f87f14f3b2b"
+      },
+      {
+        "path": "spec/core-v1.11.md",
+        "sha256": "d13c38830326c983d336c83ab4a398867bd17858ade3c5f8ecc6d088359182aa"
+      },
+      {
+        "path": "spec/native-v0.1.md",
+        "sha256": "befed14019840eea1988bf6ff982d531df105bb0d1b057e765e820ed72cdc0b6"
+      },
+      {
+        "path": "spec/native-interface-v0.1.md",
+        "sha256": "fc98302a3a5e50c8a87079231b9311954e8351383ba872e4223385ff1770934e"
+      },
+      {
+        "path": "research/v3-skill-study-2026-11-26.md",
+        "sha256": "a5e6544c89355b70f1fa56ffd61e679a81511a0f4b066aeb4bc139fe884f775c"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "claim": "Blood has a broader documented implemented language/toolchain/ecosystem at this snapshot",
+      "status": "comparative assessment from docs and selected implementation, not execution proof"
+    },
+    {
+      "claim": "Blood has a persistent store/query implementation with definition IDs and version history",
+      "status": "documented and selected-source confirmed; external semantic-edit protocol completeness not established"
+    },
+    {
+      "claim": "Lobo already implements selective pure-check reuse and replay in a bounded explicit-base verification session",
+      "status": "local specification/implementation checkpoint; broader workspace remains planned"
+    },
+    {
+      "claim": "Blood incremental tooling and provider substitution are relevant to the observed Lobo feedback/budget problem",
+      "status": "hypothesis; no causal benefit or agent comparison measured"
+    },
+    {
+      "claim": "Blood README gives about0.2s for one incremental check and a compressed-WASM advantage over a specific Rust version",
+      "status": "author reported only; no Lobo baseline, no independent replication"
+    },
+    {
+      "claim": "No head-to-head runtime, compiler-speed, memory, token or software-construction advantage is established",
+      "status": "scope boundary"
+    }
+  ],
+  "executions": {
+    "blood_installed": false,
+    "blood_built": false,
+    "blood_test_suite_run": false,
+    "new_agent_trials": 0,
+    "new_performance_benchmarks": 0,
+    "compiler_or_language_changes": false
+  },
+  "limitations": [
+    "Current-artifact comparison does not establish chronological invention priority",
+    "Third-party docs can differ from implemented behavior; source presence is not correctness/completeness proof",
+    "No full ownership checker, cache invalidation, security or production-readiness audit",
+    "Different warm/cold caches, VM/native engines and workload sizes forbid a speed ranking from quoted numbers",
+    "No new claim of Lobo agent-productivity benefit; earlier negative/inconclusive results retained",
+    "No product/skill/library/editor changes or permission for follow-up trials inferred"
+  ],
+  "access_notes": [
+    "GitHub rendered pages were supplemented by raw sources pinned to one commit.",
+    "Guessed docs/architecture.md and docs/cli.md URLs were unavailable; the actual tree, compiler/README.md and docs/compiler-workflow.md supplied the relevant structure. No feature-absence inference is made from those guessed paths.",
+    "A guessed local docs/agent-test-workflow.md path was absent; spec/agent-testing-v0.1.md and docs/testing-and-tdd.md supplied the implemented prototype contract.",
+    "The available UTC clock supplied the observation date; no unsupported client-local date is asserted."
+  ]
+}

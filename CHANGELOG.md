@@ -1179,3 +1179,14 @@ final whole-repository checks and version 1.0 remain pending. The running eviden
   pinned312-pass compiler receipt honestly. Append paperlocal-048, preserving47prior objects/177pins.
   Product, libraries, editor, old skills/cards/studies unchanged. No post-outcome edits or extra trials.
   See [the report](research/v3-skill-study-2026-11-26.md); artifact dates retain the26th study-start tag.
+
+## 2026-12-27 — Blood comparative artifact review (decision0074)
+
+- Compare frozen Lobo with Blood revisionfbdba9430def73bc6dbebe93411939c080f4e462 using15 pinned primary
+  files and selected store/output implementations. Record the broader implemented Blood toolchain,
+  service-based testing and semantic-store overlap; retain Lobo's implemented selective test-session
+  prototype and distinguish its planned full workspace.
+- Add the software artifact to related work/source catalog and preserve all prior paper evidence.
+  Source reading establishes neither runtime/token superiority nor production correctness. No Blood
+  installation, compiler execution, performance benchmark or new agent trial. Product and skills unchanged.
+- See [the comparison](research/blood-comparison-2026-12-27.md); paper local-049 records sources and limits.

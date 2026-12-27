@@ -5,6 +5,13 @@ Use the GitHub account luis-lobo-ar for this repository. Commit author and commi
 active gh account may belong to another project. Keep user-facing examples on the lobo CLI. Cargo commands
 belong in compiler build/test instructions. Preserve frozen research documents and fixtures.
 
+Decision0074 records a pinned Blood comparison on2026-12-27 UTC. Read
+research/blood-comparison-2026-12-27.md before novelty/feature claims: Blood has a broader documented
+implemented toolchain and semantic-store overlap; Lobo's full workspace remains proposed, while its
+selective test-session prototype exists. This is source/documentation review only, not a speed/token
+comparison, install, new agent trial or permission for product evolution. Preserve local-049 and all
+48 earlier entries/186pins. Keep compiler/libs/editor/skills/old studies frozen.
+
 Decision0073 is complete2026-11-27:20 harder app-change attempts, five arms at identical Luna/high
 120s/16commands/6checks. All20 time out: every arm0/4 primary, v2/fullv3 each1/4 passing candidates,
 isolated additions0/4.12sources unchanged,3compilefailures;610/700 planned scenarios execute,256pass.

@@ -331,3 +331,18 @@ not evidence of Lobo performance. Primary publisher abstract/metadata review. Ke
 repositories and languages. It motivates repository-level comprehension tasks, while showing why
 function localization is narrower than full behavioral understanding. Primary abstract/metadata
 review. Key: `liu2024repoqa`.
+
+### Blood, Anomaly, software artifact reviewed 2026-12-27 UTC
+
+[Blood at the reviewed revision](https://github.com/anomalyco/blood/tree/fbdba9430def73bc6dbebe93411939c080f4e462)
+is close related work: a native/WASM language with a self-hosted compiler, persistent store/query
+implementation, agent-oriented lookup/output, service substitution and integrated test tools. This overlaps
+with the original Lobo thesis; the full Lobo workspace remains design, while its explicit-base native
+verification-session prototype is implemented. The comparison must include both current implementations.
+
+[The source-level comparison](blood-comparison-2026-12-27.md) and
+[pinned source manifest](blood-comparison-2026-12-27.json) distinguish inspected source, published claims
+and unmeasured hypotheses. No installation, compiler execution, independent audit, agent trial or speed/token
+comparison was performed. Documented pre-alpha ownership gaps, FFI authority boundaries and VM/native test
+choices limit guarantees. Author-reported performance is not a Lobo baseline. Chronological invention
+priority and peer review are not established. Catalog key: `anomalyco2026blood`.

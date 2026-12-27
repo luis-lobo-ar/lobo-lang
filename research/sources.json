@@ -65,6 +65,22 @@
     {"key":"allan2026vera","title":"Vera: a programming language designed for LLMs to write","authors":["Allan, Alasdair"],"year":"2026","url":"https://github.com/aallan/vera/tree/f6d45a787ba66912fe6604089d3e977cefd26031","category":"agent_language","priority":"essential","status":"Author software artifact; peer review not established","review":"Pinned author README: language mechanisms, verification tiers, implementation caveats and citation; no compiler execution or independent audit","commit":"f6d45a787ba66912fe6604089d3e977cefd26031","artifact_url":"https://raw.githubusercontent.com/aallan/vera/f6d45a787ba66912fe6604089d3e977cefd26031/README.md","artifact_sha256":"44d0f1b92b16dd06286e5ab08e3386fdf838e266aa88a2e585b8771ca33062b6","cache_file":"vera-README.md"},
     {"key":"allan2026verabench","title":"VeraBench: a benchmark suite for LLM code generation in Vera","authors":["Allan, Alasdair"],"year":"2026","url":"https://github.com/aallan/vera-bench/tree/c33fe27d49ce15fa71db324347dbbde348c53c7c","category":"language_quality_comparison","priority":"essential","status":"Author software artifact and self-reported evaluation; peer review not established","review":"Pinned author README: full-spec versus NL modes, headline table, saturation, grading caveat, weak-contract counterexamples, T1-T4 comparison guidance and raw-evidence availability","commit":"c33fe27d49ce15fa71db324347dbbde348c53c7c","artifact_url":"https://raw.githubusercontent.com/aallan/vera-bench/c33fe27d49ce15fa71db324347dbbde348c53c7c/README.md","artifact_sha256":"a8212a67170f357fe7785ed25d1dcb2f5113b54b167038b19bad96781490c925","cache_file":"vera-bench-README.md"}
   ],
+  "software_artifacts": [
+    {
+      "key": "anomalyco2026blood",
+      "title": "Blood language and agent-facing development toolchain",
+      "organization": "anomalyco (repository owner)",
+      "url": "https://github.com/anomalyco/blood/tree/fbdba9430def73bc6dbebe93411939c080f4e462",
+      "commit": "fbdba9430def73bc6dbebe93411939c080f4e462",
+      "accessed_utc": "2026-12-27",
+      "category": "agent_development_language_and_semantic_toolchain",
+      "priority": "essential",
+      "status": "Software artifact; peer review and chronological priority not established",
+      "review": "Pinned documentation and selected store/query/output source. No installation, executable validation, performance benchmark or agent trial. See detailed source hashes and limitations.",
+      "source_manifest": "research/blood-comparison-2026-12-27.json",
+      "comparison": "research/blood-comparison-2026-12-27.md"
+    }
+  ],
   "access_notes": [
     "Search results and aggregators are discovery leads, not evidence for numerical claims.",
     "Direct ACM DOI fetch returned HTTP 403; author/arXiv full text and primary indexed publisher text were available.",

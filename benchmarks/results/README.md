@@ -142,3 +142,8 @@ and checkpoint entries remain historical. No independent agent construction/comp
   v2/requirements/resources/finish/v3 all0/4 timely acceptance. v2/fullv3 each1/4 passing candidates;
   all20 usageunknown, no token pairs.12unchanged sources,3compilefailures;610/700 scenarios execute,256pass.
   No demonstrated gain; budget floor limits inference. See [the report](../../research/v3-skill-study-2026-11-26.md).
+
+- 2026-12-27: [Blood/Lobo artifact comparison](../../research/blood-comparison-2026-12-27.md) and
+  [source manifest](../../research/blood-comparison-2026-12-27.json). Source/documentation review only;
+  no benchmark or agent trial. Preserve the distinction between reported features, selected-source
+  evidence and unmeasured efficiency claims. See decision0074 and paper local-049.

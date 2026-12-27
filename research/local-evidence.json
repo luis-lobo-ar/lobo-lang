@@ -1765,6 +1765,42 @@
         "A causal cross-study difficulty/skill effect, immutable model weights or native-runtime speed ranking",
         "A new full compiler/editor run or permission for further tuning, trials, caching/telemetry/budget changes or language evolution"
       ]
+    },
+    {
+      "id": "local-049",
+      "date": "2026-12-27",
+      "title": "Blood compared with frozen Lobo at a pinned artifact revision",
+      "evidence_kind": "Documentation and selected-source comparative review; no executed benchmark",
+      "status": "15 primary source files pinned; no Blood execution or agent trial; original feature and evidence limits retained",
+      "files": [
+        {
+          "path": "research/blood-comparison-2026-12-27.md",
+          "sha256": "97d13f140f9f57be41f7cf92c70640d49502ff8f80191e8da48b374abc5e0510"
+        },
+        {
+          "path": "research/blood-comparison-2026-12-27.json",
+          "sha256": "5d25988510c5187897cfade7c67d64164a2a663028b7e26506f73c08954294ee"
+        },
+        {
+          "path": "research/verification-blood-comparison-2026-12-27.json",
+          "sha256": "74be908082c7652c182bc95e9b43f10387827ba9e46feb156ef15eb901ed69a9"
+        }
+      ],
+      "supports": [
+        "Blood commitfbdba9430def73bc6dbebe93411939c080f4e462 reviewed against Lobo5258873 compiler1.11.2/Core1.11; exact source hashes/scope recorded",
+        "Broader documented Blood toolchain/ecosystem and persistent store/query implementation overlap with original Lobo vision",
+        "Lobo full workspace is design; its explicit-base selective pure-check/replay prototype is implemented and included",
+        "Services/providers, action/grant semantics, ownership boundaries and VM/native test engine differences kept distinct",
+        "Blood author-reported incremental/WASM numbers are not independent Lobo comparisons",
+        "15research tests, repository checks, local/external source hashes and48prior entry objects/186pins verified; no product/skill/driver changes"
+      ],
+      "does_not_establish": [
+        "Runtime, compiler, memory, token-efficiency or software-construction superiority",
+        "An independently working Blood installation, full cache/ownership/security audit or production readiness",
+        "Chronological invention priority or peer-reviewed validation of the software artifact",
+        "Implementation of every proposed Lobo semantic transaction/evidence protocol by either project",
+        "Any new Lobo agent benefit or authorization for new trials, installations, feature growth or skill changes"
+      ]
     }
   ],
   "backend_recommendation": {
