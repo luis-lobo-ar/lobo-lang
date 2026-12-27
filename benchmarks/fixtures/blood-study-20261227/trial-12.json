@@ -1,0 +1,5688 @@
+{
+  "result": {
+    "assignment": {
+      "index": 12,
+      "repeat": 0,
+      "family": "scheduler",
+      "phase": "construction",
+      "language": "lobo",
+      "reasoning": "high"
+    },
+    "command": [
+      "codex",
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--json",
+      "--sandbox",
+      "workspace-write",
+      "--skip-git-repo-check",
+      "--disable",
+      "multi_agent",
+      "--disable",
+      "multi_agent_v2",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "memories",
+      "-C",
+      "/tmp/lobo-matched-bb_c97e0",
+      "-m",
+      "gpt-5.6-luna",
+      "-c",
+      "model_reasoning_effort=\"high\"",
+      "-c",
+      "approval_policy=\"never\"",
+      "--output-last-message",
+      "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-12/last-message.txt",
+      "-"
+    ],
+    "deadline_s": 120,
+    "tool_limit": 16,
+    "check_limit": 6,
+    "started_unix": 1798414245.5459504,
+    "load_before": [
+      0.66748046875,
+      0.83642578125,
+      1.1376953125
+    ],
+    "status": "completed",
+    "exit_code": 0,
+    "agent_wall_s": 76.53611727617681,
+    "usage": {
+      "input_tokens": 152385,
+      "cached_input_tokens": 143783,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3741,
+      "reasoning_output_tokens": 1843
+    },
+    "command_tool_items": 8,
+    "check_requests": 1,
+    "checks": [
+      {
+        "index": 0,
+        "start_s": 64.46108839707449,
+        "end_s": 64.83753503998742,
+        "feedback": {
+          "status": "pass",
+          "passed": 7,
+          "total": 7,
+          "failures": []
+        }
+      }
+    ],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "command_execution",
+      "command_execution",
+      "agent_message",
+      "file_change",
+      "command_execution",
+      "command_execution",
+      "file_change",
+      "command_execution",
+      "agent_message",
+      "command_execution",
+      "command_execution",
+      "agent_message"
+    ],
+    "load_after": [
+      0.79345703125,
+      0.830078125,
+      1.10888671875
+    ],
+    "grading": {
+      "issues": [],
+      "build": {
+        "ok": true,
+        "command": [
+          "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/matched-study-20261123/freeze/lobo",
+          "compile",
+          "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-12/heldout/source/app.lobo",
+          "--source",
+          "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-12/heldout/source/model.lobo",
+          "--source",
+          "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-12/heldout/source/util.lobo",
+          "--source",
+          "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-12/heldout/source/logic.lobo",
+          "-o",
+          "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-12/heldout/program"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"artifact\":\"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-12/heldout/program\",\"entries\":[\"study.scheduler.app.sum_list\",\"study.scheduler.app.sum_bytes\",\"study.scheduler.app.sum_frames\",\"study.scheduler.app.digest_summary\",\"study.scheduler.entry\",\"study.scheduler.bench\",\"lobo.e91fdfcf0ac46f3cd27e75124a46a622\",\"lobo.ab86d1a973c07acf08e2dffd5f4af278\",\"lobo.f019ad4a564fd7800ae876395f6abf2b\",\"study.scheduler.run\",\"lobo.generic.acb4643a9210982d1063492e82df1c15\"],\"format\":\"native\",\"status\":\"ok\"}\n",
+        "stderr": ""
+      },
+      "cases": [
+        {
+          "input": {
+            "jobs": [],
+            "budget": 0
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 0
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": [
+                  0
+                ]
+              }
+            ],
+            "budget": 1
+          },
+          "expected": {
+            "order": [
+              0,
+              1
+            ],
+            "spent": 1,
+            "blocked": 0
+          },
+          "actual": {
+            "order": [
+              0,
+              1
+            ],
+            "spent": 1,
+            "blocked": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 1,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 2,
+                "deps": []
+              }
+            ],
+            "budget": 3
+          },
+          "expected": {
+            "order": [
+              1,
+              2
+            ],
+            "spent": 3,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              1,
+              2
+            ],
+            "spent": 3,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": [
+                  0
+                ]
+              }
+            ],
+            "budget": 10
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 9,
+                "deps": [
+                  0,
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 9,
+                "deps": [
+                  2,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  0,
+                  5
+                ]
+              }
+            ],
+            "budget": 23
+          },
+          "expected": {
+            "order": [
+              6
+            ],
+            "spent": 5,
+            "blocked": 6
+          },
+          "actual": {
+            "order": [
+              6
+            ],
+            "spent": 5,
+            "blocked": 6
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 6,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 3,
+                "deps": [
+                  3,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 0,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 9,
+                "deps": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "budget": 6
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 5
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 5
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": [
+                  2,
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 3,
+                "deps": [
+                  2,
+                  1,
+                  1
+                ]
+              }
+            ],
+            "budget": 6
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 7,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 5,
+                "deps": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "budget": 9
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 9,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 9,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": [
+                  2,
+                  0,
+                  3
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 2,
+                "deps": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": []
+              }
+            ],
+            "budget": 21
+          },
+          "expected": {
+            "order": [
+              1,
+              3,
+              4
+            ],
+            "spent": 2,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [
+              1,
+              3,
+              4
+            ],
+            "spent": 2,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 2,
+                "deps": [
+                  0,
+                  3,
+                  3
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 6,
+                "deps": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 3,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 7,
+                "deps": []
+              }
+            ],
+            "budget": 26
+          },
+          "expected": {
+            "order": [
+              1,
+              4,
+              5
+            ],
+            "spent": 15,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              1,
+              4,
+              5
+            ],
+            "spent": 15,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 6,
+                "cost": 2,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 1,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  0,
+                  1,
+                  5
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 1,
+                "deps": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 0,
+                "deps": [
+                  3,
+                  5
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 2,
+                "deps": [
+                  5,
+                  1
+                ]
+              }
+            ],
+            "budget": 27
+          },
+          "expected": {
+            "order": [
+              3
+            ],
+            "spent": 8,
+            "blocked": 6
+          },
+          "actual": {
+            "order": [
+              3
+            ],
+            "spent": 8,
+            "blocked": 6
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  0
+                ]
+              }
+            ],
+            "budget": 2
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 5,
+                "cost": 7,
+                "deps": [
+                  1,
+                  8,
+                  7
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 1,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 6,
+                "deps": [
+                  7,
+                  5
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  6,
+                  3
+                ]
+              },
+              {
+                "id": 7,
+                "cost": 6,
+                "deps": [
+                  3,
+                  0
+                ]
+              },
+              {
+                "id": 8,
+                "cost": 2,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 0,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 4,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": [
+                  1
+                ]
+              }
+            ],
+            "budget": 29
+          },
+          "expected": {
+            "order": [
+              8
+            ],
+            "spent": 2,
+            "blocked": 8
+          },
+          "actual": {
+            "order": [
+              8
+            ],
+            "spent": 2,
+            "blocked": 8
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 7,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 8,
+                "deps": [
+                  1
+                ]
+              }
+            ],
+            "budget": 2
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 5,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 1,
+                "deps": [
+                  5,
+                  4
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 8,
+                "deps": [
+                  5,
+                  4
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 9,
+                "deps": [
+                  5,
+                  3,
+                  0
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 5,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": [
+                  3,
+                  1,
+                  2
+                ]
+              }
+            ],
+            "budget": 12
+          },
+          "expected": {
+            "order": [
+              5
+            ],
+            "spent": 8,
+            "blocked": 5
+          },
+          "actual": {
+            "order": [
+              5
+            ],
+            "spent": 8,
+            "blocked": 5
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": [
+                  2,
+                  1,
+                  5
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 9,
+                "deps": []
+              },
+              {
+                "id": 6,
+                "cost": 7,
+                "deps": [
+                  2,
+                  6,
+                  1
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 1,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 0,
+                "deps": [
+                  3,
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 0,
+                "deps": [
+                  4,
+                  6
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": [
+                  4,
+                  6
+                ]
+              }
+            ],
+            "budget": 2
+          },
+          "expected": {
+            "order": [
+              5
+            ],
+            "spent": 1,
+            "blocked": 6
+          },
+          "actual": {
+            "order": [
+              5
+            ],
+            "spent": 1,
+            "blocked": 6
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 6,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 6,
+                "deps": [
+                  2,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 2,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 4,
+                "deps": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 2,
+                "deps": [
+                  0
+                ]
+              }
+            ],
+            "budget": 16
+          },
+          "expected": {
+            "order": [
+              5
+            ],
+            "spent": 2,
+            "blocked": 5
+          },
+          "actual": {
+            "order": [
+              5
+            ],
+            "spent": 2,
+            "blocked": 5
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "budget": 25
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": []
+              }
+            ],
+            "budget": 10
+          },
+          "expected": {
+            "order": [
+              0,
+              1
+            ],
+            "spent": 10,
+            "blocked": 0
+          },
+          "actual": {
+            "order": [
+              0,
+              1
+            ],
+            "spent": 10,
+            "blocked": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 2,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 6,
+                "deps": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 4,
+                "deps": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": [
+                  0,
+                  2
+                ]
+              }
+            ],
+            "budget": 16
+          },
+          "expected": {
+            "order": [
+              2
+            ],
+            "spent": 2,
+            "blocked": 4
+          },
+          "actual": {
+            "order": [
+              2
+            ],
+            "spent": 2,
+            "blocked": 4
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "budget": 0
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 7,
+                "deps": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 9,
+                "deps": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 2,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": []
+              }
+            ],
+            "budget": 12
+          },
+          "expected": {
+            "order": [
+              0,
+              1,
+              3
+            ],
+            "spent": 12,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              0,
+              1,
+              3
+            ],
+            "spent": 12,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 5,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 7,
+                "cost": 7,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  6,
+                  1
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 6,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 0,
+                "deps": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 0,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 0,
+                "deps": []
+              }
+            ],
+            "budget": 16
+          },
+          "expected": {
+            "order": [
+              3,
+              4,
+              2,
+              5,
+              7
+            ],
+            "spent": 13,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              3,
+              4,
+              2,
+              5,
+              7
+            ],
+            "spent": 13,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 6,
+                "deps": []
+              }
+            ],
+            "budget": 20
+          },
+          "expected": {
+            "order": [
+              0,
+              2
+            ],
+            "spent": 15,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              0,
+              2
+            ],
+            "spent": 15,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  3,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 6,
+                "deps": [
+                  4,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 9,
+                "deps": [
+                  1
+                ]
+              }
+            ],
+            "budget": 8
+          },
+          "expected": {
+            "order": [
+              2,
+              1
+            ],
+            "spent": 4,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              2,
+              1
+            ],
+            "spent": 4,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 6,
+                "cost": 9,
+                "deps": [
+                  3,
+                  2
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 1,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 6,
+                "deps": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 4,
+                "deps": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 0,
+                "deps": [
+                  2,
+                  4
+                ]
+              }
+            ],
+            "budget": 7
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 7
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 7
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 6,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": []
+              }
+            ],
+            "budget": 22
+          },
+          "expected": {
+            "order": [
+              1
+            ],
+            "spent": 7,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              1
+            ],
+            "spent": 7,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  0,
+                  0,
+                  2
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": []
+              }
+            ],
+            "budget": 3
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": []
+              }
+            ],
+            "budget": 29
+          },
+          "expected": {
+            "order": [
+              1
+            ],
+            "spent": 7,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              1
+            ],
+            "spent": 7,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 0,
+                "deps": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 5,
+                "deps": [
+                  1
+                ]
+              }
+            ],
+            "budget": 17
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "budget": 6
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": [
+                  1,
+                  0
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 3,
+                "deps": []
+              }
+            ],
+            "budget": 20
+          },
+          "expected": {
+            "order": [
+              1,
+              2
+            ],
+            "spent": 4,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              1,
+              2
+            ],
+            "spent": 4,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 4,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 2,
+                "deps": [
+                  1,
+                  3,
+                  2
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": [
+                  3,
+                  2,
+                  2
+                ]
+              }
+            ],
+            "budget": 9
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 6,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 6,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 7,
+                "deps": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 2,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 9,
+                "deps": [
+                  3,
+                  0,
+                  2
+                ]
+              }
+            ],
+            "budget": 4
+          },
+          "expected": {
+            "order": [
+              1
+            ],
+            "spent": 2,
+            "blocked": 4
+          },
+          "actual": {
+            "order": [
+              1
+            ],
+            "spent": 2,
+            "blocked": 4
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": []
+              }
+            ],
+            "budget": 8
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 1,
+            "blocked": 0
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 1,
+            "blocked": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 5,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 3,
+                "deps": [
+                  3,
+                  1,
+                  2
+                ]
+              }
+            ],
+            "budget": 28
+          },
+          "expected": {
+            "order": [
+              0,
+              1,
+              4
+            ],
+            "spent": 8,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [
+              0,
+              1,
+              4
+            ],
+            "spent": 8,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": []
+              }
+            ],
+            "budget": 17
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 9,
+            "blocked": 0
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 9,
+            "blocked": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 4,
+                "cost": 4,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 5,
+                "cost": 5,
+                "deps": [
+                  3
+                ]
+              }
+            ],
+            "budget": 25
+          },
+          "expected": {
+            "order": [
+              2,
+              3,
+              4,
+              1,
+              5
+            ],
+            "spent": 25,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              2,
+              3,
+              4,
+              1,
+              5
+            ],
+            "spent": 25,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": [
+                  1
+                ]
+              }
+            ],
+            "budget": 28
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": [
+                  1,
+                  1,
+                  3
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  0,
+                  1,
+                  5
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 1,
+                "deps": [
+                  0,
+                  0,
+                  5
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 1,
+                "deps": [
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 4,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 0,
+                "deps": []
+              }
+            ],
+            "budget": 27
+          },
+          "expected": {
+            "order": [
+              5
+            ],
+            "spent": 0,
+            "blocked": 5
+          },
+          "actual": {
+            "order": [
+              5
+            ],
+            "spent": 0,
+            "blocked": 5
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 7,
+                "deps": [
+                  1
+                ]
+              }
+            ],
+            "budget": 18
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 4,
+                "cost": 4,
+                "deps": [
+                  3,
+                  4,
+                  7
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 4,
+                "deps": [
+                  7
+                ]
+              },
+              {
+                "id": 7,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 6,
+                "cost": 6,
+                "deps": [
+                  3,
+                  1,
+                  7
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 0,
+                "deps": [
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 8,
+                "deps": [
+                  7,
+                  7,
+                  6
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": [
+                  2,
+                  2,
+                  2
+                ]
+              }
+            ],
+            "budget": 16
+          },
+          "expected": {
+            "order": [
+              7,
+              5
+            ],
+            "spent": 4,
+            "blocked": 6
+          },
+          "actual": {
+            "order": [
+              7,
+              5
+            ],
+            "spent": 4,
+            "blocked": 6
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 2,
+                "deps": [
+                  4,
+                  4,
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 7,
+                "deps": [
+                  0,
+                  4
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 0,
+                "deps": [
+                  3,
+                  3
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 6,
+                "deps": [
+                  3,
+                  8
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": [
+                  5,
+                  2
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 8,
+                "cost": 7,
+                "deps": [
+                  6,
+                  2
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 7,
+                "cost": 4,
+                "deps": [
+                  3,
+                  0
+                ]
+              }
+            ],
+            "budget": 1
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 9
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 9
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": [
+                  3,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 8,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": [
+                  1,
+                  0,
+                  3
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 0,
+                "deps": [
+                  2,
+                  0
+                ]
+              }
+            ],
+            "budget": 8
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 4
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 4
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  1,
+                  0,
+                  5
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": [
+                  7,
+                  3
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 2,
+                "deps": [
+                  0,
+                  4,
+                  7
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 9,
+                "deps": [
+                  1,
+                  7,
+                  4
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 7,
+                "cost": 1,
+                "deps": [
+                  2,
+                  7
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": [
+                  0,
+                  2,
+                  1
+                ]
+              },
+              {
+                "id": 8,
+                "cost": 0,
+                "deps": [
+                  3,
+                  7
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 0,
+                "deps": [
+                  2
+                ]
+              }
+            ],
+            "budget": 14
+          },
+          "expected": {
+            "order": [
+              5
+            ],
+            "spent": 5,
+            "blocked": 8
+          },
+          "actual": {
+            "order": [
+              5
+            ],
+            "spent": 5,
+            "blocked": 8
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 1,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 2,
+                "deps": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 4,
+                "deps": [
+                  2,
+                  0,
+                  4
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 4,
+                "deps": [
+                  0,
+                  4
+                ]
+              }
+            ],
+            "budget": 10
+          },
+          "expected": {
+            "order": [
+              2,
+              3
+            ],
+            "spent": 9,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              2,
+              3
+            ],
+            "spent": 9,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 7,
+                "deps": [
+                  0
+                ]
+              }
+            ],
+            "budget": 9
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 5,
+                "deps": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": [
+                  1,
+                  1
+                ]
+              }
+            ],
+            "budget": 6
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 2,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": []
+              }
+            ],
+            "budget": 5
+          },
+          "expected": {
+            "order": [
+              1
+            ],
+            "spent": 3,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [
+              1
+            ],
+            "spent": 3,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 6,
+                "deps": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "budget": 0
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 7,
+                "cost": 5,
+                "deps": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 4,
+                "deps": [
+                  5,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": [
+                  8,
+                  7
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 0,
+                "deps": [
+                  5,
+                  7
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 3,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 2,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 8,
+                "cost": 7,
+                "deps": [
+                  8,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": [
+                  2,
+                  3,
+                  4
+                ]
+              }
+            ],
+            "budget": 5
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 9
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 9
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 5,
+                "cost": 1,
+                "deps": [
+                  7,
+                  7,
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 8,
+                "cost": 5,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": [
+                  6,
+                  2
+                ]
+              },
+              {
+                "id": 7,
+                "cost": 2,
+                "deps": [
+                  0,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": [
+                  3,
+                  1,
+                  4
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 7,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 6,
+                "deps": [
+                  1
+                ]
+              }
+            ],
+            "budget": 28
+          },
+          "expected": {
+            "order": [
+              2,
+              0,
+              3,
+              7,
+              8
+            ],
+            "spent": 24,
+            "blocked": 4
+          },
+          "actual": {
+            "order": [
+              2,
+              0,
+              3,
+              7,
+              8
+            ],
+            "spent": 24,
+            "blocked": 4
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": [
+                  1,
+                  1
+                ]
+              }
+            ],
+            "budget": 25
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 5,
+                "deps": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "budget": 24
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 8,
+                "cost": 3,
+                "deps": [
+                  2,
+                  7
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": [
+                  7,
+                  4,
+                  6
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "id": 7,
+                "cost": 5,
+                "deps": [
+                  3,
+                  8
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 3,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 4,
+                "deps": [
+                  4,
+                  5,
+                  8
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 6,
+                "deps": [
+                  8,
+                  7
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 9,
+                "deps": [
+                  4
+                ]
+              }
+            ],
+            "budget": 2
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 9
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 9
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 5,
+                "cost": 3,
+                "deps": [
+                  4,
+                  2
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": [
+                  4,
+                  0,
+                  3
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 7,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 4,
+                "deps": [
+                  2,
+                  5,
+                  4
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": []
+              }
+            ],
+            "budget": 7
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 7,
+            "blocked": 5
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 7,
+            "blocked": 5
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 4,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 5,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 4,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 9,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 7,
+                "cost": 6,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 2,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": [
+                  0,
+                  3
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  7,
+                  7,
+                  3
+                ]
+              }
+            ],
+            "budget": 10
+          },
+          "expected": {
+            "order": [
+              4,
+              0,
+              5,
+              3,
+              2
+            ],
+            "spent": 10,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              4,
+              0,
+              5,
+              3,
+              2
+            ],
+            "spent": 10,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 9,
+                "deps": [
+                  1,
+                  2
+                ]
+              }
+            ],
+            "budget": 17
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 0,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 0,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": []
+              }
+            ],
+            "budget": 24
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 5,
+            "blocked": 0
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 5,
+            "blocked": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 5,
+                "deps": [
+                  0,
+                  0,
+                  5
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 5,
+                "deps": [
+                  1,
+                  3,
+                  3
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 5,
+                "deps": [
+                  5
+                ]
+              }
+            ],
+            "budget": 17
+          },
+          "expected": {
+            "order": [
+              3,
+              5,
+              1
+            ],
+            "spent": 14,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              3,
+              5,
+              1
+            ],
+            "spent": 14,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": [
+                  2,
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 4,
+                "deps": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 0,
+                "deps": [
+                  0
+                ]
+              }
+            ],
+            "budget": 23
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": [
+                  1,
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 7,
+                "deps": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 7,
+                "deps": [
+                  4,
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": [
+                  3,
+                  4,
+                  1
+                ]
+              }
+            ],
+            "budget": 1
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 5
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 5
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 7,
+                "deps": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "budget": 12
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 4,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 8,
+                "deps": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 2,
+                "deps": [
+                  2,
+                  1
+                ]
+              }
+            ],
+            "budget": 28
+          },
+          "expected": {
+            "order": [
+              0,
+              1,
+              3
+            ],
+            "spent": 18,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              0,
+              1,
+              3
+            ],
+            "spent": 18,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 7,
+                "cost": 2,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 8,
+                "deps": [
+                  5,
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 1,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 7,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 8,
+                "deps": [
+                  2
+                ]
+              }
+            ],
+            "budget": 19
+          },
+          "expected": {
+            "order": [
+              4,
+              7
+            ],
+            "spent": 5,
+            "blocked": 6
+          },
+          "actual": {
+            "order": [
+              4,
+              7
+            ],
+            "spent": 5,
+            "blocked": 6
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 2,
+                "deps": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ],
+            "budget": 4
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": [
+                  4,
+                  4,
+                  6
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 2,
+                "deps": [
+                  5,
+                  6
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 2,
+                "deps": [
+                  4,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 7,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 9,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 2,
+                "deps": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 7,
+                "deps": [
+                  0,
+                  6,
+                  1
+                ]
+              }
+            ],
+            "budget": 27
+          },
+          "expected": {
+            "order": [
+              2
+            ],
+            "spent": 7,
+            "blocked": 6
+          },
+          "actual": {
+            "order": [
+              2
+            ],
+            "spent": 7,
+            "blocked": 6
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 5,
+                "cost": 3,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 7,
+                "deps": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 0,
+                "deps": [
+                  5,
+                  1,
+                  7
+                ]
+              },
+              {
+                "id": 8,
+                "cost": 5,
+                "deps": [
+                  7,
+                  5
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 9,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 6,
+                "deps": [
+                  3,
+                  8,
+                  2
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 9,
+                "deps": [
+                  2,
+                  8
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 7,
+                "cost": 5,
+                "deps": []
+              }
+            ],
+            "budget": 6
+          },
+          "expected": {
+            "order": [
+              4
+            ],
+            "spent": 5,
+            "blocked": 8
+          },
+          "actual": {
+            "order": [
+              4
+            ],
+            "spent": 5,
+            "blocked": 8
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 2,
+                "deps": [
+                  5,
+                  2,
+                  2
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 1,
+                "deps": [
+                  5,
+                  4,
+                  4
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 8,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 7,
+                "deps": []
+              }
+            ],
+            "budget": 9
+          },
+          "expected": {
+            "order": [
+              1,
+              0
+            ],
+            "spent": 8,
+            "blocked": 4
+          },
+          "actual": {
+            "order": [
+              1,
+              0
+            ],
+            "spent": 8,
+            "blocked": 4
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 1,
+                "deps": [
+                  2,
+                  4,
+                  0
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 7,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 4,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 6,
+                "deps": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 4,
+                "deps": [
+                  1,
+                  3,
+                  1
+                ]
+              }
+            ],
+            "budget": 0
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 6
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 6
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 9,
+                "deps": [
+                  7,
+                  6
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 1,
+                "deps": [
+                  7,
+                  3,
+                  1
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 5,
+                "deps": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 9,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 5,
+                "deps": [
+                  1,
+                  3,
+                  2
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 2,
+                "deps": [
+                  0,
+                  0,
+                  4
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": []
+              },
+              {
+                "id": 7,
+                "cost": 9,
+                "deps": []
+              }
+            ],
+            "budget": 11
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 9,
+            "blocked": 7
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 9,
+            "blocked": 7
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 8,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 8,
+                "deps": [
+                  3,
+                  1
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 6,
+                "deps": [
+                  8,
+                  4
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 6,
+                "deps": [
+                  3,
+                  6
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 1,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 4,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 5,
+                "deps": [
+                  8
+                ]
+              },
+              {
+                "id": 7,
+                "cost": 4,
+                "deps": []
+              }
+            ],
+            "budget": 25
+          },
+          "expected": {
+            "order": [
+              0,
+              2,
+              4,
+              7,
+              8,
+              1,
+              5
+            ],
+            "spent": 25,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [
+              0,
+              2,
+              4,
+              7,
+              8,
+              1,
+              5
+            ],
+            "spent": 25,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 2,
+                "deps": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            ],
+            "budget": 20
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 2,
+                "deps": [
+                  6,
+                  4
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 9,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 8,
+                "cost": 9,
+                "deps": [
+                  3,
+                  4
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 6,
+                "deps": [
+                  8
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 3,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 0,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 7,
+                "cost": 1,
+                "deps": [
+                  0,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "budget": 25
+          },
+          "expected": {
+            "order": [
+              4,
+              6,
+              1,
+              2,
+              5,
+              3
+            ],
+            "spent": 25,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              4,
+              6,
+              1,
+              2,
+              5,
+              3
+            ],
+            "spent": 25,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 5,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 5,
+                "deps": [
+                  3,
+                  0,
+                  5
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 2,
+                "deps": [
+                  1,
+                  2,
+                  1
+                ]
+              }
+            ],
+            "budget": 23
+          },
+          "expected": {
+            "order": [
+              2,
+              5
+            ],
+            "spent": 9,
+            "blocked": 4
+          },
+          "actual": {
+            "order": [
+              2,
+              5
+            ],
+            "spent": 9,
+            "blocked": 4
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 5,
+                "cost": 9,
+                "deps": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 0,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 9,
+                "deps": []
+              },
+              {
+                "id": 7,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 8,
+                "deps": [
+                  6
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 6,
+                "deps": [
+                  6,
+                  4
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  4,
+                  4
+                ]
+              }
+            ],
+            "budget": 28
+          },
+          "expected": {
+            "order": [
+              4,
+              0,
+              6,
+              1,
+              3
+            ],
+            "spent": 26,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              4,
+              0,
+              6,
+              1,
+              3
+            ],
+            "spent": 26,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 9,
+                "deps": [
+                  3,
+                  1,
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 1,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 7,
+                "deps": []
+              }
+            ],
+            "budget": 3
+          },
+          "expected": {
+            "order": [
+              1
+            ],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              1
+            ],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 3,
+                "cost": 1,
+                "deps": []
+              },
+              {
+                "id": 6,
+                "cost": 7,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 5,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": [
+                  4,
+                  6
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 8,
+                "deps": [
+                  5,
+                  3,
+                  3
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 2,
+                "deps": [
+                  0,
+                  2
+                ]
+              }
+            ],
+            "budget": 0
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 7
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 7
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": []
+              },
+              {
+                "id": 2,
+                "cost": 3,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": [
+                  0
+                ]
+              }
+            ],
+            "budget": 2
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 7,
+                "cost": 7,
+                "deps": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 0,
+                "deps": [
+                  5,
+                  4,
+                  2
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 4,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 7,
+                "deps": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 8,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 8,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 9,
+                "deps": [
+                  3,
+                  7,
+                  1
+                ]
+              }
+            ],
+            "budget": 7
+          },
+          "expected": {
+            "order": [
+              6,
+              8
+            ],
+            "spent": 5,
+            "blocked": 7
+          },
+          "actual": {
+            "order": [
+              6,
+              8
+            ],
+            "spent": 5,
+            "blocked": 7
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 2,
+                "deps": [
+                  2,
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 9,
+                "deps": [
+                  0,
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 7,
+                "deps": [
+                  0,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "budget": 27
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 4,
+                "deps": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": [
+                  0,
+                  0,
+                  3
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 0,
+                "deps": [
+                  3,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": []
+              },
+              {
+                "id": 4,
+                "cost": 2,
+                "deps": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 2,
+                "deps": [
+                  4,
+                  4
+                ]
+              }
+            ],
+            "budget": 29
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 1,
+            "blocked": 5
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 1,
+            "blocked": 5
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 2,
+                "deps": [
+                  4,
+                  5
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 6,
+                "deps": [
+                  4,
+                  5
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 8,
+                "deps": [
+                  6,
+                  1,
+                  1
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 0,
+                "deps": [
+                  6,
+                  2,
+                  4
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 5,
+                "deps": [
+                  0,
+                  4,
+                  3
+                ]
+              }
+            ],
+            "budget": 6
+          },
+          "expected": {
+            "order": [
+              1
+            ],
+            "spent": 0,
+            "blocked": 6
+          },
+          "actual": {
+            "order": [
+              1
+            ],
+            "spent": 0,
+            "blocked": 6
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": [
+                  1,
+                  1,
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 3,
+                "deps": [
+                  1,
+                  0
+                ]
+              }
+            ],
+            "budget": 22
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 2,
+                "cost": 3,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": []
+              },
+              {
+                "id": 1,
+                "cost": 4,
+                "deps": []
+              }
+            ],
+            "budget": 5
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 5,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 5,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 2,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 3,
+                "deps": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 1,
+                "deps": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 9,
+                "deps": [
+                  0,
+                  4
+                ]
+              }
+            ],
+            "budget": 28
+          },
+          "expected": {
+            "order": [
+              4,
+              1
+            ],
+            "spent": 10,
+            "blocked": 3
+          },
+          "actual": {
+            "order": [
+              4,
+              1
+            ],
+            "spent": 10,
+            "blocked": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 8,
+                "deps": [
+                  0,
+                  0
+                ]
+              }
+            ],
+            "budget": 13
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 6,
+                "cost": 3,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 1,
+                "deps": [
+                  7,
+                  3,
+                  2
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 1,
+                "deps": [
+                  8,
+                  4
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 6,
+                "deps": []
+              },
+              {
+                "id": 7,
+                "cost": 4,
+                "deps": [
+                  3
+                ]
+              },
+              {
+                "id": 8,
+                "cost": 6,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 8,
+                "deps": [
+                  0,
+                  6
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 0,
+                "deps": [
+                  0,
+                  8
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": [
+                  2,
+                  7,
+                  6
+                ]
+              }
+            ],
+            "budget": 26
+          },
+          "expected": {
+            "order": [
+              1
+            ],
+            "spent": 6,
+            "blocked": 8
+          },
+          "actual": {
+            "order": [
+              1
+            ],
+            "spent": 6,
+            "blocked": 8
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 4,
+                "deps": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            ],
+            "budget": 27
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 8,
+                "deps": [
+                  5
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 2,
+                "deps": [
+                  1,
+                  4,
+                  6
+                ]
+              },
+              {
+                "id": 6,
+                "cost": 9,
+                "deps": [
+                  3,
+                  2
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 3,
+                "deps": [
+                  1
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 9,
+                "deps": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 4,
+                "deps": [
+                  2
+                ]
+              },
+              {
+                "id": 5,
+                "cost": 7,
+                "deps": [
+                  6
+                ]
+              }
+            ],
+            "budget": 4
+          },
+          "expected": {
+            "order": [],
+            "spent": 0,
+            "blocked": 7
+          },
+          "actual": {
+            "order": [],
+            "spent": 0,
+            "blocked": 7
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 4,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 5,
+                "cost": 2,
+                "deps": [
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": []
+              },
+              {
+                "id": 0,
+                "cost": 0,
+                "deps": []
+              },
+              {
+                "id": 3,
+                "cost": 7,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 8,
+                "deps": [
+                  0,
+                  1
+                ]
+              }
+            ],
+            "budget": 20
+          },
+          "expected": {
+            "order": [
+              0,
+              2,
+              4,
+              5
+            ],
+            "spent": 18,
+            "blocked": 2
+          },
+          "actual": {
+            "order": [
+              0,
+              2,
+              4,
+              5
+            ],
+            "spent": 18,
+            "blocked": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 5,
+                "deps": []
+              }
+            ],
+            "budget": 18
+          },
+          "expected": {
+            "order": [
+              0
+            ],
+            "spent": 5,
+            "blocked": 0
+          },
+          "actual": {
+            "order": [
+              0
+            ],
+            "spent": 5,
+            "blocked": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 1,
+                "cost": 0,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 3,
+                "cost": 1,
+                "deps": []
+              },
+              {
+                "id": 5,
+                "cost": 1,
+                "deps": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "id": 0,
+                "cost": 6,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 2,
+                "cost": 8,
+                "deps": [
+                  4
+                ]
+              },
+              {
+                "id": 4,
+                "cost": 6,
+                "deps": [
+                  0,
+                  3,
+                  2
+                ]
+              }
+            ],
+            "budget": 1
+          },
+          "expected": {
+            "order": [
+              3
+            ],
+            "spent": 1,
+            "blocked": 5
+          },
+          "actual": {
+            "order": [
+              3
+            ],
+            "spent": 1,
+            "blocked": 5
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "jobs": [
+              {
+                "id": 0,
+                "cost": 3,
+                "deps": [
+                  0
+                ]
+              },
+              {
+                "id": 1,
+                "cost": 3,
+                "deps": []
+              }
+            ],
+            "budget": 28
+          },
+          "expected": {
+            "order": [
+              1
+            ],
+            "spent": 3,
+            "blocked": 1
+          },
+          "actual": {
+            "order": [
+              1
+            ],
+            "spent": 3,
+            "blocked": 1
+          },
+          "error": null,
+          "ok": true
+        }
+      ],
+      "accepted": true,
+      "total": 94,
+      "passed": 94
+    },
+    "accepted": true,
+    "workspace": "/tmp/lobo-matched-bb_c97e0"
+  },
+  "detail": {
+    "index": 12,
+    "assignment": {
+      "index": 12,
+      "repeat": 0,
+      "family": "scheduler",
+      "phase": "construction",
+      "language": "lobo",
+      "reasoning": "high"
+    },
+    "commands": [
+      {
+        "command": "/usr/bin/zsh -lc \"ls -la && sed -n '1,240p' TASK.txt && printf '\\\\n--- GUIDE ---\\\\n' && sed -n '1,260p' GUIDE.txt\"",
+        "exit_code": 0,
+        "output": "total 956\ndrwx------    7 luis   luis      4096 Dec 27 17:30 .\ndrwxrwxrwt 1032 nobody nogroup 925696 Dec 27 17:30 ..\ndr-xr-xr-x    2 luis   luis        40 Dec 27 17:30 .agents\ndr-xr-xr-x    2 luis   luis        40 Dec 27 17:30 .aws\ndrwxrwxr-x    2 luis   luis      4096 Dec 27 17:30 .check-io\ndr-xr-xr-x    2 luis   luis        40 Dec 27 17:30 .codex\ndr-xr-xr-x    2 luis   luis        40 Dec 27 17:30 .git\n-rw-rw-r--    1 luis   luis       153 Dec 27 17:30 AGENTS.md\n-rw-rw-r--    1 luis   luis      3045 Dec 27 17:30 GUIDE.txt\n-rw-rw-r--    1 luis   luis      2071 Dec 27 17:30 TASK.txt\n-rw-rw-r--    1 luis   luis      1074 Dec 27 17:30 app.lobo\n-rw-rw-r--    1 luis   luis       615 Dec 27 17:30 app.lobo.ids.json\n-rw-rw-r--    1 luis   luis       385 Dec 27 17:30 check.py\n-rw-rw-r--    1 luis   luis       174 Dec 27 17:30 logic.lobo\n-rw-rw-r--    1 luis   luis       263 Dec 27 17:30 logic.lobo.ids.json\n-rw-rw-r--    1 luis   luis       219 Dec 27 17:30 model.lobo\n-rw-rw-r--    1 luis   luis       436 Dec 27 17:30 util.lobo\nTask family: scheduler. Phase: construction.\nImplement run(jobs,budget)->Summary(order,spent,blocked). Job fields id,cost,deps. Jobs have unique IDs exactly0..n-1, arrive in arbitrary order,0<=n<=24,0<=cost<=64,0<=budget<=512. deps contains valid IDs, may repeat and may contain self-dependencies or cycles. Start with no completed jobs. Repeatedly choose the LOWEST ID among unfinished jobs whose every dependency is completed and whose cost<=remaining budget; execute it, append its ID to order, subtract its cost. A zero-cost job can run at zero budget. If no eligible fitting job remains, stop. spent is total executed cost. blocked counts EVERY unfinished job, whether blocked by dependencies or budget. Do not stop merely because a lower-ID job is unaffordable.\n\nClosed input domain (shared across languages): input is exactly one object with only the stated keys. ledger: {initial,events}, initial integer 0..1000000, at most32 events; each event exactly [kind,amount], integer kind0=Credit,1=Debit,2=Lock,3=Unlock; amount integer -1000000..1000001, ignored for locks. Change adds kind4=Undo, its amount ignored. scheduler: {jobs,budget}, budget integer0..512; at most24 jobs, each exactly {id,cost,deps}, IDs are unique0..n-1 in arbitrary order, cost integer0..64; deps list of valid IDs, may repeat/cycle/self; change adds required priority integer -1000..1000. frames: {data,limit}, data even-length hex representing at most512 bytes (upper/lowercase input accepted), limit integer0..64. No extra keys. JSON booleans are not integers. Output Summary fields are exactly those in model; integer fields use JSON numbers (not strings), sequences preserve order; frames use lowercase hex strings, including \"\" for empty payload. These are the only admissible witness/counterexample inputs in comprehension, which uses BASE, not change, domain.\n\nRequired signature: run(jobs:List<Job>,budget:I64) -> Summary.\n\nEditable files: logic.lobo, logic.lobo.ids.json. scratch/ probes are permitted but not graded. Run python3 check.py. All other supplied files are read-only.\n\n--- GUIDE ---\nOnly declared algorithm files are editable; scratch/ is disposable for probes. Preserve supplied models, adapters and Lobo stable IDs. Do not inspect other directories/trials, real repository, compiler binaries or external skill homes; compiler execution for authoring/checking is allowed. No network/dependencies/IO/native calls in algorithms. Use python3 check.py for at most6 visible checks; builds/checks count within120s/16 command items. No delegation. Fixed wrappers implement input/output only. For comprehension no tools/execution, answer the stated questions using source and the BASE closed domain.\nLobo 1.11.2 is a native language. There is no projection/interpreter step. model.lobo declares the immutable DTOs. logic.lobo and its adjacent logic.lobo.ids.json are editable; app/model/util sources are fixed. Each block returns its final expression without a trailing semicolon. Use fn f(x:I64)->I64 {x+1}, let x=...; if condition {a} else {b}, &&/||/!, checked I64 arithmetic, and ==/!= comparisons. Names cannot shadow other visible names or function/type declarations. No assignment, break, continue, return keyword or for statement.\nRecords: record Pair {left:I64,right:I64}; Pair {left:1,right:2}; pair.left; Pair {...pair,left:3}. Variants: match event {Credit(n)=> expression,Debit(n)=> expression,Lock=> expression,Unlock=> expression}. Every case must occur. Expected types infer case owners. Parenthesize complex match subjects: match (cursor.best) {...}.\nLists: List<T>, List::empty<I64>(), List::prepend(value,list), List::length(list), List::head(list), List::tail(list). Head/tail require nonempty. Prepend reverses order; the supplied util.reverse<T> restores order and may infer T. Lists are persistent; no indexing, append or mutation operation.\nCounted loops carry one typed value: fold(i in n,total:I64=0) {total+i}. The index runs 0..n-1; zero iterations return the initial state. For multiple variables, carry a record: fold(i in List::length(items),state:Cursor=Cursor {pending:items,total:0}) {Cursor {pending:List::tail(state.pending),total:state.total+List::head(state.pending)}}. State-driven loop: while(state:State=initial; condition_using_state) {new_state}. To stop early, carry a Bool and test it in the loop condition. Finite execution fuel/heap apply; do not use deep recursive traversal.\nBytes: Bytes::length(data), Bytes::at(data,index) returns 0..255, Bytes::slice(data,start,count), Bytes::empty(), Bytes::push(data,value). Guard bounds before at/slice. List<Bytes> is supported. Remainder uses %, division truncates toward zero. Ordinary expected failures are values in the declared DTO, not runtime faults.\nNew functions/records/variants need identity entries. Existing IDs must stay stable. After adding declarations, run the explicit authoring command below (it only updates the managed identity map). Then use python3 check.py.\n\n/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/matched-study-20261123/freeze/lobo identities sync logic.lobo --source model.lobo --source util.lobo\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc \"sed -n '1,260p' logic.lobo && printf '\\\\n--- IDS ---\\\\n' && sed -n '1,240p' logic.lobo.ids.json\"",
+        "exit_code": 0,
+        "output": "module logic;\nuse model {Summary,Job};\nuse util {reverse};\nfn run(jobs:List<Job>,budget:I64)->Summary {Summary {order:List::empty<I64>(),spent:0,blocked:List::length(jobs)}}\n\n--- IDS ---\n{\n  \"format\": \"lobo-identities/0.1\",\n  \"identities\": {\n    \"module\": \"study.scheduler.logic\",\n    \"model.Summary\": \"study.scheduler.Summary\",\n    \"util.reverse\": \"study.util.reverse\",\n    \"model.Job\": \"study.scheduler.Job\",\n    \"run\": \"study.scheduler.run\"\n  }\n}\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc \"sed -n '1,220p' model.lobo && printf '\\\\n--- UTIL ---\\\\n' && sed -n '1,220p' util.lobo && printf '\\\\n--- CHECK ---\\\\n' && sed -n '1,220p' check.py\"",
+        "exit_code": 0,
+        "output": "module model;\nrecord Job { id:I64,cost:I64,deps:List<I64> }\nrecord Summary {order:List<I64>,spent:I64,blocked:I64}\nidentities {module:\"study.scheduler.model\",Job:\"study.scheduler.Job\",Summary:\"study.scheduler.Summary\"}\n\n--- UTIL ---\nmodule util;\nrecord Reverse<T> { pending:List<T>, output:List<T> }\nfn reverse<T>(items:List<T>)->List<T> {\n let final=fold(i in List::length(items), state:Reverse<T> =Reverse {pending:items,output:List::empty<T>()}) {\n  Reverse {pending:List::tail(state.pending),output:List::prepend(List::head(state.pending),state.output)}\n };\n final.output\n}\nidentities {module:\"study.util\",Reverse:\"study.util.Reverse\",reverse:\"study.util.reverse\"}\n\n--- CHECK ---\nimport json,time,uuid\nfrom pathlib import Path\nroot=Path('.check-io');root.mkdir(exist_ok=True)\nkey=uuid.uuid4().hex\n(root/(key+'.request.json')).write_text('{}')\nresponse=root/(key+'.response.json')\nend=time.monotonic()+40\nwhile not response.exists() and time.monotonic()<end:time.sleep(.05)\nif not response.exists():raise SystemExit('controller timeout')\nprint(response.read_text())\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc '/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/matched-study-20261123/freeze/lobo identities sync logic.lobo --source model.lobo --source util.lobo'",
+        "exit_code": 1,
+        "output": "{\"diagnostic\":{\"code\":\"compile.syntax.invalid\",\"message\":\"expected =, got Symbol(\\\"{\\\")\",\"phase\":\"parse\",\"range\":{\"end\":{\"byte\":393,\"character\":57,\"line\":9},\"start\":{\"byte\":392,\"character\":56,\"line\":9}},\"source\":\"logic.lobo\"},\"kind\":\"compile_error\",\"status\":\"error\"}\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc \"nl -ba logic.lobo | sed -n '1,100p'\"",
+        "exit_code": 0,
+        "output": "     1\tmodule logic;\n     2\tuse model {Summary,Job};\n     3\tuse util {reverse};\n     4\trecord HasState {pending:List<I64>,found:Bool}\n     5\trecord DepState {pending:List<I64>,ok:Bool}\n     6\trecord Pick {pending:List<Job>,best:I64,bestCost:I64}\n     7\trecord RunState {completed:List<I64>,order:List<I64>,spent:I64,remaining:I64,done:Bool}\n     8\t\n     9\tfn has(items:List<I64>,target:I64)->Bool {\n    10\t let final=fold(i in List::length(items),state:HasState {pending:items,found:false}) {\n    11\t  HasState {pending:List::tail(state.pending),found:state.found || List::head(state.pending)==target}\n    12\t };\n    13\t final.found\n    14\t}\n    15\t\n    16\tfn depsReady(deps:List<I64>,completed:List<I64>)->Bool {\n    17\t let final=fold(i in List::length(deps),state:DepState {pending:deps,ok:true}) {\n    18\t  DepState {pending:List::tail(state.pending),ok:state.ok && has(completed,List::head(state.pending))}\n    19\t };\n    20\t final.ok\n    21\t}\n    22\t\n    23\tfn pick(jobs:List<Job>,completed:List<I64>,remaining:I64)->Pick {\n    24\t let final=fold(i in List::length(jobs),state:Pick {pending:jobs,best:-1,bestCost:0}) {\n    25\t  let job=List::head(state.pending);\n    26\t  let eligible=!has(completed,job.id) && depsReady(job.deps,completed) && job.cost<=remaining;\n    27\t  let take=eligible && (state.best==-1 || job.id<state.best);\n    28\t  Pick {pending:List::tail(state.pending),best:if take {job.id} else {state.best},bestCost:if take {job.cost} else {state.bestCost}}\n    29\t };\n    30\t final\n    31\t}\n    32\t\n    33\tfn run(jobs:List<Job>,budget:I64)->Summary {\n    34\t let final=while(state:RunState=RunState {completed:List::empty<I64>(),order:List::empty<I64>(),spent:0,remaining:budget,done:false}; !state.done) {\n    35\t  let choice=pick(jobs,state.completed,state.remaining);\n    36\t  if choice.best==-1 {\n    37\t   RunState {completed:state.completed,order:state.order,spent:state.spent,remaining:state.remaining,done:true}\n    38\t  } else {\n    39\t   RunState {completed:List::prepend(choice.best,state.completed),order:List::prepend(choice.best,state.order),spent:state.spent+choice.bestCost,remaining:state.remaining-choice.bestCost,done:false}\n    40\t  }\n    41\t };\n    42\t Summary {order:reverse(final.order),spent:final.spent,blocked:List::length(jobs)-List::length(final.completed)}\n    43\t}\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc '/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/matched-study-20261123/freeze/lobo identities sync logic.lobo --source model.lobo --source util.lobo'",
+        "exit_code": 0,
+        "output": "{\"manifests\":[\"logic.lobo.ids.json\"],\"operation\":\"sync\",\"status\":\"ok\"}\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc 'python3 check.py'",
+        "exit_code": 0,
+        "output": "{\n  \"status\": \"pass\",\n  \"passed\": 7,\n  \"total\": 7,\n  \"failures\": []\n}\n\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc 'git diff -- logic.lobo logic.lobo.ids.json && git status --short'",
+        "exit_code": 1,
+        "output": "diff --git a/logic.lobo b/logic.lobo.ids.json\nindex faf99ac..d106ba8 100644\n--- a/logic.lobo\n+++ b/logic.lobo.ids.json\n@@ -1,43 +1,17 @@\n-module logic;\n-use model {Summary,Job};\n-use util {reverse};\n-record HasState {pending:List<I64>,found:Bool}\n-record DepState {pending:List<I64>,ok:Bool}\n-record Pick {pending:List<Job>,best:I64,bestCost:I64}\n-record RunState {completed:List<I64>,order:List<I64>,spent:I64,remaining:I64,done:Bool}\n-\n-fn has(items:List<I64>,target:I64)->Bool {\n- let final=fold(i in List::length(items),state:HasState=HasState {pending:items,found:false}) {\n-  HasState {pending:List::tail(state.pending),found:state.found || List::head(state.pending)==target}\n- };\n- final.found\n-}\n-\n-fn depsReady(deps:List<I64>,completed:List<I64>)->Bool {\n- let final=fold(i in List::length(deps),state:DepState=DepState {pending:deps,ok:true}) {\n-  DepState {pending:List::tail(state.pending),ok:state.ok && has(completed,List::head(state.pending))}\n- };\n- final.ok\n-}\n-\n-fn pick(jobs:List<Job>,completed:List<I64>,remaining:I64)->Pick {\n- let final=fold(i in List::length(jobs),state:Pick=Pick {pending:jobs,best:-1,bestCost:0}) {\n-  let job=List::head(state.pending);\n-  let eligible=!has(completed,job.id) && depsReady(job.deps,completed) && job.cost<=remaining;\n-  let take=eligible && (state.best==-1 || job.id<state.best);\n-  Pick {pending:List::tail(state.pending),best:if take {job.id} else {state.best},bestCost:if take {job.cost} else {state.bestCost}}\n- };\n- final\n-}\n-\n-fn run(jobs:List<Job>,budget:I64)->Summary {\n- let final=while(state:RunState=RunState {completed:List::empty<I64>(),order:List::empty<I64>(),spent:0,remaining:budget,done:false}; !state.done) {\n-  let choice=pick(jobs,state.completed,state.remaining);\n-  if choice.best==-1 {\n-   RunState {completed:state.completed,order:state.order,spent:state.spent,remaining:state.remaining,done:true}\n-  } else {\n-   RunState {completed:List::prepend(choice.best,state.completed),order:List::prepend(choice.best,state.order),spent:state.spent+choice.bestCost,remaining:state.remaining-choice.bestCost,done:false}\n+{\n+  \"format\": \"lobo-identities/0.1\",\n+  \"identities\": {\n+    \"DepState\": \"lobo.801aea3e54588016122925ac61dc817f\",\n+    \"HasState\": \"lobo.02ebee3832f79986ef2ae08ccc05c5d1\",\n+    \"Pick\": \"lobo.4222841b0de19e674b4b93efc35c123a\",\n+    \"RunState\": \"lobo.faf2e8df429ad1b9d21ee60888f3ead5\",\n+    \"depsReady\": \"lobo.ab86d1a973c07acf08e2dffd5f4af278\",\n+    \"has\": \"lobo.e91fdfcf0ac46f3cd27e75124a46a622\",\n+    \"model.Job\": \"study.scheduler.Job\",\n+    \"model.Summary\": \"study.scheduler.Summary\",\n+    \"module\": \"study.scheduler.logic\",\n+    \"pick\": \"lobo.f019ad4a564fd7800ae876395f6abf2b\",\n+    \"run\": \"study.scheduler.run\",\n+    \"util.reverse\": \"study.util.reverse\"\n   }\n- };\n- Summary {order:reverse(final.order),spent:final.spent,blocked:List::length(jobs)-List::length(final.completed)}\n-}\n+}\n\\ No newline at end of file\n"
+      }
+    ],
+    "last_message": "Implemented the scheduler in:\n\n- [logic.lobo](/tmp/lobo-matched-bb_c97e0/logic.lobo)\n- [logic.lobo.ids.json](/tmp/lobo-matched-bb_c97e0/logic.lobo.ids.json)\n\nValidation: `python3 check.py` passed all 7 checks.",
+    "late_visible_checks": [],
+    "changed_algorithm_files": [
+      "logic.lobo",
+      "logic.lobo.ids.json"
+    ],
+    "failing_items": []
+  },
+  "prompt": "Complete TASK.txt following GUIDE.txt. The limits are 120 seconds, 16 command-execution tool items and 6 visible check submissions. All build/check work counts in wall time. Do not delegate.\n",
+  "final_sources": {
+    "app.lobo.ids.json": "{\n  \"format\": \"lobo-identities/0.1\",\n  \"identities\": {\n    \"module\": \"study.scheduler.app\",\n    \"model.Summary\": \"study.scheduler.Summary\",\n    \"logic.run\": \"study.scheduler.run\",\n    \"model.Job\": \"study.scheduler.Job\",\n    \"SumCursor\": \"study.scheduler.app.SumCursor\",\n    \"FrameCursor\": \"study.scheduler.app.FrameCursor\",\n    \"sum_list\": \"study.scheduler.app.sum_list\",\n    \"sum_bytes\": \"study.scheduler.app.sum_bytes\",\n    \"sum_frames\": \"study.scheduler.app.sum_frames\",\n    \"digest_summary\": \"study.scheduler.app.digest_summary\",\n    \"entry\": \"study.scheduler.entry\",\n    \"bench\": \"study.scheduler.bench\"\n  }\n}\n",
+    "util.lobo": "module util;\nrecord Reverse<T> { pending:List<T>, output:List<T> }\nfn reverse<T>(items:List<T>)->List<T> {\n let final=fold(i in List::length(items), state:Reverse<T> =Reverse {pending:items,output:List::empty<T>()}) {\n  Reverse {pending:List::tail(state.pending),output:List::prepend(List::head(state.pending),state.output)}\n };\n final.output\n}\nidentities {module:\"study.util\",Reverse:\"study.util.Reverse\",reverse:\"study.util.reverse\"}\n",
+    "logic.lobo.ids.json": "{\n  \"format\": \"lobo-identities/0.1\",\n  \"identities\": {\n    \"DepState\": \"lobo.801aea3e54588016122925ac61dc817f\",\n    \"HasState\": \"lobo.02ebee3832f79986ef2ae08ccc05c5d1\",\n    \"Pick\": \"lobo.4222841b0de19e674b4b93efc35c123a\",\n    \"RunState\": \"lobo.faf2e8df429ad1b9d21ee60888f3ead5\",\n    \"depsReady\": \"lobo.ab86d1a973c07acf08e2dffd5f4af278\",\n    \"has\": \"lobo.e91fdfcf0ac46f3cd27e75124a46a622\",\n    \"model.Job\": \"study.scheduler.Job\",\n    \"model.Summary\": \"study.scheduler.Summary\",\n    \"module\": \"study.scheduler.logic\",\n    \"pick\": \"lobo.f019ad4a564fd7800ae876395f6abf2b\",\n    \"run\": \"study.scheduler.run\",\n    \"util.reverse\": \"study.util.reverse\"\n  }\n}",
+    "check.py": "import json,time,uuid\nfrom pathlib import Path\nroot=Path('.check-io');root.mkdir(exist_ok=True)\nkey=uuid.uuid4().hex\n(root/(key+'.request.json')).write_text('{}')\nresponse=root/(key+'.response.json')\nend=time.monotonic()+40\nwhile not response.exists() and time.monotonic()<end:time.sleep(.05)\nif not response.exists():raise SystemExit('controller timeout')\nprint(response.read_text())\n",
+    "AGENTS.md": "This is an isolated matched experiment. Follow TASK.txt and GUIDE.txt. Only the declared algorithm files are editable. Do not inspect other directories.\n",
+    "app.lobo": "module app;\nuse model {Summary,Job};\nuse logic {run};\nrecord SumCursor {pending:List<I64>,total:I64}\nrecord FrameCursor {pending:List<Bytes>,total:I64}\nfn sum_list(items:List<I64>)->I64 {let final=fold(i in List::length(items),state:SumCursor=SumCursor {pending:items,total:0}) {SumCursor {pending:List::tail(state.pending),total:state.total+List::head(state.pending)}}; final.total}\nfn sum_bytes(data:Bytes)->I64 {fold(i in Bytes::length(data),total:I64=0) {total+Bytes::at(data,i)}}\nfn sum_frames(items:List<Bytes>)->I64 {let final=fold(i in List::length(items),state:FrameCursor=FrameCursor {pending:items,total:0}) {FrameCursor {pending:List::tail(state.pending),total:state.total+Bytes::length(List::head(state.pending))+sum_bytes(List::head(state.pending))}}; final.total}\nfn digest_summary(value:Summary)->I64 {value.spent+value.blocked+sum_list(value.order)}\nfn entry(jobs:List<Job>,budget:I64)->Summary {logic.run(jobs,budget)}\nfn bench(jobs:List<Job>,budget:I64,repeats:I64)->I64 {fold(i in repeats,total:I64=0) {total+digest_summary(logic.run(jobs,budget+i%3))}}\n",
+    "logic.lobo": "module logic;\nuse model {Summary,Job};\nuse util {reverse};\nrecord HasState {pending:List<I64>,found:Bool}\nrecord DepState {pending:List<I64>,ok:Bool}\nrecord Pick {pending:List<Job>,best:I64,bestCost:I64}\nrecord RunState {completed:List<I64>,order:List<I64>,spent:I64,remaining:I64,done:Bool}\n\nfn has(items:List<I64>,target:I64)->Bool {\n let final=fold(i in List::length(items),state:HasState=HasState {pending:items,found:false}) {\n  HasState {pending:List::tail(state.pending),found:state.found || List::head(state.pending)==target}\n };\n final.found\n}\n\nfn depsReady(deps:List<I64>,completed:List<I64>)->Bool {\n let final=fold(i in List::length(deps),state:DepState=DepState {pending:deps,ok:true}) {\n  DepState {pending:List::tail(state.pending),ok:state.ok && has(completed,List::head(state.pending))}\n };\n final.ok\n}\n\nfn pick(jobs:List<Job>,completed:List<I64>,remaining:I64)->Pick {\n let final=fold(i in List::length(jobs),state:Pick=Pick {pending:jobs,best:-1,bestCost:0}) {\n  let job=List::head(state.pending);\n  let eligible=!has(completed,job.id) && depsReady(job.deps,completed) && job.cost<=remaining;\n  let take=eligible && (state.best==-1 || job.id<state.best);\n  Pick {pending:List::tail(state.pending),best:if take {job.id} else {state.best},bestCost:if take {job.cost} else {state.bestCost}}\n };\n final\n}\n\nfn run(jobs:List<Job>,budget:I64)->Summary {\n let final=while(state:RunState=RunState {completed:List::empty<I64>(),order:List::empty<I64>(),spent:0,remaining:budget,done:false}; !state.done) {\n  let choice=pick(jobs,state.completed,state.remaining);\n  if choice.best==-1 {\n   RunState {completed:state.completed,order:state.order,spent:state.spent,remaining:state.remaining,done:true}\n  } else {\n   RunState {completed:List::prepend(choice.best,state.completed),order:List::prepend(choice.best,state.order),spent:state.spent+choice.bestCost,remaining:state.remaining-choice.bestCost,done:false}\n  }\n };\n Summary {order:reverse(final.order),spent:final.spent,blocked:List::length(jobs)-List::length(final.completed)}\n}\n",
+    "GUIDE.txt": "Only declared algorithm files are editable; scratch/ is disposable for probes. Preserve supplied models, adapters and Lobo stable IDs. Do not inspect other directories/trials, real repository, compiler binaries or external skill homes; compiler execution for authoring/checking is allowed. No network/dependencies/IO/native calls in algorithms. Use python3 check.py for at most6 visible checks; builds/checks count within120s/16 command items. No delegation. Fixed wrappers implement input/output only. For comprehension no tools/execution, answer the stated questions using source and the BASE closed domain.\nLobo 1.11.2 is a native language. There is no projection/interpreter step. model.lobo declares the immutable DTOs. logic.lobo and its adjacent logic.lobo.ids.json are editable; app/model/util sources are fixed. Each block returns its final expression without a trailing semicolon. Use fn f(x:I64)->I64 {x+1}, let x=...; if condition {a} else {b}, &&/||/!, checked I64 arithmetic, and ==/!= comparisons. Names cannot shadow other visible names or function/type declarations. No assignment, break, continue, return keyword or for statement.\nRecords: record Pair {left:I64,right:I64}; Pair {left:1,right:2}; pair.left; Pair {...pair,left:3}. Variants: match event {Credit(n)=> expression,Debit(n)=> expression,Lock=> expression,Unlock=> expression}. Every case must occur. Expected types infer case owners. Parenthesize complex match subjects: match (cursor.best) {...}.\nLists: List<T>, List::empty<I64>(), List::prepend(value,list), List::length(list), List::head(list), List::tail(list). Head/tail require nonempty. Prepend reverses order; the supplied util.reverse<T> restores order and may infer T. Lists are persistent; no indexing, append or mutation operation.\nCounted loops carry one typed value: fold(i in n,total:I64=0) {total+i}. The index runs 0..n-1; zero iterations return the initial state. For multiple variables, carry a record: fold(i in List::length(items),state:Cursor=Cursor {pending:items,total:0}) {Cursor {pending:List::tail(state.pending),total:state.total+List::head(state.pending)}}. State-driven loop: while(state:State=initial; condition_using_state) {new_state}. To stop early, carry a Bool and test it in the loop condition. Finite execution fuel/heap apply; do not use deep recursive traversal.\nBytes: Bytes::length(data), Bytes::at(data,index) returns 0..255, Bytes::slice(data,start,count), Bytes::empty(), Bytes::push(data,value). Guard bounds before at/slice. List<Bytes> is supported. Remainder uses %, division truncates toward zero. Ordinary expected failures are values in the declared DTO, not runtime faults.\nNew functions/records/variants need identity entries. Existing IDs must stay stable. After adding declarations, run the explicit authoring command below (it only updates the managed identity map). Then use python3 check.py.\n\n/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/matched-study-20261123/freeze/lobo identities sync logic.lobo --source model.lobo --source util.lobo\n",
+    "model.lobo": "module model;\nrecord Job { id:I64,cost:I64,deps:List<I64> }\nrecord Summary {order:List<I64>,spent:I64,blocked:I64}\nidentities {module:\"study.scheduler.model\",Job:\"study.scheduler.Job\",Summary:\"study.scheduler.Summary\"}\n",
+    "TASK.txt": "Task family: scheduler. Phase: construction.\nImplement run(jobs,budget)->Summary(order,spent,blocked). Job fields id,cost,deps. Jobs have unique IDs exactly0..n-1, arrive in arbitrary order,0<=n<=24,0<=cost<=64,0<=budget<=512. deps contains valid IDs, may repeat and may contain self-dependencies or cycles. Start with no completed jobs. Repeatedly choose the LOWEST ID among unfinished jobs whose every dependency is completed and whose cost<=remaining budget; execute it, append its ID to order, subtract its cost. A zero-cost job can run at zero budget. If no eligible fitting job remains, stop. spent is total executed cost. blocked counts EVERY unfinished job, whether blocked by dependencies or budget. Do not stop merely because a lower-ID job is unaffordable.\n\nClosed input domain (shared across languages): input is exactly one object with only the stated keys. ledger: {initial,events}, initial integer 0..1000000, at most32 events; each event exactly [kind,amount], integer kind0=Credit,1=Debit,2=Lock,3=Unlock; amount integer -1000000..1000001, ignored for locks. Change adds kind4=Undo, its amount ignored. scheduler: {jobs,budget}, budget integer0..512; at most24 jobs, each exactly {id,cost,deps}, IDs are unique0..n-1 in arbitrary order, cost integer0..64; deps list of valid IDs, may repeat/cycle/self; change adds required priority integer -1000..1000. frames: {data,limit}, data even-length hex representing at most512 bytes (upper/lowercase input accepted), limit integer0..64. No extra keys. JSON booleans are not integers. Output Summary fields are exactly those in model; integer fields use JSON numbers (not strings), sequences preserve order; frames use lowercase hex strings, including \"\" for empty payload. These are the only admissible witness/counterexample inputs in comprehension, which uses BASE, not change, domain.\n\nRequired signature: run(jobs:List<Job>,budget:I64) -> Summary.\n\nEditable files: logic.lobo, logic.lobo.ids.json. scratch/ probes are permitted but not graded. Run python3 check.py. All other supplied files are read-only.\n"
+  },
+  "raw_file_hashes": {
+    "assignment.json": {
+      "sha256": "ea0c04ba2d7c9e8493b9fa519539c7afd4d72cac5bc8cb4354b1198b71c05b2a",
+      "bytes": 130
+    },
+    "stderr.txt": {
+      "sha256": "8bc5a04ef39fcbdffc8eccec711d12e0b4bd559f67a4f685d2c2f508878b1818",
+      "bytes": 311
+    },
+    "command.json": {
+      "sha256": "f7055478068f740289adf1bcd7eba152d6f1acb43d1b330a169d91378d6c4c1b",
+      "bytes": 594
+    },
+    "prompt.txt": {
+      "sha256": "8b1c09bfc6b2642d237a8cc652ac42bf0e729c9fe0d2c22cadd3c1c91d6bdedf",
+      "bytes": 191
+    },
+    "events.jsonl": {
+      "sha256": "f8fcbf88899159cd84d6b42c3ff8d984dd0130365ad571803b9a59c78ab25ad1",
+      "bytes": 20154
+    },
+    "result.json": {
+      "sha256": "9b0807ded05b7c3b84c3abe98a0b30eab54c50fb04ddb8b8dde55f7b456c39ae",
+      "bytes": 101760
+    },
+    "last-message.txt": {
+      "sha256": "a0a8ef92ab7095ef0c645bb20c1e5eebe235a22cc033dc99cd49c150c339f7e3",
+      "bytes": 209
+    },
+    "heldout/program": {
+      "sha256": "630ee332aa5ea2e0a5d277374ab4499c98b0284248548d3467bdd310e89303e4",
+      "bytes": 39272
+    },
+    "heldout/result.json": {
+      "sha256": "bc01f7e69cfd5b7f22eaeac0da8538e90fd15fb93dbe1578c7dbda96805dd7e0",
+      "bytes": 89104
+    },
+    "workspace-final/app.lobo.ids.json": {
+      "sha256": "9a638f1b71bc04afcf7a001121fc0d08b629c3823afa3dad6e19c42f89cf2ed3",
+      "bytes": 615
+    },
+    "workspace-final/util.lobo": {
+      "sha256": "675dff309d63957c2322be1f6b18a39808f1f27ff17a41210d57c8b8bfb9b343",
+      "bytes": 436
+    },
+    "workspace-final/logic.lobo.ids.json": {
+      "sha256": "62176eca28dcd852bb1e03f2f6c097ef2f7bdf357ab824318fa2feff873b0b48",
+      "bytes": 649
+    },
+    "workspace-final/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "workspace-final/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "workspace-final/app.lobo": {
+      "sha256": "3450bad45b8b2ae8054b409f8f8d4a1a12886c540a04d45ce20f4c24d9867508",
+      "bytes": 1074
+    },
+    "workspace-final/logic.lobo": {
+      "sha256": "62459fda75d91a5cd7e7c76c9435930c9c5218e7ceae8db4d7ad00b9ab41bb72",
+      "bytes": 2040
+    },
+    "workspace-final/GUIDE.txt": {
+      "sha256": "fcff9db3fb2d0c5bae9944b2beea36508c7ab21966348f111ab78117b2841a2e",
+      "bytes": 3045
+    },
+    "workspace-final/model.lobo": {
+      "sha256": "2f57c6917dce5820d78292bdbaa7fba639b9c1b0e6a01a80a3cfcba0a78662b1",
+      "bytes": 219
+    },
+    "workspace-final/TASK.txt": {
+      "sha256": "b76e49185bbc6503c43eb5419a87bf6d5cad57eea001738ebdc9beb44bffa316",
+      "bytes": 2071
+    },
+    "initial/app.lobo.ids.json": {
+      "sha256": "9a638f1b71bc04afcf7a001121fc0d08b629c3823afa3dad6e19c42f89cf2ed3",
+      "bytes": 615
+    },
+    "initial/util.lobo": {
+      "sha256": "675dff309d63957c2322be1f6b18a39808f1f27ff17a41210d57c8b8bfb9b343",
+      "bytes": 436
+    },
+    "initial/logic.lobo.ids.json": {
+      "sha256": "03968fd8317583ead0ec8479b77233392f86af6d25a7700b74ce79ec5f6587c3",
+      "bytes": 263
+    },
+    "initial/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "initial/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "initial/app.lobo": {
+      "sha256": "3450bad45b8b2ae8054b409f8f8d4a1a12886c540a04d45ce20f4c24d9867508",
+      "bytes": 1074
+    },
+    "initial/logic.lobo": {
+      "sha256": "925852eba65381f6e16ba0740f9d9f02cb36a422968f03eafb7fff44ac6561f1",
+      "bytes": 174
+    },
+    "initial/GUIDE.txt": {
+      "sha256": "fcff9db3fb2d0c5bae9944b2beea36508c7ab21966348f111ab78117b2841a2e",
+      "bytes": 3045
+    },
+    "initial/model.lobo": {
+      "sha256": "2f57c6917dce5820d78292bdbaa7fba639b9c1b0e6a01a80a3cfcba0a78662b1",
+      "bytes": 219
+    },
+    "initial/TASK.txt": {
+      "sha256": "b76e49185bbc6503c43eb5419a87bf6d5cad57eea001738ebdc9beb44bffa316",
+      "bytes": 2071
+    },
+    "check-00/program": {
+      "sha256": "630ee332aa5ea2e0a5d277374ab4499c98b0284248548d3467bdd310e89303e4",
+      "bytes": 39272
+    },
+    "check-00/result.json": {
+      "sha256": "57a273609c62d5488f4a7f47357fafe840e438aa06416c014e9701f033dfffe3",
+      "bytes": 5820
+    },
+    "heldout/source/app.lobo.ids.json": {
+      "sha256": "9a638f1b71bc04afcf7a001121fc0d08b629c3823afa3dad6e19c42f89cf2ed3",
+      "bytes": 615
+    },
+    "heldout/source/util.lobo": {
+      "sha256": "675dff309d63957c2322be1f6b18a39808f1f27ff17a41210d57c8b8bfb9b343",
+      "bytes": 436
+    },
+    "heldout/source/logic.lobo.ids.json": {
+      "sha256": "62176eca28dcd852bb1e03f2f6c097ef2f7bdf357ab824318fa2feff873b0b48",
+      "bytes": 649
+    },
+    "heldout/source/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "heldout/source/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "heldout/source/app.lobo": {
+      "sha256": "3450bad45b8b2ae8054b409f8f8d4a1a12886c540a04d45ce20f4c24d9867508",
+      "bytes": 1074
+    },
+    "heldout/source/logic.lobo": {
+      "sha256": "62459fda75d91a5cd7e7c76c9435930c9c5218e7ceae8db4d7ad00b9ab41bb72",
+      "bytes": 2040
+    },
+    "heldout/source/GUIDE.txt": {
+      "sha256": "fcff9db3fb2d0c5bae9944b2beea36508c7ab21966348f111ab78117b2841a2e",
+      "bytes": 3045
+    },
+    "heldout/source/model.lobo": {
+      "sha256": "2f57c6917dce5820d78292bdbaa7fba639b9c1b0e6a01a80a3cfcba0a78662b1",
+      "bytes": 219
+    },
+    "heldout/source/TASK.txt": {
+      "sha256": "b76e49185bbc6503c43eb5419a87bf6d5cad57eea001738ebdc9beb44bffa316",
+      "bytes": 2071
+    },
+    "workspace-final/.check-io/1a50996e23bc4dd291e65edb03763a0e.response.json": {
+      "sha256": "ef99615b1cf7e3802851893ede16ea9481e83b3ba6789cafb9176d4883f61d12",
+      "bytes": 70
+    },
+    "workspace-final/.check-io/1a50996e23bc4dd291e65edb03763a0e.request.json": {
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    "check-00/source/app.lobo.ids.json": {
+      "sha256": "9a638f1b71bc04afcf7a001121fc0d08b629c3823afa3dad6e19c42f89cf2ed3",
+      "bytes": 615
+    },
+    "check-00/source/util.lobo": {
+      "sha256": "675dff309d63957c2322be1f6b18a39808f1f27ff17a41210d57c8b8bfb9b343",
+      "bytes": 436
+    },
+    "check-00/source/logic.lobo.ids.json": {
+      "sha256": "62176eca28dcd852bb1e03f2f6c097ef2f7bdf357ab824318fa2feff873b0b48",
+      "bytes": 649
+    },
+    "check-00/source/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "check-00/source/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "check-00/source/app.lobo": {
+      "sha256": "3450bad45b8b2ae8054b409f8f8d4a1a12886c540a04d45ce20f4c24d9867508",
+      "bytes": 1074
+    },
+    "check-00/source/logic.lobo": {
+      "sha256": "62459fda75d91a5cd7e7c76c9435930c9c5218e7ceae8db4d7ad00b9ab41bb72",
+      "bytes": 2040
+    },
+    "check-00/source/GUIDE.txt": {
+      "sha256": "fcff9db3fb2d0c5bae9944b2beea36508c7ab21966348f111ab78117b2841a2e",
+      "bytes": 3045
+    },
+    "check-00/source/model.lobo": {
+      "sha256": "2f57c6917dce5820d78292bdbaa7fba639b9c1b0e6a01a80a3cfcba0a78662b1",
+      "bytes": 219
+    },
+    "check-00/source/TASK.txt": {
+      "sha256": "b76e49185bbc6503c43eb5419a87bf6d5cad57eea001738ebdc9beb44bffa316",
+      "bytes": 2071
+    }
+  }
+}

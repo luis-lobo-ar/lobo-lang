@@ -56,6 +56,15 @@ lobo explain --base REV --diagnostic DIAG --json
 lobo test --base REV --changed ID --reuse-from RECEIPT --json
 ```
 
+A second **proposed authoring command** could combine source edits, explicit identity synchronization
+and checking under one requested base, returning a diff/diagnostic receipt. It must preserve existing IDs
+and leave failed edits as an inspectable draft. This is an explicit write operation; ordinary check stays
+read-only. A small wrapper could be evaluated before implementing a complete semantic store:
+
+```text
+lobo author --base REV --patch change.patch --sync-identities --check --json
+```
+
 A context result should include requested base, subject IDs, checked content/dependency hashes, toolchain,
 provider/configuration identities, obligations, omitted categories and expansion handles. Mandatory action,
 capability and precondition facts must survive truncation; otherwise return incomplete. Never silently resolve
@@ -200,6 +209,12 @@ resource scope and remaining quota. A deterministic mock may return a value with
 not mint a capability usable by another real operation. Tests using a mock establish behavior under that
 provider, not integration with the real service. Native tests remain required.
 
+A mock does not make an action-bearing signature pure. The current selective test-session prototype
+still cannot reuse an actionful check merely because its provider happens to be deterministic. Native
+compiled tests or an explicitly identified future replay/provider harness must exercise that configuration.
+Provider replacement must preserve native quotas and audit identity; it cannot reset budgets or relabel
+real native IO as a pure observation.
+
 The authority model covers the real native-call branch with two permission atoms. It checks subset-only
 binding and declared/authorized native calls, and has a positive-service obligation to reject an always-deny
 "safe" design. It does not model provider dispatch, generics, mock fidelity, OS sandboxing, rate-limit races,
@@ -236,3 +251,23 @@ if a library/helper addresses the measured problem. Use preregistered fresh task
 keep all failures and avoid selecting tasks from the exact examples used to design the feature.
 The goal remains better software construction, comprehension and changes under fair budgets. Reduced
 tokens are a secondary cost outcome, never a substitute for correctness or evidence freshness.
+
+Any subsequently selected syntax change must begin with failing conformance/behavior tests and update
+parsing, checking, native C/LLVM paths, checked-artifact validation, VS Code highlighting/navigation,
+reference/skill documentation and the decision ledger together. Preserve stable IDs and frozen research
+fixtures. These are future acceptance gates, not work performed or authorized by this proposal.
+
+A post-registration documentation lesson from this pilot is also relevant to agent-facing APIs: derive
+machine-readable argument bounds and response schemas from one contract, and keep schema metadata out
+of payload examples. The new shared prose omitted the scheduler validator's24-entry dependency ceiling;
+one Python response copied a keys metadata member from the response description while getting all
+content items right. Inputs and primary grading were preserved. These observations motivate a schema
+consistency check and concrete payload examples; they do not prove a language or documentation cause.
+
+In the completed pilot, all six Lobo development candidates pass, while Lobo uses a median7 command
+items per development task versus Blood5, Rust4 and Python4. Identity synchronization/inspection is a
+candidate source of extra tool turns, not evidence that stable IDs should be removed. Three recovered
+Blood diagnostics give concrete examples of actionable feedback (literal typing, unhandled Vec.pop
+failure, i64/u64 conversion); Lobo had no visible compile errors in this cohort. These are observations,
+not a causal diagnostic or authoring-wrapper experiment. They strengthen the case for testing tooling
+before adding syntax; no core expressiveness failure was observed on the selected small tasks.

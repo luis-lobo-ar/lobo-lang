@@ -1,0 +1,2429 @@
+{
+  "result": {
+    "assignment": {
+      "index": 26,
+      "repeat": 0,
+      "family": "frames",
+      "phase": "construction",
+      "language": "blood",
+      "reasoning": "high"
+    },
+    "command": [
+      "codex",
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--json",
+      "--sandbox",
+      "workspace-write",
+      "--skip-git-repo-check",
+      "--disable",
+      "multi_agent",
+      "--disable",
+      "multi_agent_v2",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "memories",
+      "-C",
+      "/tmp/lobo-matched-pu9k8_pr",
+      "-m",
+      "gpt-5.6-luna",
+      "-c",
+      "model_reasoning_effort=\"high\"",
+      "-c",
+      "approval_policy=\"never\"",
+      "--output-last-message",
+      "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-26/last-message.txt",
+      "-"
+    ],
+    "deadline_s": 120,
+    "tool_limit": 16,
+    "check_limit": 6,
+    "started_unix": 1798414741.7521806,
+    "load_before": [
+      0.919921875,
+      1.048828125,
+      1.140625
+    ],
+    "status": "completed",
+    "exit_code": 0,
+    "agent_wall_s": 57.86665430897847,
+    "usage": {
+      "input_tokens": 106810,
+      "cached_input_tokens": 100385,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 2562,
+      "reasoning_output_tokens": 1330
+    },
+    "command_tool_items": 6,
+    "check_requests": 2,
+    "checks": [
+      {
+        "index": 0,
+        "start_s": 31.713638437911868,
+        "end_s": 31.997547142906114,
+        "feedback": {
+          "status": "compile_error",
+          "diagnostic": "[check] rejected type_mismatch: expected `i64`, found `u64`: convert it with `.to_i64()` (study.run) at logic.blood:9:47 (expr 25)\n --> logic.blood:9:47\n  |\n9 |             return Summary { frames, consumed:start, error:3 }\nerror: 1 definition(s) refused\n"
+        }
+      },
+      {
+        "index": 1,
+        "start_s": 39.92685942281969,
+        "end_s": 41.586919233901426,
+        "feedback": {
+          "status": "pass",
+          "passed": 9,
+          "total": 9,
+          "failures": []
+        }
+      }
+    ],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "command_execution",
+      "command_execution",
+      "agent_message",
+      "file_change",
+      "command_execution",
+      "file_change",
+      "command_execution",
+      "agent_message",
+      "command_execution",
+      "agent_message"
+    ],
+    "load_after": [
+      1.513671875,
+      1.24169921875,
+      1.203125
+    ],
+    "grading": {
+      "issues": [],
+      "build": {
+        "ok": true,
+        "command": [
+          "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/setup/toolchain/blood",
+          "build",
+          "study.main",
+          "-o",
+          "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-26/heldout/program"
+        ],
+        "exit_code": 0,
+        "stdout": "ok: built study.main -> /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/run/trial-26/heldout/program\n",
+        "stderr": "",
+        "cache": "fresh external temporary; removed after build"
+      },
+      "cases": [
+        {
+          "input": {
+            "data": "",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 0
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0000",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "02010102",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [
+              "0101"
+            ],
+            "consumed": 4,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "0101"
+            ],
+            "consumed": 4,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "02010103",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 2
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "02",
+            "limit": 1
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0201",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 1
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "051365f05398530262fb5d0000",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [
+              "1365f05398",
+              "62fb",
+              ""
+            ],
+            "consumed": 13,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "1365f05398",
+              "62fb",
+              ""
+            ],
+            "consumed": 13,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "035a73fac705bda264be39ba072a1b06995c0781c80000094e9c28dd7e85a4e76ce9",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [
+              "5a73fa",
+              "bda264be39",
+              "2a1b06995c0781",
+              ""
+            ],
+            "consumed": 23,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "5a73fa",
+              "bda264be39",
+              "2a1b06995c0781",
+              ""
+            ],
+            "consumed": 23,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04c25173f57b0349c5768407de12b86eb073db14",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [
+              "c25173f5",
+              "49c576"
+            ],
+            "consumed": 11,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "c25173f5",
+              "49c576"
+            ],
+            "consumed": 11,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "032780be65060e033ccd3df047",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04938fefa8b901fafa00",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "039a1f0fc8074c9cf7555dbae7320000055f09b320d30e043654c60555",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0000036277542d02aaf8a205cd66f13077cb",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [
+              "",
+              "627754",
+              "aaf8",
+              "cd66f13077"
+            ],
+            "consumed": 18,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "",
+              "627754",
+              "aaf8",
+              "cd66f13077"
+            ],
+            "consumed": 18,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "000004e4851829aa",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "026852ba02175e7504900fcf0775",
+            "limit": 1
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "012020",
+            "limit": 4
+          },
+          "expected": {
+            "frames": [
+              "20"
+            ],
+            "consumed": 3,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "20"
+            ],
+            "consumed": 3,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "000003219c1bd803c0e420c4",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [
+              "",
+              "219c1b",
+              "c0e420"
+            ],
+            "consumed": 12,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "",
+              "219c1b",
+              "c0e420"
+            ],
+            "consumed": 12,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04e7afecf7790930f695567fb4d3a46b260000085e2632cbb475881f51081a5a6a0473977ee04a",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [
+              "e7afecf7"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "e7afecf7"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0421b9cff7a003ba3fddd6060db223b4af97dc0922ac5f483c265efd88ba06defa9b4506652305023404fecd05",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [
+              "21b9cff7",
+              "ba3fdd"
+            ],
+            "consumed": 11,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "21b9cff7",
+              "ba3fdd"
+            ],
+            "consumed": 11,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "098b702728e5d3964f4f36",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "09fd2eacb07d078c89c8e808c7c144c96c4a5f2fd903c1daa43f04bfbc5e3710075ae6a9e91aa7ed80075617713eb505bb",
+            "limit": 4
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "05946abb91f53f07f38c2a9c490e19b5",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [
+              "946abb91f5",
+              "f38c2a9c490e19"
+            ],
+            "consumed": 16,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "946abb91f5",
+              "f38c2a9c490e19"
+            ],
+            "consumed": 16,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "06b640456ff856f8043e6eaf4da80275fe7306a7f09851026bed010303025225",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "05e482134a03c60453cfe7121b08acb8c5d3c8a7c43a6a",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [
+              "e482134a03",
+              "53cfe712"
+            ],
+            "consumed": 13,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "e482134a03",
+              "53cfe712"
+            ],
+            "consumed": 13,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "03d6371d2a014c4c00",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "061ffe14978fd52c019090",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [
+              "1ffe14978fd5",
+              "90"
+            ],
+            "consumed": 11,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "1ffe14978fd5",
+              "90"
+            ],
+            "consumed": 11,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "090563d7bccfc608ef8a1104f3c81c07",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0479285e5f5e07d6c683a9b8dade3809338cd6dbb44cf36d81510273cc3f04a0715102640588246acbb091",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "05e2fd7634d45e",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 2
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "01e9e909e8453aeb5b07cfb672ab040113263e7801a2a3",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [
+              "e9"
+            ],
+            "consumed": 3,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "e9"
+            ],
+            "consumed": 3,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0000052f1fd6c3ac930666af77bd26fc6b0811fd544f296556ba50",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [
+              "",
+              "2f1fd6c3ac"
+            ],
+            "consumed": 9,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "",
+              "2f1fd6c3ac"
+            ],
+            "consumed": 9,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "09721288fc6ad43eb3588f",
+            "limit": 1
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "09f2e6a9a9769d693c987a047b929503a5022f92c1",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "033d90f2bf0617b9580a5efb8b021226380000038299b5",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [
+              "3d90f2",
+              "17b9580a5efb",
+              "1226",
+              ""
+            ],
+            "consumed": 19,
+            "error": 1
+          },
+          "actual": {
+            "frames": [
+              "3d90f2",
+              "17b9580a5efb",
+              "1226",
+              ""
+            ],
+            "consumed": 19,
+            "error": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0579ab79ece069",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0000",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "040a2d23af09",
+            "limit": 1
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0740853c57ab3783bd0921cfa463db92e29b8162032838b515",
+            "limit": 4
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "02ea2e1806ab9fc1306e01aa04762794f7280353d3274d07033526eb973a163001f2f2",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "028d55e200",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [
+              "8d55"
+            ],
+            "consumed": 4,
+            "error": 1
+          },
+          "actual": {
+            "frames": [
+              "8d55"
+            ],
+            "consumed": 4,
+            "error": 1
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "03ea4b88bd03e1e613da054480b22c57f909c0ae98cd52524708f0b6",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [
+              "ea4b88",
+              "e1e613"
+            ],
+            "consumed": 10,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "ea4b88",
+              "e1e613"
+            ],
+            "consumed": 10,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04e76889f8d008925af302ccc37a3620",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [
+              "e76889f8"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "e76889f8"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "00000741fa3a42f32bfdd205029777ecbfbb054f3c9f5aba3e02de9b79",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "096ad800a500876e79f34804ae7117f3290899cf5afdbf9f6f47",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "03a4f357ee000009e4b326f4e192ab03845609b22a7322a6b42c258da9086ae22615a292ebc1670001",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0720e48c48f8008f5f07bef96a11a3041ef70000084954b0278951f91b6208b86de5cecfcb57460f",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04e6884f9b58036281bb9e000008452645382b8cf9ab43017171",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [
+              "e6884f9b",
+              "6281bb",
+              "",
+              "452645382b8cf9ab",
+              "71"
+            ],
+            "consumed": 26,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "e6884f9b",
+              "6281bb",
+              "",
+              "452645382b8cf9ab",
+              "71"
+            ],
+            "consumed": 26,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "000007576b029844af5fae013a",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04a2bad5ee1f09e9635f3c6b234f40151903a821551e0000",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [
+              "a2bad5ee"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "a2bad5ee"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "02e90ff808e047769f92e1bf50be",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [
+              "e90f"
+            ],
+            "consumed": 4,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "e90f"
+            ],
+            "consumed": 4,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "05fccc1ab1ba4d077955ae49747ec077000006a2b55e02f0d87f085b54761102e6a8a76d",
+            "limit": 4
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0283e06304c146d81dfc07561ffa6529819d1b01dada07fe3f31c45e25782d02c519de",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [
+              "83e0"
+            ],
+            "consumed": 4,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "83e0"
+            ],
+            "consumed": 4,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "087055cd7ffc546b49150644b7b680f484a9068d3b36659fc9",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "024786cd01e6e605f23ab0b645d706e1c896b41161650434fceb97b2",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [
+              "4786",
+              "e6",
+              "f23ab0b645",
+              "e1c896b41161",
+              "34fceb97"
+            ],
+            "consumed": 28,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "4786",
+              "e6",
+              "f23ab0b645",
+              "e1c896b41161",
+              "34fceb97"
+            ],
+            "consumed": 28,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04db9bbc1244084441b76f7212c2847508ffb990767a60a95091",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "06dddf4a802ba3540703743487179bfbdf04c0e801ea930388a9cafb045fe72db124",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0381cdc21007e0759eaf017e8fb00460b16e0d8c01b1b100",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0291d96a0668652785274aea056ca55308178307d38ba7ffa9e61fb20805a2267da6706827",
+            "limit": 1
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "02a3b659075ad2fcd13020b5fe072e0f68164962a80e034d4cce6709f8a1938ecd194753c802",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [
+              "a3b6"
+            ],
+            "consumed": 4,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "a3b6"
+            ],
+            "consumed": 4,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "09a23fb30fe55b508ad39008ebc655cfe2b471452107dab0d5501d1be1c804a28491ca8103c8188b6b081bf75c96917db113d6",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04765a0ec09e04a4b673fdca03c5595371096a342c5877c7a90f3a53",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0867945761015cd95f4801adad",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "02bba66103dc2ce0e8000009778bf9ef2b50c74aeb6108262c0d47822f10c52c09aa322500f0bf22f25d21",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [
+              "bba6",
+              "dc2ce0",
+              ""
+            ],
+            "consumed": 11,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "bba6",
+              "dc2ce0",
+              ""
+            ],
+            "consumed": 11,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04b8729ddba2066851bd1777616503ad4ba79f093111b8bae3a440e68dee074f5b566460bd29aa0268ab14",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [
+              "b8729ddb",
+              "6851bd177761",
+              "ad4ba7"
+            ],
+            "consumed": 19,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "b8729ddb",
+              "6851bd177761",
+              "ad4ba7"
+            ],
+            "consumed": 19,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "08cfb993bd794a20f5b009cabb2f75c0d886b39993058b633c134683021adcf608999c48bb2dc2883b",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0696d75bd749563f",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 2
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 2
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0702fd15d42ac5f9d00338aee6cc08c6be9829ef73b8dc3b092b72571355fa080d8df80524e32f0229610000",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [
+              "02fd15d42ac5f9",
+              "38aee6"
+            ],
+            "consumed": 14,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "02fd15d42ac5f9",
+              "38aee6"
+            ],
+            "consumed": 14,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "00000576d13605ef71088b66359c490667d34b",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [
+              "",
+              "76d13605ef",
+              "8b66359c490667d3"
+            ],
+            "consumed": 19,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "",
+              "76d13605ef",
+              "8b66359c490667d3"
+            ],
+            "consumed": 19,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "03cc963ea0090d10d1e12806900433c4015b5b",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [
+              "cc963e"
+            ],
+            "consumed": 5,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "cc963e"
+            ],
+            "consumed": 5,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "06bf2b6ba342cb05097e9b7369c345b8d99a280000",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "082f1e75c8a31e7d3e07",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "07986790eaac55f16b00000628aba12565ebe9",
+            "limit": 4
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "047b6d07b4a307c4382ee4367b8747",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [
+              "7b6d07b4"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "7b6d07b4"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "06c59ee574b680f209975a77dfd8b4c888779a000002cb2ef90902098a5a02eaca296130",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04955804f9ea",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "011a1a013939085ef5e5e9d46f0f4cbf0182820432c8225571",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [
+              "1a",
+              "39"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "1a",
+              "39"
+            ],
+            "consumed": 6,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "07fd84877b2514ca8605555c5c8f39d504cde970e0060000",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [
+              "fd84877b2514ca",
+              "555c5c8f39",
+              "cde970e0",
+              ""
+            ],
+            "consumed": 24,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "fd84877b2514ca",
+              "555c5c8f39",
+              "cde970e0",
+              ""
+            ],
+            "consumed": 24,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0000",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "03056669d4072c191227257b6987057d3706f1ab56",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [
+              "056669"
+            ],
+            "consumed": 5,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "056669"
+            ],
+            "consumed": 5,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "026648ae078523b060d865fcf10166660000000005f6aa08542c29",
+            "limit": 4
+          },
+          "expected": {
+            "frames": [
+              "6648"
+            ],
+            "consumed": 4,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "6648"
+            ],
+            "consumed": 4,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "091e7e4a8be77640feceda03aa68425408971084096d4e76ad1201393906c22e16e696b2",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "011e1e0247a2e9037b224dea052522d3d0ddc7",
+            "limit": 7
+          },
+          "expected": {
+            "frames": [
+              "1e",
+              "47a2",
+              "7b224d",
+              "2522d3d0dd"
+            ],
+            "consumed": 19,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "1e",
+              "47a2",
+              "7b224d",
+              "2522d3d0dd"
+            ],
+            "consumed": 19,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "035ca75558",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "06016497d0525472091aefb7e1eb5dc26802150464517d9fd109b817d1d6a8266382bce5038458a0",
+            "limit": 1
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0000077f407a49fa725d4b0425959fc821",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              ""
+            ],
+            "consumed": 2,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "098073ebaf2ce63ba1d24d0123",
+            "limit": 5
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "04fa10dff5de02f7dfd606cd261823f2f61603414b14a0051135ae8b68e8",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0351c699b0037bd34694",
+            "limit": 6
+          },
+          "expected": {
+            "frames": [
+              "51c699",
+              "7bd346"
+            ],
+            "consumed": 10,
+            "error": 0
+          },
+          "actual": {
+            "frames": [
+              "51c699",
+              "7bd346"
+            ],
+            "consumed": 10,
+            "error": 0
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "0306c7663304ab3c63ed370000029e943206ceac93bfc3a635",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "024dc31003664172190000044cb631ee210873a9f4b509cf555648",
+            "limit": 4
+          },
+          "expected": {
+            "frames": [
+              "4dc3",
+              "664172",
+              "",
+              "4cb631ee"
+            ],
+            "consumed": 17,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "4dc3",
+              "664172",
+              "",
+              "4cb631ee"
+            ],
+            "consumed": 17,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "099e0063300bf151294ef5",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "02ca2cf608db1da83bb6d94627d8",
+            "limit": 0
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "033a7ea86001222206d618f9b2a1225c08bd6c902a7a1a2464ff096b424a6b0ca4676acdb0087d0391d58824be26",
+            "limit": 8
+          },
+          "expected": {
+            "frames": [
+              "3a7ea8",
+              "22",
+              "d618f9b2a122",
+              "bd6c902a7a1a2464"
+            ],
+            "consumed": 26,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "3a7ea8",
+              "22",
+              "d618f9b2a122",
+              "bd6c902a7a1a2464"
+            ],
+            "consumed": 26,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "039796406d0000000004902806591707fc9e57c25f802abd",
+            "limit": 3
+          },
+          "expected": {
+            "frames": [
+              "979640",
+              "",
+              ""
+            ],
+            "consumed": 9,
+            "error": 3
+          },
+          "actual": {
+            "frames": [
+              "979640",
+              "",
+              ""
+            ],
+            "consumed": 9,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "08bdbd88ce9739748ea20742b568114fac036e09fb404f2c5e7f09787e92000007506eafee29d320770998ea98c525f915610f82",
+            "limit": 2
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        },
+        {
+          "input": {
+            "data": "05a092e43b70c102c8481008f85ab6c14a92a879",
+            "limit": 4
+          },
+          "expected": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "actual": {
+            "frames": [],
+            "consumed": 0,
+            "error": 3
+          },
+          "error": null,
+          "ok": true
+        }
+      ],
+      "accepted": true,
+      "total": 96,
+      "passed": 96
+    },
+    "accepted": true,
+    "workspace": "/tmp/lobo-matched-pu9k8_pr"
+  },
+  "detail": {
+    "index": 26,
+    "assignment": {
+      "index": 26,
+      "repeat": 0,
+      "family": "frames",
+      "phase": "construction",
+      "language": "blood",
+      "reasoning": "high"
+    },
+    "commands": [
+      {
+        "command": "/usr/bin/zsh -lc \"sed -n '1,240p' TASK.txt\"",
+        "exit_code": 0,
+        "output": "Task family: frames. Phase: construction.\nImplement run(data,limit)->Summary(frames,consumed,error). data is bytes of length<=512;0<=limit<=64. Each frame is one unsigned length byte n, followed by n payload bytes, followed by one checksum byte equal to sum(payload)%256. Empty payload is valid and needs checksum0. Parse from left to right, retaining payloads in input order. At a frame start: first reject n>limit with error3 EVEN IF payload/checksum is missing; otherwise missing payload/checksum is error1; otherwise wrong checksum is error2. Stop on the first error. consumed is the offending frame's START offset; retain only earlier valid frames. With no error, consumed=len(data),error=0. Empty input succeeds. frames is a list of bytes values, not decoded text.\n\nClosed input domain (shared across languages): input is exactly one object with only the stated keys. ledger: {initial,events}, initial integer 0..1000000, at most32 events; each event exactly [kind,amount], integer kind0=Credit,1=Debit,2=Lock,3=Unlock; amount integer -1000000..1000001, ignored for locks. Change adds kind4=Undo, its amount ignored. scheduler: {jobs,budget}, budget integer0..512; at most24 jobs, each exactly {id,cost,deps}, IDs are unique0..n-1 in arbitrary order, cost integer0..64; deps list of valid IDs, may repeat/cycle/self; change adds required priority integer -1000..1000. frames: {data,limit}, data even-length hex representing at most512 bytes (upper/lowercase input accepted), limit integer0..64. No extra keys. JSON booleans are not integers. Output Summary fields are exactly those in model; integer fields use JSON numbers (not strings), sequences preserve order; frames use lowercase hex strings, including \"\" for empty payload. These are the only admissible witness/counterexample inputs in comprehension, which uses BASE, not change, domain.\n\nRequired signature: run(data:Vec<u8>,limit:i64) -> Summary.\n\nEditable files: logic.blood. scratch/ probes are permitted but not graded. Run python3 check.py. All other supplied files are read-only.\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc \"sed -n '1,260p' GUIDE.txt\"",
+        "exit_code": 0,
+        "output": "Only declared algorithm files are editable; scratch/ is disposable for probes. Preserve supplied models, adapters and Lobo stable IDs. Do not inspect other directories/trials, real repository, compiler binaries or external skill homes; compiler execution for authoring/checking is allowed. No network/dependencies/IO/native calls in algorithms. Use python3 check.py for at most6 visible checks; builds/checks count within120s/16 command items. No delegation. Fixed wrappers implement input/output only. For comprehension no tools/execution, answer the stated questions using source and the BASE closed domain.\nBlood 0.0.25 compact task guide. namespace study applies to all files; no imports. Use fully qualified std names or prelude names Vec, Option. Functions: pub fn run(xs:Vec<i64>)->i64 { let sum:i64=0; for x in xs { sum += x }; sum }. let is mutable; no let mut. Semicolons are optional. A block's last expression is its value. Use if/else, while, for, match; return/break/continue work. Structs: pub struct A { pub n:i64 }; construct A { n:1 }. @derive(Copy) for scalar enums. Enum expressions .Credit(3), .Lock when Event is expected, otherwise Event.Credit(3); patterns .Credit(n), .Lock. No Rust :: notation. Option expressions .Some(x), .None with expected Option type; match .Some(v)/.None. Constructor names cannot be bare expressions. Integers have explicit conversions .to_i64(), .to_u64(), .to_u8(); no as cast. Vec length/index use u64; [] creates an empty Vec when type is known. v[i] borrows; v.push(x), v.pop() ?? default, v.slice(from,to) (exclusive end), v.clone(), v.len(). for x in xs reads xs. Function parameters borrow by default: you can call step(state,event) repeatedly; clone records/vectors when constructing an owned copy from a borrow. Mutating a parameter requires mut in declaration and call, moving requires move; locals can mutate normally. For all these tasks read-borrow inputs and return an owned Summary. Do not add needs/fails or IO to logic. Standard library helpers are available through the compiler's bundled store. The fixed adapter handles JSON/stdin/stdout; frames are Vec<Vec<u8>>, normalized to lowercase hex by the grader. The package entry is study.main.\n\nDirect compilation (optional, still counts): BLOOD_TOOLCHAIN=local BLOOD_OFFLINE=1 BLOOD_CACHE_DIR=/tmp/lobo-blood-agent-UNIQUE /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/setup/toolchain/blood build study.main -o scratch/program\nUse a unique cache outside the checkout; no shared cache across trials. python3 check.py works without this command.\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc \"sed -n '1,260p' logic.blood\"",
+        "exit_code": 0,
+        "output": "namespace study\npub fn run(data:Vec<u8>,limit:i64)->Summary { Summary { frames:[], consumed:0, error:0 } }\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc 'python3 check.py'",
+        "exit_code": 0,
+        "output": "{\n  \"status\": \"compile_error\",\n  \"diagnostic\": \"[check] rejected type_mismatch: expected `i64`, found `u64`: convert it with `.to_i64()` (study.run) at logic.blood:9:47 (expr 25)\\n --> logic.blood:9:47\\n  |\\n9 |             return Summary { frames, consumed:start, error:3 }\\nerror: 1 definition(s) refused\\n\"\n}\n\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc 'python3 check.py'",
+        "exit_code": 0,
+        "output": "{\n  \"status\": \"pass\",\n  \"passed\": 9,\n  \"total\": 9,\n  \"failures\": []\n}\n\n"
+      },
+      {
+        "command": "/usr/bin/zsh -lc 'git diff -- logic.blood'",
+        "exit_code": 129,
+        "output": "warning: Not a git repository. Use --no-index to compare two paths outside a working tree\nusage: git diff --no-index [<options>] <path> <path>\n\nDiff output format options\n    -p, --patch           generate patch\n    -s, --no-patch        suppress diff output\n    -u                    generate patch\n    -U, --unified[=<n>]   generate diffs with <n> lines context\n    -W, --[no-]function-context\n                          generate diffs with <n> lines context\n    --raw                 generate the diff in raw format\n    --patch-with-raw      synonym for '-p --raw'\n    --patch-with-stat     synonym for '-p --stat'\n    --numstat             machine friendly --stat\n    --shortstat           output only the last line of --stat\n    -X, --dirstat[=<param1,param2>...]\n                          output the distribution of relative amount of changes for each sub-directory\n    --cumulative          synonym for --dirstat=cumulative\n    --dirstat-by-file[=<param1,param2>...]\n                          synonym for --dirstat=files,param1,param2...\n    --check               warn if changes introduce conflict markers or whitespace errors\n    --summary             condensed summary such as creations, renames and mode changes\n    --name-only           show only names of changed files\n    --name-status         show only names and status of changed files\n    --stat[=<width>[,<name-width>[,<count>]]]\n                          generate diffstat\n    --stat-width <width>  generate diffstat with a given width\n    --stat-name-width <width>\n                          generate diffstat with a given name width\n    --stat-graph-width <width>\n                          generate diffstat with a given graph width\n    --stat-count <count>  generate diffstat with limited lines\n    --[no-]compact-summary\n                          generate compact summary in diffstat\n    --binary              output a binary diff that can be applied\n    --[no-]full-index     show full pre- and post-image object names on the \"index\" lines\n    --[no-]color[=<when>] show colored diff\n    --ws-error-highlight <kind>\n                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff\n    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat\n    --[no-]abbrev[=<n>]   use <n> digits to display object names\n    --src-prefix <prefix> show the given source prefix instead of \"a/\"\n    --dst-prefix <prefix> show the given destination prefix instead of \"b/\"\n    --line-prefix <prefix>\n                          prepend an additional prefix to every line of output\n    --no-prefix           do not show any source or destination prefix\n    --default-prefix      use default prefixes a/ and b/\n    --inter-hunk-context <n>\n                          show context between diff hunks up to the specified number of lines\n    --output-indicator-new <char>\n                          specify the character to indicate a new line instead of '+'\n    --output-indicator-old <char>\n                          specify the character to indicate an old line instead of '-'\n    --output-indicator-context <char>\n                          specify the character to indicate a context instead of ' '\n\nDiff rename options\n    -B, --break-rewrites[=<n>[/<m>]]\n                          break complete rewrite changes into pairs of delete and create\n    -M, --find-renames[=<n>]\n                          detect renames\n    -D, --irreversible-delete\n                          omit the preimage for deletes\n    -C, --find-copies[=<n>]\n                          detect copies\n    --[no-]find-copies-harder\n                          use unmodified files as source to find copies\n    --no-renames          disable rename detection\n    --[no-]rename-empty   use empty blobs as rename source\n    --[no-]follow         continue listing the history of a file beyond renames\n    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit\n\nDiff algorithm options\n    --minimal             produce the smallest possible diff\n    -w, --ignore-all-space\n                          ignore whitespace when comparing lines\n    -b, --ignore-space-change\n                          ignore changes in amount of whitespace\n    --ignore-space-at-eol ignore changes in whitespace at EOL\n    --ignore-cr-at-eol    ignore carrier-return at the end of line\n    --ignore-blank-lines  ignore changes whose lines are all blank\n    -I, --[no-]ignore-matching-lines <regex>\n                          ignore changes whose all lines match <regex>\n    --[no-]indent-heuristic\n                          heuristic to shift diff hunk boundaries for easy reading\n    --patience            generate diff using the \"patience diff\" algorithm\n    --histogram           generate diff using the \"histogram diff\" algorithm\n    --diff-algorithm <algorithm>\n                          choose a diff algorithm\n    --anchored <text>     generate diff using the \"anchored diff\" algorithm\n    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words\n    --word-diff-regex <regex>\n                          use <regex> to decide what a word is\n    --color-words[=<regex>]\n                          equivalent to --word-diff=color --word-diff-regex=<regex>\n    --[no-]color-moved[=<mode>]\n                          moved lines of code are colored differently\n    --[no-]color-moved-ws <mode>\n                          how white spaces are ignored in --color-moved\n\nOther diff options\n    --[no-]relative[=<prefix>]\n                          when run from subdir, exclude changes outside and show relative paths\n    -a, --[no-]text       treat all files as text\n    -R                    swap two inputs, reverse the diff\n    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise\n    --[no-]quiet          disable all output of the program\n    --[no-]ext-diff       allow an external diff helper to be executed\n    --[no-]textconv       run external text conversion filters when comparing binary files\n    --ignore-submodules[=<when>]\n                          ignore changes to submodules in the diff generation\n    --submodule[=<format>]\n                          specify how differences in submodules are shown\n    --ita-invisible-in-index\n                          hide 'git add -N' entries from the index\n    --ita-visible-in-index\n                          treat 'git add -N' entries as real in the index\n    -S <string>           look for differences that change the number of occurrences of the specified string\n    -G <regex>            look for differences that change the number of occurrences of the specified regex\n    --pickaxe-all         show all changes in the changeset with -S or -G\n    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression\n    -O <file>             control the order in which files appear in the output\n    --rotate-to <path>    show the change in the specified path first\n    --skip-to <path>      skip the output to the specified path\n    --find-object <object-id>\n                          look for differences that change the number of occurrences of the specified object\n    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]\n                          select files by diff type\n    --output <file>       output to a specific file\n\n"
+      }
+    ],
+    "last_message": "Implemented the frame parser in [logic.blood](/tmp/lobo-matched-pu9k8_pr/logic.blood).\n\n`python3 check.py` passes all 9/9 checks.",
+    "late_visible_checks": [],
+    "changed_algorithm_files": [
+      "logic.blood"
+    ],
+    "failing_items": []
+  },
+  "prompt": "Complete TASK.txt following GUIDE.txt. The limits are 120 seconds, 16 command-execution tool items and 6 visible check submissions. All build/check work counts in wall time. Do not delegate.\n",
+  "final_sources": {
+    "check.py": "import json,time,uuid\nfrom pathlib import Path\nroot=Path('.check-io');root.mkdir(exist_ok=True)\nkey=uuid.uuid4().hex\n(root/(key+'.request.json')).write_text('{}')\nresponse=root/(key+'.response.json')\nend=time.monotonic()+40\nwhile not response.exists() and time.monotonic()<end:time.sleep(.05)\nif not response.exists():raise SystemExit('controller timeout')\nprint(response.read_text())\n",
+    "AGENTS.md": "This is an isolated matched experiment. Follow TASK.txt and GUIDE.txt. Only the declared algorithm files are editable. Do not inspect other directories.\n",
+    "model.blood": "namespace study\n@derive(std.Json)\npub struct Summary { pub frames:Vec<Vec<u8>>, pub consumed:i64, pub error:i64 }\n",
+    "app.blood": "namespace study\n@derive(std.Json)\npriv struct Input { data:str,limit:i64 }\npriv fn nibble(b:u8)->u8 {\n if b >= '0' && b <= '9' { b-'0' }\n else if b >= 'a' && b <= 'f' { b-'a'+10 }\n else { b-'A'+10 }\n}\npub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.json.Bad, std.Malformed } {\n let text = std.sys.Stdio.read_all_bytes(1048576)?.to_str()?\n let input:Input = std.json.decode<Input>(text)?\n let data:Vec<u8> = []\n let bytes = std.bytes.of_str(input.data)\n let index:u64 = 0\n while index < bytes.len() {\n  data.push(nibble(bytes[index])*16+nibble(bytes[index+1]))\n  index += 2\n }\n let result = run(data,input.limit)\n std.sys.Stdio.write_out(std.json.encode(result))?\n}\n",
+    "logic.blood": "namespace study\npub fn run(data:Vec<u8>,limit:i64)->Summary {\n    let frames:Vec<Vec<u8>> = []\n    let pos:u64 = 0\n    while pos < data.len() {\n        let start:u64 = pos\n        let n:i64 = data[pos].to_i64()\n        if n > limit {\n            return Summary { frames, consumed:start.to_i64(), error:3 }\n        }\n\n        let payload_end:u64 = pos + 1 + n.to_u64()\n        if payload_end >= data.len() {\n            return Summary { frames, consumed:start.to_i64(), error:1 }\n        }\n\n        let checksum_sum:i64 = 0\n        let i:u64 = pos + 1\n        while i < payload_end {\n            checksum_sum += data[i].to_i64()\n            i += 1\n        }\n        if checksum_sum % 256 != data[payload_end].to_i64() {\n            return Summary { frames, consumed:start.to_i64(), error:2 }\n        }\n\n        frames.push(data.slice(pos + 1, payload_end))\n        pos = payload_end + 1\n    }\n    Summary { frames, consumed:data.len().to_i64(), error:0 }\n}\n",
+    "package.blood": "Package { name:\"study\", version:\"0.1.0\", entry:\"study.main\" }\n",
+    "GUIDE.txt": "Only declared algorithm files are editable; scratch/ is disposable for probes. Preserve supplied models, adapters and Lobo stable IDs. Do not inspect other directories/trials, real repository, compiler binaries or external skill homes; compiler execution for authoring/checking is allowed. No network/dependencies/IO/native calls in algorithms. Use python3 check.py for at most6 visible checks; builds/checks count within120s/16 command items. No delegation. Fixed wrappers implement input/output only. For comprehension no tools/execution, answer the stated questions using source and the BASE closed domain.\nBlood 0.0.25 compact task guide. namespace study applies to all files; no imports. Use fully qualified std names or prelude names Vec, Option. Functions: pub fn run(xs:Vec<i64>)->i64 { let sum:i64=0; for x in xs { sum += x }; sum }. let is mutable; no let mut. Semicolons are optional. A block's last expression is its value. Use if/else, while, for, match; return/break/continue work. Structs: pub struct A { pub n:i64 }; construct A { n:1 }. @derive(Copy) for scalar enums. Enum expressions .Credit(3), .Lock when Event is expected, otherwise Event.Credit(3); patterns .Credit(n), .Lock. No Rust :: notation. Option expressions .Some(x), .None with expected Option type; match .Some(v)/.None. Constructor names cannot be bare expressions. Integers have explicit conversions .to_i64(), .to_u64(), .to_u8(); no as cast. Vec length/index use u64; [] creates an empty Vec when type is known. v[i] borrows; v.push(x), v.pop() ?? default, v.slice(from,to) (exclusive end), v.clone(), v.len(). for x in xs reads xs. Function parameters borrow by default: you can call step(state,event) repeatedly; clone records/vectors when constructing an owned copy from a borrow. Mutating a parameter requires mut in declaration and call, moving requires move; locals can mutate normally. For all these tasks read-borrow inputs and return an owned Summary. Do not add needs/fails or IO to logic. Standard library helpers are available through the compiler's bundled store. The fixed adapter handles JSON/stdin/stdout; frames are Vec<Vec<u8>>, normalized to lowercase hex by the grader. The package entry is study.main.\n\nDirect compilation (optional, still counts): BLOOD_TOOLCHAIN=local BLOOD_OFFLINE=1 BLOOD_CACHE_DIR=/tmp/lobo-blood-agent-UNIQUE /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/setup/toolchain/blood build study.main -o scratch/program\nUse a unique cache outside the checkout; no shared cache across trials. python3 check.py works without this command.\n",
+    "TASK.txt": "Task family: frames. Phase: construction.\nImplement run(data,limit)->Summary(frames,consumed,error). data is bytes of length<=512;0<=limit<=64. Each frame is one unsigned length byte n, followed by n payload bytes, followed by one checksum byte equal to sum(payload)%256. Empty payload is valid and needs checksum0. Parse from left to right, retaining payloads in input order. At a frame start: first reject n>limit with error3 EVEN IF payload/checksum is missing; otherwise missing payload/checksum is error1; otherwise wrong checksum is error2. Stop on the first error. consumed is the offending frame's START offset; retain only earlier valid frames. With no error, consumed=len(data),error=0. Empty input succeeds. frames is a list of bytes values, not decoded text.\n\nClosed input domain (shared across languages): input is exactly one object with only the stated keys. ledger: {initial,events}, initial integer 0..1000000, at most32 events; each event exactly [kind,amount], integer kind0=Credit,1=Debit,2=Lock,3=Unlock; amount integer -1000000..1000001, ignored for locks. Change adds kind4=Undo, its amount ignored. scheduler: {jobs,budget}, budget integer0..512; at most24 jobs, each exactly {id,cost,deps}, IDs are unique0..n-1 in arbitrary order, cost integer0..64; deps list of valid IDs, may repeat/cycle/self; change adds required priority integer -1000..1000. frames: {data,limit}, data even-length hex representing at most512 bytes (upper/lowercase input accepted), limit integer0..64. No extra keys. JSON booleans are not integers. Output Summary fields are exactly those in model; integer fields use JSON numbers (not strings), sequences preserve order; frames use lowercase hex strings, including \"\" for empty payload. These are the only admissible witness/counterexample inputs in comprehension, which uses BASE, not change, domain.\n\nRequired signature: run(data:Vec<u8>,limit:i64) -> Summary.\n\nEditable files: logic.blood. scratch/ probes are permitted but not graded. Run python3 check.py. All other supplied files are read-only.\n"
+  },
+  "raw_file_hashes": {
+    "assignment.json": {
+      "sha256": "7abdd12e093f4f4205a0b2c2928fd07d68164809276fce882b0d23edce091425",
+      "bytes": 128
+    },
+    "stderr.txt": {
+      "sha256": "8bc5a04ef39fcbdffc8eccec711d12e0b4bd559f67a4f685d2c2f508878b1818",
+      "bytes": 311
+    },
+    "command.json": {
+      "sha256": "55aa3e73fc3a905f75d4762960a4ebbf9d4c72635836641ccb45ce107a26b344",
+      "bytes": 594
+    },
+    "prompt.txt": {
+      "sha256": "8b1c09bfc6b2642d237a8cc652ac42bf0e729c9fe0d2c22cadd3c1c91d6bdedf",
+      "bytes": 191
+    },
+    "events.jsonl": {
+      "sha256": "fb3f79b616063592ae8fb79b2927bfad2e0616e71deec6f5c68b8118f9d43c7e",
+      "bytes": 17015
+    },
+    "result.json": {
+      "sha256": "cb68444ec6e533cf65d6cdc659063fae912ff2d475a0a228a3f0e0ee78e3f558",
+      "bytes": 44838
+    },
+    "last-message.txt": {
+      "sha256": "098246ee3e4e4f00909c925fb1f09688afcbe4a0547763120ffab833a7f442d5",
+      "bytes": 129
+    },
+    "heldout/program": {
+      "sha256": "603a49d32dbb46a03e5373e1a726b5554e2854e014c0eb925460997d160cc6ab",
+      "bytes": 297304
+    },
+    "heldout/result.json": {
+      "sha256": "75e72e62588fc26cc3a97a91d4d72d75d3e30f0d39869ec47cde1e4cf86a2c19",
+      "bytes": 38325
+    },
+    "check-01/program": {
+      "sha256": "603a49d32dbb46a03e5373e1a726b5554e2854e014c0eb925460997d160cc6ab",
+      "bytes": 297304
+    },
+    "check-01/result.json": {
+      "sha256": "1160e9a97df9d07b4986ebf27a85df0998569776e55e7700f6cd54539a116827",
+      "bytes": 3777
+    },
+    "workspace-final/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "workspace-final/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "workspace-final/model.blood": {
+      "sha256": "510e11b39ba827dea4e17685f726b189134a609327e754a26fdd360c074c7e77",
+      "bytes": 114
+    },
+    "workspace-final/app.blood": {
+      "sha256": "d2b6117b4d9cdfb631bf16fde251a30a985475434dfc75bdb1a816f8e5d06d11",
+      "bytes": 684
+    },
+    "workspace-final/logic.blood": {
+      "sha256": "d56da4e4ccccccaa7f51890e584041fad2ba3d492415667d95915e0017e8e501",
+      "bytes": 956
+    },
+    "workspace-final/package.blood": {
+      "sha256": "e28a838e937fca951c5338f2e4a35086ebbf9dc4907174ced4db72191c968365",
+      "bytes": 62
+    },
+    "workspace-final/GUIDE.txt": {
+      "sha256": "da385dd5dd0c45daf226967afe8392640c0983f134476a937601947497a9c816",
+      "bytes": 2599
+    },
+    "workspace-final/TASK.txt": {
+      "sha256": "d72043bd3500baf04478b44dac9c751687319604215bc4a6c7c8e4e20ad00ae2",
+      "bytes": 2051
+    },
+    "initial/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "initial/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "initial/model.blood": {
+      "sha256": "510e11b39ba827dea4e17685f726b189134a609327e754a26fdd360c074c7e77",
+      "bytes": 114
+    },
+    "initial/app.blood": {
+      "sha256": "d2b6117b4d9cdfb631bf16fde251a30a985475434dfc75bdb1a816f8e5d06d11",
+      "bytes": 684
+    },
+    "initial/logic.blood": {
+      "sha256": "c3453546c5ba1e2e721d5f93fe302ff4c625a20ef6cb6b214037ce5ebb2e4fe7",
+      "bytes": 107
+    },
+    "initial/package.blood": {
+      "sha256": "e28a838e937fca951c5338f2e4a35086ebbf9dc4907174ced4db72191c968365",
+      "bytes": 62
+    },
+    "initial/GUIDE.txt": {
+      "sha256": "da385dd5dd0c45daf226967afe8392640c0983f134476a937601947497a9c816",
+      "bytes": 2599
+    },
+    "initial/TASK.txt": {
+      "sha256": "d72043bd3500baf04478b44dac9c751687319604215bc4a6c7c8e4e20ad00ae2",
+      "bytes": 2051
+    },
+    "check-00/result.json": {
+      "sha256": "6d21b7dc735448fe728fe4e1e4dea56eaadef9a2cdb1f9e8eed2e0f43bdc3981",
+      "bytes": 804
+    },
+    "heldout/source/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "heldout/source/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "heldout/source/model.blood": {
+      "sha256": "510e11b39ba827dea4e17685f726b189134a609327e754a26fdd360c074c7e77",
+      "bytes": 114
+    },
+    "heldout/source/app.blood": {
+      "sha256": "d2b6117b4d9cdfb631bf16fde251a30a985475434dfc75bdb1a816f8e5d06d11",
+      "bytes": 684
+    },
+    "heldout/source/logic.blood": {
+      "sha256": "d56da4e4ccccccaa7f51890e584041fad2ba3d492415667d95915e0017e8e501",
+      "bytes": 956
+    },
+    "heldout/source/package.blood": {
+      "sha256": "e28a838e937fca951c5338f2e4a35086ebbf9dc4907174ced4db72191c968365",
+      "bytes": 62
+    },
+    "heldout/source/GUIDE.txt": {
+      "sha256": "da385dd5dd0c45daf226967afe8392640c0983f134476a937601947497a9c816",
+      "bytes": 2599
+    },
+    "heldout/source/TASK.txt": {
+      "sha256": "d72043bd3500baf04478b44dac9c751687319604215bc4a6c7c8e4e20ad00ae2",
+      "bytes": 2051
+    },
+    "check-01/source/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "check-01/source/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "check-01/source/model.blood": {
+      "sha256": "510e11b39ba827dea4e17685f726b189134a609327e754a26fdd360c074c7e77",
+      "bytes": 114
+    },
+    "check-01/source/app.blood": {
+      "sha256": "d2b6117b4d9cdfb631bf16fde251a30a985475434dfc75bdb1a816f8e5d06d11",
+      "bytes": 684
+    },
+    "check-01/source/logic.blood": {
+      "sha256": "d56da4e4ccccccaa7f51890e584041fad2ba3d492415667d95915e0017e8e501",
+      "bytes": 956
+    },
+    "check-01/source/package.blood": {
+      "sha256": "e28a838e937fca951c5338f2e4a35086ebbf9dc4907174ced4db72191c968365",
+      "bytes": 62
+    },
+    "check-01/source/GUIDE.txt": {
+      "sha256": "da385dd5dd0c45daf226967afe8392640c0983f134476a937601947497a9c816",
+      "bytes": 2599
+    },
+    "check-01/source/TASK.txt": {
+      "sha256": "d72043bd3500baf04478b44dac9c751687319604215bc4a6c7c8e4e20ad00ae2",
+      "bytes": 2051
+    },
+    "workspace-final/.check-io/4d810de99ba544c696370cdafa88c2b0.request.json": {
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    "workspace-final/.check-io/4d810de99ba544c696370cdafa88c2b0.response.json": {
+      "sha256": "ec95d8a8c5e356b01b07eaf7b5548a1a1620cba3e8328eff5010bccd96b24ce4",
+      "bytes": 70
+    },
+    "workspace-final/.check-io/3c9699e758da46e4849d2137ed614f65.response.json": {
+      "sha256": "32124c1979c61dc18614dd6acd37dafdfc5b455905972b58c2427e82d3f4175d",
+      "bytes": 312
+    },
+    "workspace-final/.check-io/3c9699e758da46e4849d2137ed614f65.request.json": {
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "bytes": 2
+    },
+    "check-00/source/check.py": {
+      "sha256": "19cfc08bd63439e1487ff9ee80fc4a013b804feb6b424788b2fc62fb63bd278f",
+      "bytes": 385
+    },
+    "check-00/source/AGENTS.md": {
+      "sha256": "3c8c8fce33c21a65ee4b8a44fe408af1f260accb220adba4fb6a75e331e7ea11",
+      "bytes": 153
+    },
+    "check-00/source/model.blood": {
+      "sha256": "510e11b39ba827dea4e17685f726b189134a609327e754a26fdd360c074c7e77",
+      "bytes": 114
+    },
+    "check-00/source/app.blood": {
+      "sha256": "d2b6117b4d9cdfb631bf16fde251a30a985475434dfc75bdb1a816f8e5d06d11",
+      "bytes": 684
+    },
+    "check-00/source/logic.blood": {
+      "sha256": "7820eef41c967624ad43692bb173e0cf3cdedccab372068cd3a435b966c11296",
+      "bytes": 920
+    },
+    "check-00/source/package.blood": {
+      "sha256": "e28a838e937fca951c5338f2e4a35086ebbf9dc4907174ced4db72191c968365",
+      "bytes": 62
+    },
+    "check-00/source/GUIDE.txt": {
+      "sha256": "da385dd5dd0c45daf226967afe8392640c0983f134476a937601947497a9c816",
+      "bytes": 2599
+    },
+    "check-00/source/TASK.txt": {
+      "sha256": "d72043bd3500baf04478b44dac9c751687319604215bc4a6c7c8e4e20ad00ae2",
+      "bytes": 2051
+    }
+  }
+}

@@ -1,10 +1,14 @@
 # Working on Lobo
 
-The user selected decision0075 on2026-12-27 UTC: a bounded36-attempt fresh Blood/Lobo/Rust/Python
-matched pilot on construction/comprehension/change, Luna/high120s/16commands/6checks. See
-research/blood-matched-study-2026-12-27.md. Keep all Lobo product/old skills/studies frozen; preserve49
-prior paper objects/189pins. Blood-inspired changes are proposal models only. Register before calls,
-retain all failures/unknowns and stop at36 or the declared infrastructure stop rule.
+Decision0075 is complete2026-12-27 UTC:36 fresh Blood/Lobo/Rust/Python assignments, same Luna/high
+120s/16commands/6checks. Primary Blood/Rust9/9, Lobo8/9, Python7/9; all24 development candidates pass.
+All37 usage records known; Blood/Lobo median paired tokens0.83894 on9 pairs; comprehension nearly equal.
+Read research/blood-matched-study-2026-12-27.md: two shared ledger prediction misses, one Python format
+failure, schema metadata/omitted dependency ceiling limits. Three proposal TLA+ models pass, nine defects
+fail; no language changes/refinement/Lean proof or general ranking.93harness/15research pass;312receipt
+reused, not rerun. Keep product/skills/prior studies frozen; preserve local-050 and49earlier objects/189pins.
+Stop at36; proposed authoring/context, cleanup, locals, providers/codecs do not authorize implementation
+or more trials without new selection.
 
 Use the GitHub account luis-lobo-ar for this repository. Commit author and committer email must be
 182034884+luis-lobo-ar@users.noreply.github.com. Verify push credentials belong to that account; the globally

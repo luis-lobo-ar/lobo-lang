@@ -1,11 +1,15 @@
 # Lobo change ledger
 
-## 2026-12-27 — Register four-language Blood pilot
+## 2026-12-27 — Complete four-language Blood pilot
 
-Registered36 matched Luna/high attempts across construction, comprehension and changes, with frozen
-Lobo1.11.2 and isolated checksum-verified Blood0.0.25. All48 reference/mutant variants calibrated plus96
-comprehension checks. Preserved setup failures; no scored call yet. Product/editor/skills stay frozen. See
-[the study](research/blood-matched-study-2026-12-27.md) and
+Completed36 registered Luna/high attempts: Blood/Rust9/9, Lobo8/9, Python7/9; all24 development
+candidates pass2292 final observations. All37 usages known; Blood/Lobo paired token median0.83894 on9
+pairs, comprehension nearly equal. Shared ledger prediction misses and a separate Python format failure
+are documented with schema/bounds limitations. All old product/skills/studies stay frozen. Three TLA+
+proposal models pass; nine intentional defects fail.93harness/15research tests pass;312compiler receipt
+reused. All setup/model/export failures and earlier49paper entries/189pins preserved. See
+[the report](research/blood-matched-study-2026-12-27.md),
+[before/after proposals](research/blood-inspired-lobo-design-2026-12-27.md) and
 [decision0075](decisions/0075-blood-matched-agent-pilot.md).
 
 ## 2026-11-26 — Grammar-first skill revision and matched comparison

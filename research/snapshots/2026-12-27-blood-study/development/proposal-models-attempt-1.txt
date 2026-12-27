@@ -1,0 +1,9 @@
+{'model': 'ResourceScope', 'mode': 0, 'expected_invariant': None, 'as_expected': False, 'exit_code': 255, 'seconds': 0.9272522870451212, 'states': ['10 states generated, 10 distinct states found, 5 states left on queue.']}
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/research/models/blood-inspired-2026-12-27/check.py", line 33, in <module>
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--jar',type=Path,required=True);a=p.parse_args();run(a.out.resolve(),a.jar.resolve())
+                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/luis/dev/lobo-ar/lobo-lang/research/models/blood-inspired-2026-12-27/check.py", line 30, in run
+    if not row['as_expected']:raise RuntimeError('Unexpected TLC result; preserve and inspect '+str(target))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unexpected TLC result; preserve and inspect /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/proposal-models-attempt-1/ResourceScope-0

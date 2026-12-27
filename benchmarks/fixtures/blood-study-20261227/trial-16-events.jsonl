@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a2b9da-8281-7a72-85e9-9b3ae21c6195"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"predictions\":[{\"order\":[1,0],\"spent\":3,\"blocked\":0},{\"order\":[0],\"spent\":2,\"blocked\":2},{\"order\":[1],\"spent\":0,\"blocked\":1},{\"order\":[],\"spent\":0,\"blocked\":3},{\"order\":[1],\"spent\":2,\"blocked\":1},{\"order\":[0,1,2],\"spent\":2,\"blocked\":0}],\"witness\":{\"jobs\":[{\"id\":0,\"cost\":2,\"deps\":[1]},{\"id\":1,\"cost\":1,\"deps\":[]}],\"budget\":3},\"direct_calls\":[\"choose\"],\"impacted\":[\"fits\",\"choose\",\"run\"],\"fault_location\":\"fits\",\"counterexample\":{\"jobs\":[{\"id\":0,\"cost\":0,\"deps\":[]}],\"budget\":0}}","phase":"final_answer"}}
+{"type":"turn.completed","usage":{"input_tokens":10598,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":1201,"reasoning_output_tokens":1034}}

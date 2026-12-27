@@ -1,0 +1,16 @@
+{'model': 'ResourceScope', 'mode': 0, 'expected_invariant': None, 'as_expected': True, 'exit_code': 0, 'seconds': 0.794539748923853, 'states': ['27 states generated, 25 distinct states found, 0 states left on queue.', '27 states generated, 25 distinct states found, 0 states left on queue.']}
+{'model': 'ResourceScope', 'mode': 1, 'expected_invariant': 'ExitDrained', 'as_expected': True, 'exit_code': 12, 'seconds': 0.7879187599755824, 'states': ['8 states generated, 8 distinct states found, 3 states left on queue.']}
+{'model': 'ResourceScope', 'mode': 2, 'expected_invariant': 'Lifo', 'as_expected': True, 'exit_code': 12, 'seconds': 0.8385208940599114, 'states': ['11 states generated, 11 distinct states found, 3 states left on queue.']}
+{'model': 'ProviderAuthority', 'mode': 0, 'expected_invariant': None, 'as_expected': True, 'exit_code': 0, 'seconds': 0.858690510969609, 'states': ['384 states generated, 384 distinct states found, 0 states left on queue.', '384 states generated, 384 distinct states found, 0 states left on queue.']}
+{'model': 'ProviderAuthority', 'mode': 1, 'expected_invariant': 'NoMint', 'as_expected': True, 'exit_code': 12, 'seconds': 0.7935255200136453, 'states': ['137 states generated, 137 distinct states found, 127 states left on queue.']}
+{'model': 'ProviderAuthority', 'mode': 2, 'expected_invariant': 'DeclaredNativeCalls', 'as_expected': True, 'exit_code': 12, 'seconds': 0.8303917441517115, 'states': ['297 states generated, 297 distinct states found, 127 states left on queue.']}
+{'model': 'ProviderAuthority', 'mode': 3, 'expected_invariant': 'PositiveService', 'as_expected': True, 'exit_code': 12, 'seconds': 0.8146477180998772, 'states': ['299 states generated, 299 distinct states found, 127 states left on queue.']}
+{'model': 'EvidenceBase', 'mode': 0, 'expected_invariant': None, 'as_expected': False, 'exit_code': 13, 'seconds': 0.8116215800400823, 'states': ['72 states generated, 64 distinct states found, 0 states left on queue.', '72 states generated, 64 distinct states found, 0 states left on queue.']}
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/research/models/blood-inspired-2026-12-27/check.py", line 33, in <module>
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path,required=True);p.add_argument('--jar',type=Path,required=True);a=p.parse_args();run(a.out.resolve(),a.jar.resolve())
+                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/luis/dev/lobo-ar/lobo-lang/research/models/blood-inspired-2026-12-27/check.py", line 30, in run
+    if not row['as_expected']:raise RuntimeError('Unexpected TLC result; preserve and inspect '+str(target))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Unexpected TLC result; preserve and inspect /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/proposal-models/EvidenceBase-0

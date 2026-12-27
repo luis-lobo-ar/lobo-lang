@@ -1,0 +1,74 @@
+CANARY True
+START {'index': 0, 'repeat': 0, 'family': 'ledger', 'phase': 'construction', 'language': 'blood', 'reasoning': 'high'}
+END 0 completed True 94 {'input_tokens': 94136, 'cached_input_tokens': 89514, 'cache_write_input_tokens': 0, 'output_tokens': 2252, 'reasoning_output_tokens': 997}
+START {'index': 1, 'repeat': 0, 'family': 'ledger', 'phase': 'construction', 'language': 'lobo', 'reasoning': 'high'}
+END 1 completed True 94 {'input_tokens': 130506, 'cached_input_tokens': 123541, 'cache_write_input_tokens': 0, 'output_tokens': 3035, 'reasoning_output_tokens': 1295}
+START {'index': 2, 'repeat': 0, 'family': 'ledger', 'phase': 'construction', 'language': 'rust', 'reasoning': 'high'}
+END 2 completed True 94 {'input_tokens': 54222, 'cached_input_tokens': 50946, 'cache_write_input_tokens': 0, 'output_tokens': 1241, 'reasoning_output_tokens': 443}
+START {'index': 3, 'repeat': 0, 'family': 'ledger', 'phase': 'construction', 'language': 'python', 'reasoning': 'high'}
+END 3 completed True 94 {'input_tokens': 89977, 'cached_input_tokens': 85619, 'cache_write_input_tokens': 0, 'output_tokens': 1331, 'reasoning_output_tokens': 400}
+START {'index': 4, 'repeat': 0, 'family': 'ledger', 'phase': 'comprehension', 'language': 'lobo', 'reasoning': 'high'}
+END 4 completed False 10 {'input_tokens': 11097, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1250, 'reasoning_output_tokens': 1034}
+START {'index': 5, 'repeat': 0, 'family': 'ledger', 'phase': 'comprehension', 'language': 'rust', 'reasoning': 'high'}
+END 5 completed True 11 {'input_tokens': 10518, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1254, 'reasoning_output_tokens': 1034}
+START {'index': 6, 'repeat': 0, 'family': 'ledger', 'phase': 'comprehension', 'language': 'python', 'reasoning': 'high'}
+END 6 completed False 10 {'input_tokens': 10449, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1296, 'reasoning_output_tokens': 1080}
+START {'index': 7, 'repeat': 0, 'family': 'ledger', 'phase': 'comprehension', 'language': 'blood', 'reasoning': 'high'}
+END 7 completed True 11 {'input_tokens': 10807, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1774, 'reasoning_output_tokens': 1552}
+START {'index': 8, 'repeat': 0, 'family': 'ledger', 'phase': 'change', 'language': 'rust', 'reasoning': 'high'}
+END 8 completed True 95 {'input_tokens': 65672, 'cached_input_tokens': 61992, 'cache_write_input_tokens': 0, 'output_tokens': 1243, 'reasoning_output_tokens': 313}
+START {'index': 9, 'repeat': 0, 'family': 'ledger', 'phase': 'change', 'language': 'python', 'reasoning': 'high'}
+END 9 completed True 95 {'input_tokens': 59717, 'cached_input_tokens': 55102, 'cache_write_input_tokens': 0, 'output_tokens': 1558, 'reasoning_output_tokens': 721}
+START {'index': 10, 'repeat': 0, 'family': 'ledger', 'phase': 'change', 'language': 'blood', 'reasoning': 'high'}
+END 10 completed True 95 {'input_tokens': 116866, 'cached_input_tokens': 108796, 'cache_write_input_tokens': 0, 'output_tokens': 2335, 'reasoning_output_tokens': 998}
+START {'index': 11, 'repeat': 0, 'family': 'ledger', 'phase': 'change', 'language': 'lobo', 'reasoning': 'high'}
+END 11 completed True 95 {'input_tokens': 138868, 'cached_input_tokens': 129913, 'cache_write_input_tokens': 0, 'output_tokens': 3218, 'reasoning_output_tokens': 1401}
+START {'index': 12, 'repeat': 0, 'family': 'scheduler', 'phase': 'construction', 'language': 'lobo', 'reasoning': 'high'}
+END 12 completed True 94 {'input_tokens': 152385, 'cached_input_tokens': 143783, 'cache_write_input_tokens': 0, 'output_tokens': 3741, 'reasoning_output_tokens': 1843}
+START {'index': 13, 'repeat': 0, 'family': 'scheduler', 'phase': 'construction', 'language': 'rust', 'reasoning': 'high'}
+END 13 completed True 94 {'input_tokens': 69146, 'cached_input_tokens': 56220, 'cache_write_input_tokens': 0, 'output_tokens': 1418, 'reasoning_output_tokens': 447}
+START {'index': 14, 'repeat': 0, 'family': 'scheduler', 'phase': 'construction', 'language': 'python', 'reasoning': 'high'}
+END 14 completed True 94 {'input_tokens': 70067, 'cached_input_tokens': 65460, 'cache_write_input_tokens': 0, 'output_tokens': 1594, 'reasoning_output_tokens': 644}
+START {'index': 15, 'repeat': 0, 'family': 'scheduler', 'phase': 'construction', 'language': 'blood', 'reasoning': 'high'}
+END 15 completed True 94 {'input_tokens': 58715, 'cached_input_tokens': 54008, 'cache_write_input_tokens': 0, 'output_tokens': 1902, 'reasoning_output_tokens': 910}
+START {'index': 16, 'repeat': 0, 'family': 'scheduler', 'phase': 'comprehension', 'language': 'rust', 'reasoning': 'high'}
+END 16 completed True 11 {'input_tokens': 10598, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1201, 'reasoning_output_tokens': 1034}
+START {'index': 17, 'repeat': 0, 'family': 'scheduler', 'phase': 'comprehension', 'language': 'python', 'reasoning': 'high'}
+END 17 completed False 11 {'input_tokens': 10481, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1222, 'reasoning_output_tokens': 1034}
+START {'index': 18, 'repeat': 0, 'family': 'scheduler', 'phase': 'comprehension', 'language': 'blood', 'reasoning': 'high'}
+END 18 completed True 11 {'input_tokens': 10952, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1214, 'reasoning_output_tokens': 1034}
+START {'index': 19, 'repeat': 0, 'family': 'scheduler', 'phase': 'comprehension', 'language': 'lobo', 'reasoning': 'high'}
+END 19 completed True 11 {'input_tokens': 11348, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1719, 'reasoning_output_tokens': 1552}
+START {'index': 20, 'repeat': 0, 'family': 'scheduler', 'phase': 'change', 'language': 'python', 'reasoning': 'high'}
+END 20 completed True 95 {'input_tokens': 92514, 'cached_input_tokens': 86952, 'cache_write_input_tokens': 0, 'output_tokens': 1493, 'reasoning_output_tokens': 566}
+START {'index': 21, 'repeat': 0, 'family': 'scheduler', 'phase': 'change', 'language': 'blood', 'reasoning': 'high'}
+END 21 completed True 95 {'input_tokens': 59711, 'cached_input_tokens': 55211, 'cache_write_input_tokens': 0, 'output_tokens': 904, 'reasoning_output_tokens': 255}
+START {'index': 22, 'repeat': 0, 'family': 'scheduler', 'phase': 'change', 'language': 'lobo', 'reasoning': 'high'}
+END 22 completed True 95 {'input_tokens': 84787, 'cached_input_tokens': 79118, 'cache_write_input_tokens': 0, 'output_tokens': 1904, 'reasoning_output_tokens': 1104}
+START {'index': 23, 'repeat': 0, 'family': 'scheduler', 'phase': 'change', 'language': 'rust', 'reasoning': 'high'}
+END 23 completed True 95 {'input_tokens': 57076, 'cached_input_tokens': 53202, 'cache_write_input_tokens': 0, 'output_tokens': 765, 'reasoning_output_tokens': 251}
+START {'index': 24, 'repeat': 0, 'family': 'frames', 'phase': 'construction', 'language': 'rust', 'reasoning': 'high'}
+END 24 completed True 96 {'input_tokens': 66153, 'cached_input_tokens': 62296, 'cache_write_input_tokens': 0, 'output_tokens': 1446, 'reasoning_output_tokens': 380}
+START {'index': 25, 'repeat': 0, 'family': 'frames', 'phase': 'construction', 'language': 'python', 'reasoning': 'high'}
+END 25 completed True 96 {'input_tokens': 69749, 'cached_input_tokens': 65142, 'cache_write_input_tokens': 0, 'output_tokens': 1467, 'reasoning_output_tokens': 523}
+START {'index': 26, 'repeat': 0, 'family': 'frames', 'phase': 'construction', 'language': 'blood', 'reasoning': 'high'}
+END 26 completed True 96 {'input_tokens': 106810, 'cached_input_tokens': 100385, 'cache_write_input_tokens': 0, 'output_tokens': 2562, 'reasoning_output_tokens': 1330}
+START {'index': 27, 'repeat': 0, 'family': 'frames', 'phase': 'construction', 'language': 'lobo', 'reasoning': 'high'}
+END 27 completed True 96 {'input_tokens': 163115, 'cached_input_tokens': 155279, 'cache_write_input_tokens': 0, 'output_tokens': 3400, 'reasoning_output_tokens': 1445}
+START {'index': 28, 'repeat': 0, 'family': 'frames', 'phase': 'comprehension', 'language': 'python', 'reasoning': 'high'}
+END 28 completed True 11 {'input_tokens': 10232, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1174, 'reasoning_output_tokens': 1034}
+START {'index': 29, 'repeat': 0, 'family': 'frames', 'phase': 'comprehension', 'language': 'blood', 'reasoning': 'high'}
+END 29 completed True 11 {'input_tokens': 10691, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1465, 'reasoning_output_tokens': 1325}
+START {'index': 30, 'repeat': 0, 'family': 'frames', 'phase': 'comprehension', 'language': 'lobo', 'reasoning': 'high'}
+END 30 completed True 11 {'input_tokens': 10915, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1174, 'reasoning_output_tokens': 1034}
+START {'index': 31, 'repeat': 0, 'family': 'frames', 'phase': 'comprehension', 'language': 'rust', 'reasoning': 'high'}
+END 31 completed True 11 {'input_tokens': 10369, 'cached_input_tokens': 0, 'cache_write_input_tokens': 0, 'output_tokens': 1412, 'reasoning_output_tokens': 1272}
+START {'index': 32, 'repeat': 0, 'family': 'frames', 'phase': 'change', 'language': 'blood', 'reasoning': 'high'}
+END 32 completed True 99 {'input_tokens': 87223, 'cached_input_tokens': 79981, 'cache_write_input_tokens': 0, 'output_tokens': 2157, 'reasoning_output_tokens': 1089}
+START {'index': 33, 'repeat': 0, 'family': 'frames', 'phase': 'change', 'language': 'lobo', 'reasoning': 'high'}
+END 33 completed True 99 {'input_tokens': 88238, 'cached_input_tokens': 81851, 'cache_write_input_tokens': 0, 'output_tokens': 2210, 'reasoning_output_tokens': 1014}
+START {'index': 34, 'repeat': 0, 'family': 'frames', 'phase': 'change', 'language': 'rust', 'reasoning': 'high'}
+END 34 completed True 99 {'input_tokens': 87016, 'cached_input_tokens': 80763, 'cache_write_input_tokens': 0, 'output_tokens': 3191, 'reasoning_output_tokens': 1114}
+START {'index': 35, 'repeat': 0, 'family': 'frames', 'phase': 'change', 'language': 'python', 'reasoning': 'high'}
+END 35 completed True 99 {'input_tokens': 70938, 'cached_input_tokens': 65909, 'cache_write_input_tokens': 0, 'output_tokens': 2072, 'reasoning_output_tokens': 854}
+FINISHED 36

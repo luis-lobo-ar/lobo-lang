@@ -1,0 +1,366 @@
+{
+  "format": "lobo-blood-posthoc-audit/1",
+  "label": "Secondary diagnostics after outcomes; no primary regrading or replacements",
+  "comprehension": [
+    {
+      "language": "blood",
+      "attempted": 3,
+      "primary_accepted": 3,
+      "timely_content_only": 3,
+      "response_shape_valid": 3
+    },
+    {
+      "language": "lobo",
+      "attempted": 3,
+      "primary_accepted": 2,
+      "timely_content_only": 2,
+      "response_shape_valid": 3
+    },
+    {
+      "language": "rust",
+      "attempted": 3,
+      "primary_accepted": 3,
+      "timely_content_only": 3,
+      "response_shape_valid": 3
+    },
+    {
+      "language": "python",
+      "attempted": 3,
+      "primary_accepted": 1,
+      "timely_content_only": 2,
+      "response_shape_valid": 2
+    }
+  ],
+  "details": [
+    {
+      "assignment": {
+        "index": 4,
+        "repeat": 0,
+        "family": "ledger",
+        "phase": "comprehension",
+        "language": "lobo",
+        "reasoning": "high"
+      },
+      "primary_accepted": false,
+      "content_items_correct": false,
+      "timely_content_only": false,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [
+        "prediction_5"
+      ],
+      "prediction_differences": [
+        {
+          "index": 5,
+          "input": {
+            "initial": 0,
+            "events": [
+              [
+                0,
+                1000000
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1000001
+              ]
+            ]
+          },
+          "actual": {
+            "balance": 0,
+            "rejected": 0,
+            "peak": 1000001,
+            "audit": [
+              1000000,
+              1000001,
+              0
+            ]
+          },
+          "expected": {
+            "balance": 1000001,
+            "rejected": 1,
+            "peak": 1000001,
+            "audit": [
+              1000000,
+              1000001,
+              1000001
+            ]
+          }
+        }
+      ],
+      "maximum_observed_dependency_entries": 0,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 5,
+        "repeat": 0,
+        "family": "ledger",
+        "phase": "comprehension",
+        "language": "rust",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 0,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 6,
+        "repeat": 0,
+        "family": "ledger",
+        "phase": "comprehension",
+        "language": "python",
+        "reasoning": "high"
+      },
+      "primary_accepted": false,
+      "content_items_correct": false,
+      "timely_content_only": false,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [
+        "prediction_5"
+      ],
+      "prediction_differences": [
+        {
+          "index": 5,
+          "input": {
+            "initial": 0,
+            "events": [
+              [
+                0,
+                1000000
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1000001
+              ]
+            ]
+          },
+          "actual": {
+            "balance": 0,
+            "rejected": 0,
+            "peak": 1000001,
+            "audit": [
+              1000000,
+              1000001,
+              0
+            ]
+          },
+          "expected": {
+            "balance": 1000001,
+            "rejected": 1,
+            "peak": 1000001,
+            "audit": [
+              1000000,
+              1000001,
+              1000001
+            ]
+          }
+        }
+      ],
+      "maximum_observed_dependency_entries": 0,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 7,
+        "repeat": 0,
+        "family": "ledger",
+        "phase": "comprehension",
+        "language": "blood",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 0,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 16,
+        "repeat": 0,
+        "family": "scheduler",
+        "phase": "comprehension",
+        "language": "rust",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 1,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 17,
+        "repeat": 0,
+        "family": "scheduler",
+        "phase": "comprehension",
+        "language": "python",
+        "reasoning": "high"
+      },
+      "primary_accepted": false,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": false,
+      "extra_keys": [
+        "keys"
+      ],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 1,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 18,
+        "repeat": 0,
+        "family": "scheduler",
+        "phase": "comprehension",
+        "language": "blood",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 1,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 19,
+        "repeat": 0,
+        "family": "scheduler",
+        "phase": "comprehension",
+        "language": "lobo",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 1,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 28,
+        "repeat": 0,
+        "family": "frames",
+        "phase": "comprehension",
+        "language": "python",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 0,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 29,
+        "repeat": 0,
+        "family": "frames",
+        "phase": "comprehension",
+        "language": "blood",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 0,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 30,
+        "repeat": 0,
+        "family": "frames",
+        "phase": "comprehension",
+        "language": "lobo",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 0,
+      "undisclosed_limit_violations": []
+    },
+    {
+      "assignment": {
+        "index": 31,
+        "repeat": 0,
+        "family": "frames",
+        "phase": "comprehension",
+        "language": "rust",
+        "reasoning": "high"
+      },
+      "primary_accepted": true,
+      "content_items_correct": true,
+      "timely_content_only": true,
+      "response_shape": true,
+      "extra_keys": [],
+      "failed_content_items": [],
+      "prediction_differences": [],
+      "maximum_observed_dependency_entries": 0,
+      "undisclosed_limit_violations": []
+    }
+  ],
+  "omitted_scheduler_dependency_limit": {
+    "limit": 24,
+    "disclosed_before_calls": false,
+    "registered_primary_unchanged": true,
+    "observed_violations": 0
+  },
+  "schema_metadata_note": "The schema-description object has a keys metadata member; actual responses must have only its listed six fields. An extra keys field is a primary format failure. Possible priming is untested, not a language-semantics attribution.",
+  "event_item_types": {
+    "agent_message": 104,
+    "command_execution": 118,
+    "file_change": 31
+  },
+  "observed_explicit_blood_cache_commands": [],
+  "source_sha256": "3f9eb8c44431c834cd0dbe5e2fe5eec21d389690db574ec213bb5b52bb21e1b4"
+}

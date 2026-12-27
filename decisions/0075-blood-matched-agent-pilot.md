@@ -1,6 +1,6 @@
 # 0075 — Add Blood to the frozen matched agent pilot
 
-Selected 2026-12-27 UTC. Status: registered, participant calls not yet started.
+Selected 2026-12-27 UTC. Status: complete36-attempt pilot and separate proposal models.
 
 The user authorized a matched Blood comparison for construction, comprehension and requirement changes,
 and models of potential Lobo improvements. This reopens bounded research after decision0074; it does
@@ -34,3 +34,12 @@ or additional participant calls are authorized after this bounded pilot. Preserv
 and189 pins; append local-050, raw evidence and checks, then stop.
 
 Protocol: [registered study](../research/blood-matched-study-2026-12-27.md).
+
+Results: Blood/Rust9/9, Lobo8/9, Python7/9 primary; all24 dev candidates pass2292 final observations.
+Two identical ledger prediction misses and one Python extra-keys format failure account for the gaps.
+All37 usage records known; Blood/Lobo median paired total tokens0.83894 over9 pairs, comprehension
+approximately equal. Shared schema metadata and one undisclosed dependency-list ceiling are disclosed;
+no observed answer exceeds that ceiling. No general language/syntax advantage is established.
+Three finite proposal models complete, nine defects fail as expected; no implementation or Lean proof.
+93 harness/15 research tests pass; full312-pass compiler receipt reused. Keep product/skills/old studies
+frozen; preserve local-050 and earlier49 objects/189pins. No more trials or feature implementation selected.

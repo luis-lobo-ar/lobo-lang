@@ -1,0 +1,76 @@
+{
+  "format": "lobo-blood-matched-verification/1",
+  "registered_code_and_inputs_unchanged": true,
+  "protected_files_verified": 400,
+  "prior_entry_objects_preserved": 49,
+  "prior_file_pins_verified": 189,
+  "participant_attempts": 36,
+  "availability_calls": 1,
+  "known_scored_usages": 36,
+  "known_total_usages": 37,
+  "retries_replacements_fallbacks": 0,
+  "product_or_skill_changes": 0,
+  "harness_tests": {
+    "passed": 93,
+    "log": "development/harness-all.txt"
+  },
+  "research_tests": {
+    "passed": 15,
+    "log": "development/research-all.txt"
+  },
+  "calibration": {
+    "variants": 48,
+    "reference_pass": 24,
+    "compiled_mutants_killed": 24,
+    "case_observations": 4584,
+    "comprehension_observations": 96
+  },
+  "proposal_models": {
+    "correct_completed": 3,
+    "deliberate_defects_killed": 9,
+    "refinement_or_lean_proof": false
+  },
+  "native_artifacts": {
+    "elf": 18,
+    "python_runtime_candidates": 6
+  },
+  "primary": {
+    "blood": 9,
+    "lobo": 8,
+    "rust": 9,
+    "python": 7,
+    "denominator_each": 9
+  },
+  "final_development_cases": {
+    "executed": 2292,
+    "passed": 2292,
+    "per_language": 573
+  },
+  "compiler_regression": {
+    "reused": true,
+    "passed": 312,
+    "path": "benchmarks/results/2026-11-24-learning-verification.json",
+    "sha256": "1634de4dc7092742c16ebdc06a11a6d59e3542461482802197f41ea0893100b4"
+  },
+  "new_full_compiler_editor_run": false,
+  "postprocessing_fix": "Preserved failed UTF8 source export; relocated18 generated Python bytecode files with SHA256 before running unchanged registered report. No source/result/prompt/score edits.",
+  "remaining": "Final report/paper-index/link checks after immutable raw closure; old312-pass receipt reused, not a fresh suite.",
+  "archive": {
+    "sha256": "0746921f2fb3af602906a6894212b67d16aaee6bf83ebcaeed8f3f6900bb4ae9",
+    "bytes": 292412315,
+    "members": 2851,
+    "all_member_hashes_verified": true
+  },
+  "raw_archive_local_only": true,
+  "all36_exports_audited": true,
+  "known_scored_usage": 36,
+  "known_all_usage": 37,
+  "response_content_and_format_separate": true,
+  "proposal_code_hashes": {
+    "check.py": "bbece0d85841d1e8a9a050e36efc5f2e7a1c073b6cf425570a6dc4e61773ecf3",
+    "ResourceScope.tla": "0eece0b2e467e2bbfb805da578451db16273fd3a72d8aabcb2950ee4aefd46fe",
+    "EvidenceBase.tla": "7d2a4cf7875bfb92487a54607dfd781540e5213ce4a0db4659e36463d57b2a39",
+    "ProviderAuthority.tla": "bb042b14eea77dd5618e83c4ab715951f9e30b6a060ddeacb8185c110b0eb15e"
+  },
+  "final_document_checks": "See postchecks-final.json in public snapshot; outside closed raw archive."
+}

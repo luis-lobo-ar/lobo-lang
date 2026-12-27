@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/setup/toolchain/blood",
+    "build",
+    "trial.main",
+    "-o",
+    "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/setup/hello-bin"
+  ],
+  "code": 2,
+  "stdout": "",
+  "stderr": "error: cache directory \"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/setup/cache\" is inside checkout \"/home/luis/dev/lobo-ar/lobo-lang\"; choose a directory outside the checkout\n"
+}

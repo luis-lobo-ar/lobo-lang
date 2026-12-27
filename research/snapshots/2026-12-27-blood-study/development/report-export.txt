@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/blood_report.py", line 59, in <module>
+    if __name__=='__main__':publish()
+                            ^^^^^^^^^
+  File "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/blood_report.py", line 46, in publish
+    final={str(f.relative_to(folder/'heldout/source')):f.read_text() for f in (folder/'heldout/source').rglob('*') if f.is_file()}
+                                                       ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1030, in read_text
+    return f.read()
+           ^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xcb in position 0: invalid continuation byte
