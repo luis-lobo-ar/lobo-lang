@@ -1,0 +1,3382 @@
+[
+  {
+    "family": "ledger",
+    "language": "blood",
+    "index": 0,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 4,
+      "rejected": 0,
+      "peak": 5,
+      "audit": [
+        5,
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "balance": 4,
+      "rejected": 0,
+      "peak": 5,
+      "audit": [
+        5,
+        3,
+        4
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "blood",
+    "index": 1,
+    "input": {
+      "initial": 3,
+      "events": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 1,
+      "peak": 5,
+      "audit": [
+        3,
+        3,
+        5,
+        5,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 1,
+      "peak": 5,
+      "audit": [
+        3,
+        3,
+        5,
+        5,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "blood",
+    "index": 2,
+    "input": {
+      "initial": 1,
+      "events": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 2,
+      "peak": 1,
+      "audit": [
+        1,
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 2,
+      "peak": 1,
+      "audit": [
+        1,
+        1,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "blood",
+    "index": 3,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 0,
+      "peak": 0,
+      "audit": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 0,
+      "peak": 0,
+      "audit": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "blood",
+    "index": 4,
+    "input": {
+      "initial": 7,
+      "events": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 7,
+      "audit": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 7,
+      "audit": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "blood",
+    "index": 5,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          1000000
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1000001
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 1000001,
+      "rejected": 1,
+      "peak": 1000001,
+      "audit": [
+        1000000,
+        1000001,
+        1000001
+      ]
+    },
+    "expected": {
+      "balance": 1000001,
+      "rejected": 1,
+      "peak": 1000001,
+      "audit": [
+        1000000,
+        1000001,
+        1000001
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "blood",
+    "index": 6,
+    "input": {
+      "initial": 9,
+      "events": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 9,
+      "audit": [
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 9,
+      "audit": [
+        7,
+        7
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "blood",
+    "index": 7,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          1000000
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 1000000,
+      "rejected": 0,
+      "peak": 1000000,
+      "audit": [
+        1000000
+      ]
+    },
+    "expected": {
+      "balance": 1000000,
+      "rejected": 0,
+      "peak": 1000000,
+      "audit": [
+        1000000
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "lobo",
+    "index": 0,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 4,
+      "rejected": 0,
+      "peak": 5,
+      "audit": [
+        5,
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "balance": 4,
+      "rejected": 0,
+      "peak": 5,
+      "audit": [
+        5,
+        3,
+        4
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "lobo",
+    "index": 1,
+    "input": {
+      "initial": 3,
+      "events": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 1,
+      "peak": 5,
+      "audit": [
+        3,
+        3,
+        5,
+        5,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 1,
+      "peak": 5,
+      "audit": [
+        3,
+        3,
+        5,
+        5,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "lobo",
+    "index": 2,
+    "input": {
+      "initial": 1,
+      "events": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 2,
+      "peak": 1,
+      "audit": [
+        1,
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 2,
+      "peak": 1,
+      "audit": [
+        1,
+        1,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "lobo",
+    "index": 3,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 0,
+      "peak": 0,
+      "audit": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 0,
+      "peak": 0,
+      "audit": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "lobo",
+    "index": 4,
+    "input": {
+      "initial": 7,
+      "events": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 7,
+      "audit": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 7,
+      "audit": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "lobo",
+    "index": 5,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          1000000
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1000001
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 1000001,
+      "rejected": 1,
+      "peak": 1000001,
+      "audit": [
+        1000000,
+        1000001,
+        1000001
+      ]
+    },
+    "expected": {
+      "balance": 1000001,
+      "rejected": 1,
+      "peak": 1000001,
+      "audit": [
+        1000000,
+        1000001,
+        1000001
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "lobo",
+    "index": 6,
+    "input": {
+      "initial": 9,
+      "events": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 9,
+      "audit": [
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 9,
+      "audit": [
+        7,
+        7
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "lobo",
+    "index": 7,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          1000000
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 1000000,
+      "rejected": 0,
+      "peak": 1000000,
+      "audit": [
+        1000000
+      ]
+    },
+    "expected": {
+      "balance": 1000000,
+      "rejected": 0,
+      "peak": 1000000,
+      "audit": [
+        1000000
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "rust",
+    "index": 0,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 4,
+      "rejected": 0,
+      "peak": 5,
+      "audit": [
+        5,
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "balance": 4,
+      "rejected": 0,
+      "peak": 5,
+      "audit": [
+        5,
+        3,
+        4
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "rust",
+    "index": 1,
+    "input": {
+      "initial": 3,
+      "events": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 1,
+      "peak": 5,
+      "audit": [
+        3,
+        3,
+        5,
+        5,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 1,
+      "peak": 5,
+      "audit": [
+        3,
+        3,
+        5,
+        5,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "rust",
+    "index": 2,
+    "input": {
+      "initial": 1,
+      "events": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 2,
+      "peak": 1,
+      "audit": [
+        1,
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 2,
+      "peak": 1,
+      "audit": [
+        1,
+        1,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "rust",
+    "index": 3,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 0,
+      "peak": 0,
+      "audit": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 0,
+      "peak": 0,
+      "audit": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "rust",
+    "index": 4,
+    "input": {
+      "initial": 7,
+      "events": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 7,
+      "audit": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 7,
+      "audit": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "rust",
+    "index": 5,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          1000000
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1000001
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 1000001,
+      "rejected": 1,
+      "peak": 1000001,
+      "audit": [
+        1000000,
+        1000001,
+        1000001
+      ]
+    },
+    "expected": {
+      "balance": 1000001,
+      "rejected": 1,
+      "peak": 1000001,
+      "audit": [
+        1000000,
+        1000001,
+        1000001
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "rust",
+    "index": 6,
+    "input": {
+      "initial": 9,
+      "events": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 9,
+      "audit": [
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 9,
+      "audit": [
+        7,
+        7
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "rust",
+    "index": 7,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          1000000
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 1000000,
+      "rejected": 0,
+      "peak": 1000000,
+      "audit": [
+        1000000
+      ]
+    },
+    "expected": {
+      "balance": 1000000,
+      "rejected": 0,
+      "peak": 1000000,
+      "audit": [
+        1000000
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "python",
+    "index": 0,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 4,
+      "rejected": 0,
+      "peak": 5,
+      "audit": [
+        5,
+        3,
+        4
+      ]
+    },
+    "expected": {
+      "balance": 4,
+      "rejected": 0,
+      "peak": 5,
+      "audit": [
+        5,
+        3,
+        4
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "python",
+    "index": 1,
+    "input": {
+      "initial": 3,
+      "events": [
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 1,
+      "peak": 5,
+      "audit": [
+        3,
+        3,
+        5,
+        5,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 1,
+      "peak": 5,
+      "audit": [
+        3,
+        3,
+        5,
+        5,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "python",
+    "index": 2,
+    "input": {
+      "initial": 1,
+      "events": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 2,
+      "peak": 1,
+      "audit": [
+        1,
+        1,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 2,
+      "peak": 1,
+      "audit": [
+        1,
+        1,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "python",
+    "index": 3,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 0,
+      "rejected": 0,
+      "peak": 0,
+      "audit": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "expected": {
+      "balance": 0,
+      "rejected": 0,
+      "peak": 0,
+      "audit": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "python",
+    "index": 4,
+    "input": {
+      "initial": 7,
+      "events": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 7,
+      "audit": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 7,
+      "audit": [
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "python",
+    "index": 5,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          1000000
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1000001
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 1000001,
+      "rejected": 1,
+      "peak": 1000001,
+      "audit": [
+        1000000,
+        1000001,
+        1000001
+      ]
+    },
+    "expected": {
+      "balance": 1000001,
+      "rejected": 1,
+      "peak": 1000001,
+      "audit": [
+        1000000,
+        1000001,
+        1000001
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "python",
+    "index": 6,
+    "input": {
+      "initial": 9,
+      "events": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 9,
+      "audit": [
+        7,
+        7
+      ]
+    },
+    "expected": {
+      "balance": 7,
+      "rejected": 1,
+      "peak": 9,
+      "audit": [
+        7,
+        7
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "ledger",
+    "language": "python",
+    "index": 7,
+    "input": {
+      "initial": 0,
+      "events": [
+        [
+          0,
+          1000000
+        ]
+      ]
+    },
+    "actual": {
+      "balance": 1000000,
+      "rejected": 0,
+      "peak": 1000000,
+      "audit": [
+        1000000
+      ]
+    },
+    "expected": {
+      "balance": 1000000,
+      "rejected": 0,
+      "peak": 1000000,
+      "audit": [
+        1000000
+      ]
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "blood",
+    "index": 0,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 3
+    },
+    "actual": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "blood",
+    "index": 1,
+    "input": {
+      "jobs": [
+        {
+          "id": 2,
+          "cost": 1,
+          "deps": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        0
+      ],
+      "spent": 2,
+      "blocked": 2
+    },
+    "expected": {
+      "order": [
+        0
+      ],
+      "spent": 2,
+      "blocked": 2
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "blood",
+    "index": 2,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 0,
+          "deps": [
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 0,
+          "deps": []
+        }
+      ],
+      "budget": 0
+    },
+    "actual": {
+      "order": [
+        1
+      ],
+      "spent": 0,
+      "blocked": 1
+    },
+    "expected": {
+      "order": [
+        1
+      ],
+      "spent": 0,
+      "blocked": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "blood",
+    "index": 3,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 1,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": [
+            2
+          ]
+        },
+        {
+          "id": 2,
+          "cost": 1,
+          "deps": [
+            0
+          ]
+        }
+      ],
+      "budget": 10
+    },
+    "actual": {
+      "order": [],
+      "spent": 0,
+      "blocked": 3
+    },
+    "expected": {
+      "order": [],
+      "spent": 0,
+      "blocked": 3
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "blood",
+    "index": 4,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 5,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 2,
+          "deps": []
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        1
+      ],
+      "spent": 2,
+      "blocked": 1
+    },
+    "expected": {
+      "order": [
+        1
+      ],
+      "spent": 2,
+      "blocked": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "blood",
+    "index": 5,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 1,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "cost": 0,
+          "deps": [
+            1
+          ]
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "spent": 2,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "spent": 2,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "blood",
+    "index": 6,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 3
+    },
+    "actual": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "blood",
+    "index": 7,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 0,
+          "deps": []
+        }
+      ],
+      "budget": 0
+    },
+    "actual": {
+      "order": [
+        0
+      ],
+      "spent": 0,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        0
+      ],
+      "spent": 0,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "lobo",
+    "index": 0,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 3
+    },
+    "actual": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "lobo",
+    "index": 1,
+    "input": {
+      "jobs": [
+        {
+          "id": 2,
+          "cost": 1,
+          "deps": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        0
+      ],
+      "spent": 2,
+      "blocked": 2
+    },
+    "expected": {
+      "order": [
+        0
+      ],
+      "spent": 2,
+      "blocked": 2
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "lobo",
+    "index": 2,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 0,
+          "deps": [
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 0,
+          "deps": []
+        }
+      ],
+      "budget": 0
+    },
+    "actual": {
+      "order": [
+        1
+      ],
+      "spent": 0,
+      "blocked": 1
+    },
+    "expected": {
+      "order": [
+        1
+      ],
+      "spent": 0,
+      "blocked": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "lobo",
+    "index": 3,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 1,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": [
+            2
+          ]
+        },
+        {
+          "id": 2,
+          "cost": 1,
+          "deps": [
+            0
+          ]
+        }
+      ],
+      "budget": 10
+    },
+    "actual": {
+      "order": [],
+      "spent": 0,
+      "blocked": 3
+    },
+    "expected": {
+      "order": [],
+      "spent": 0,
+      "blocked": 3
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "lobo",
+    "index": 4,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 5,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 2,
+          "deps": []
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        1
+      ],
+      "spent": 2,
+      "blocked": 1
+    },
+    "expected": {
+      "order": [
+        1
+      ],
+      "spent": 2,
+      "blocked": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "lobo",
+    "index": 5,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 1,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "cost": 0,
+          "deps": [
+            1
+          ]
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "spent": 2,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "spent": 2,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "lobo",
+    "index": 6,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 3
+    },
+    "actual": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "lobo",
+    "index": 7,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 0,
+          "deps": []
+        }
+      ],
+      "budget": 0
+    },
+    "actual": {
+      "order": [
+        0
+      ],
+      "spent": 0,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        0
+      ],
+      "spent": 0,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "rust",
+    "index": 0,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 3
+    },
+    "actual": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "rust",
+    "index": 1,
+    "input": {
+      "jobs": [
+        {
+          "id": 2,
+          "cost": 1,
+          "deps": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        0
+      ],
+      "spent": 2,
+      "blocked": 2
+    },
+    "expected": {
+      "order": [
+        0
+      ],
+      "spent": 2,
+      "blocked": 2
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "rust",
+    "index": 2,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 0,
+          "deps": [
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 0,
+          "deps": []
+        }
+      ],
+      "budget": 0
+    },
+    "actual": {
+      "order": [
+        1
+      ],
+      "spent": 0,
+      "blocked": 1
+    },
+    "expected": {
+      "order": [
+        1
+      ],
+      "spent": 0,
+      "blocked": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "rust",
+    "index": 3,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 1,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": [
+            2
+          ]
+        },
+        {
+          "id": 2,
+          "cost": 1,
+          "deps": [
+            0
+          ]
+        }
+      ],
+      "budget": 10
+    },
+    "actual": {
+      "order": [],
+      "spent": 0,
+      "blocked": 3
+    },
+    "expected": {
+      "order": [],
+      "spent": 0,
+      "blocked": 3
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "rust",
+    "index": 4,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 5,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 2,
+          "deps": []
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        1
+      ],
+      "spent": 2,
+      "blocked": 1
+    },
+    "expected": {
+      "order": [
+        1
+      ],
+      "spent": 2,
+      "blocked": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "rust",
+    "index": 5,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 1,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "cost": 0,
+          "deps": [
+            1
+          ]
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "spent": 2,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "spent": 2,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "rust",
+    "index": 6,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 3
+    },
+    "actual": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "rust",
+    "index": 7,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 0,
+          "deps": []
+        }
+      ],
+      "budget": 0
+    },
+    "actual": {
+      "order": [
+        0
+      ],
+      "spent": 0,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        0
+      ],
+      "spent": 0,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "python",
+    "index": 0,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 3
+    },
+    "actual": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "python",
+    "index": 1,
+    "input": {
+      "jobs": [
+        {
+          "id": 2,
+          "cost": 1,
+          "deps": [
+            0
+          ]
+        },
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        0
+      ],
+      "spent": 2,
+      "blocked": 2
+    },
+    "expected": {
+      "order": [
+        0
+      ],
+      "spent": 2,
+      "blocked": 2
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "python",
+    "index": 2,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 0,
+          "deps": [
+            0
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 0,
+          "deps": []
+        }
+      ],
+      "budget": 0
+    },
+    "actual": {
+      "order": [
+        1
+      ],
+      "spent": 0,
+      "blocked": 1
+    },
+    "expected": {
+      "order": [
+        1
+      ],
+      "spent": 0,
+      "blocked": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "python",
+    "index": 3,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 1,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": [
+            2
+          ]
+        },
+        {
+          "id": 2,
+          "cost": 1,
+          "deps": [
+            0
+          ]
+        }
+      ],
+      "budget": 10
+    },
+    "actual": {
+      "order": [],
+      "spent": 0,
+      "blocked": 3
+    },
+    "expected": {
+      "order": [],
+      "spent": 0,
+      "blocked": 3
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "python",
+    "index": 4,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 5,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 2,
+          "deps": []
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        1
+      ],
+      "spent": 2,
+      "blocked": 1
+    },
+    "expected": {
+      "order": [
+        1
+      ],
+      "spent": 2,
+      "blocked": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "python",
+    "index": 5,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 1,
+          "deps": []
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": 2,
+          "cost": 0,
+          "deps": [
+            1
+          ]
+        }
+      ],
+      "budget": 2
+    },
+    "actual": {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "spent": 2,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "spent": 2,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "python",
+    "index": 6,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 2,
+          "deps": [
+            1
+          ]
+        },
+        {
+          "id": 1,
+          "cost": 1,
+          "deps": []
+        }
+      ],
+      "budget": 3
+    },
+    "actual": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        1,
+        0
+      ],
+      "spent": 3,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "scheduler",
+    "language": "python",
+    "index": 7,
+    "input": {
+      "jobs": [
+        {
+          "id": 0,
+          "cost": 0,
+          "deps": []
+        }
+      ],
+      "budget": 0
+    },
+    "actual": {
+      "order": [
+        0
+      ],
+      "spent": 0,
+      "blocked": 0
+    },
+    "expected": {
+      "order": [
+        0
+      ],
+      "spent": 0,
+      "blocked": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "blood",
+    "index": 0,
+    "input": {
+      "data": "",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 0
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "blood",
+    "index": 1,
+    "input": {
+      "data": "0000",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "blood",
+    "index": 2,
+    "input": {
+      "data": "02010203",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "0102"
+      ],
+      "consumed": 4,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        "0102"
+      ],
+      "consumed": 4,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "blood",
+    "index": 3,
+    "input": {
+      "data": "02010204",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 2
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 2
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "blood",
+    "index": 4,
+    "input": {
+      "data": "03",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 3
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 3
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "blood",
+    "index": 5,
+    "input": {
+      "data": "0101010201",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "01"
+      ],
+      "consumed": 3,
+      "error": 1
+    },
+    "expected": {
+      "frames": [
+        "01"
+      ],
+      "consumed": 3,
+      "error": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "blood",
+    "index": 6,
+    "input": {
+      "data": "010101010202",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "01",
+        "02"
+      ],
+      "consumed": 6,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        "01",
+        "02"
+      ],
+      "consumed": 6,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "blood",
+    "index": 7,
+    "input": {
+      "data": "0000",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "lobo",
+    "index": 0,
+    "input": {
+      "data": "",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 0
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "lobo",
+    "index": 1,
+    "input": {
+      "data": "0000",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "lobo",
+    "index": 2,
+    "input": {
+      "data": "02010203",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "0102"
+      ],
+      "consumed": 4,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        "0102"
+      ],
+      "consumed": 4,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "lobo",
+    "index": 3,
+    "input": {
+      "data": "02010204",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 2
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 2
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "lobo",
+    "index": 4,
+    "input": {
+      "data": "03",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 3
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 3
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "lobo",
+    "index": 5,
+    "input": {
+      "data": "0101010201",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "01"
+      ],
+      "consumed": 3,
+      "error": 1
+    },
+    "expected": {
+      "frames": [
+        "01"
+      ],
+      "consumed": 3,
+      "error": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "lobo",
+    "index": 6,
+    "input": {
+      "data": "010101010202",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "01",
+        "02"
+      ],
+      "consumed": 6,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        "01",
+        "02"
+      ],
+      "consumed": 6,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "lobo",
+    "index": 7,
+    "input": {
+      "data": "0000",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "rust",
+    "index": 0,
+    "input": {
+      "data": "",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 0
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "rust",
+    "index": 1,
+    "input": {
+      "data": "0000",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "rust",
+    "index": 2,
+    "input": {
+      "data": "02010203",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "0102"
+      ],
+      "consumed": 4,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        "0102"
+      ],
+      "consumed": 4,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "rust",
+    "index": 3,
+    "input": {
+      "data": "02010204",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 2
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 2
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "rust",
+    "index": 4,
+    "input": {
+      "data": "03",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 3
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 3
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "rust",
+    "index": 5,
+    "input": {
+      "data": "0101010201",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "01"
+      ],
+      "consumed": 3,
+      "error": 1
+    },
+    "expected": {
+      "frames": [
+        "01"
+      ],
+      "consumed": 3,
+      "error": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "rust",
+    "index": 6,
+    "input": {
+      "data": "010101010202",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "01",
+        "02"
+      ],
+      "consumed": 6,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        "01",
+        "02"
+      ],
+      "consumed": 6,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "rust",
+    "index": 7,
+    "input": {
+      "data": "0000",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "python",
+    "index": 0,
+    "input": {
+      "data": "",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 0
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "python",
+    "index": 1,
+    "input": {
+      "data": "0000",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "python",
+    "index": 2,
+    "input": {
+      "data": "02010203",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "0102"
+      ],
+      "consumed": 4,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        "0102"
+      ],
+      "consumed": 4,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "python",
+    "index": 3,
+    "input": {
+      "data": "02010204",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 2
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 2
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "python",
+    "index": 4,
+    "input": {
+      "data": "03",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [],
+      "consumed": 0,
+      "error": 3
+    },
+    "expected": {
+      "frames": [],
+      "consumed": 0,
+      "error": 3
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "python",
+    "index": 5,
+    "input": {
+      "data": "0101010201",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "01"
+      ],
+      "consumed": 3,
+      "error": 1
+    },
+    "expected": {
+      "frames": [
+        "01"
+      ],
+      "consumed": 3,
+      "error": 1
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "python",
+    "index": 6,
+    "input": {
+      "data": "010101010202",
+      "limit": 2
+    },
+    "actual": {
+      "frames": [
+        "01",
+        "02"
+      ],
+      "consumed": 6,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        "01",
+        "02"
+      ],
+      "consumed": 6,
+      "error": 0
+    },
+    "ok": true
+  },
+  {
+    "family": "frames",
+    "language": "python",
+    "index": 7,
+    "input": {
+      "data": "0000",
+      "limit": 0
+    },
+    "actual": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "expected": {
+      "frames": [
+        ""
+      ],
+      "consumed": 2,
+      "error": 0
+    },
+    "ok": true
+  }
+]

@@ -1,5 +1,11 @@
 # Working on Lobo
 
+The user selected decision0075 on2026-12-27 UTC: a bounded36-attempt fresh Blood/Lobo/Rust/Python
+matched pilot on construction/comprehension/change, Luna/high120s/16commands/6checks. See
+research/blood-matched-study-2026-12-27.md. Keep all Lobo product/old skills/studies frozen; preserve49
+prior paper objects/189pins. Blood-inspired changes are proposal models only. Register before calls,
+retain all failures/unknowns and stop at36 or the declared infrastructure stop rule.
+
 Use the GitHub account luis-lobo-ar for this repository. Commit author and committer email must be
 182034884+luis-lobo-ar@users.noreply.github.com. Verify push credentials belong to that account; the globally
 active gh account may belong to another project. Keep user-facing examples on the lobo CLI. Cargo commands

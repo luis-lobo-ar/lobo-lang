@@ -1,0 +1,14 @@
+namespace study
+@derive(std.Json)
+priv struct Input { initial:i64,events:Vec<Vec<i64>> }
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+ let text = std.sys.Stdio.read_all_bytes(1048576)?.to_str()?
+ let input:Input = std.json.decode<Input>(text)?
+ let events:Vec<Event> = []
+ for pair in input.events {
+  let event:Event = match pair[0] { 0 => .Credit(pair[1]), 1 => .Debit(pair[1]), 2 => .Lock, 3 => .Unlock, _ => .Undo }
+  events.push(event)
+ }
+ let result = run(events,input.initial)
+ std.sys.Stdio.write_out(std.json.encode(result))?
+}

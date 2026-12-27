@@ -1,0 +1,4 @@
+module logic;
+use model {Summary,Event};
+use util {reverse};
+fn run(events:List<Event>,initial:I64)->Summary {Summary {balance:initial,rejected:0,peak:initial,audit:List::empty<I64>()}}

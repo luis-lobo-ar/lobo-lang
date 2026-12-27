@@ -1,0 +1,2 @@
+namespace study
+pub fn run(jobs:Vec<Job>,budget:i64)->Summary { Summary { order:[], spent:0, blocked:jobs.len().to_i64() } }

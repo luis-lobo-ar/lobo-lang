@@ -1,0 +1,75 @@
+Source-only comprehension. Do not use tools.
+Task family: frames. Phase: comprehension.
+Implement run(data,limit)->Summary(frames,consumed,error). data is bytes of length<=512;0<=limit<=64. Each frame is one unsigned length byte n, followed by n payload bytes, followed by one checksum byte equal to sum(payload)%256. Empty payload is valid and needs checksum0. Parse from left to right, retaining payloads in input order. At a frame start: first reject n>limit with error3 EVEN IF payload/checksum is missing; otherwise missing payload/checksum is error1; otherwise wrong checksum is error2. Stop on the first error. consumed is the offending frame's START offset; retain only earlier valid frames. With no error, consumed=len(data),error=0. Empty input succeeds. frames is a list of bytes values, not decoded text.
+
+Closed input domain (shared across languages): input is exactly one object with only the stated keys. ledger: {initial,events}, initial integer 0..1000000, at most32 events; each event exactly [kind,amount], integer kind0=Credit,1=Debit,2=Lock,3=Unlock; amount integer -1000000..1000001, ignored for locks. Change adds kind4=Undo, its amount ignored. scheduler: {jobs,budget}, budget integer0..512; at most24 jobs, each exactly {id,cost,deps}, IDs are unique0..n-1 in arbitrary order, cost integer0..64; deps list of valid IDs, may repeat/cycle/self; change adds required priority integer -1000..1000. frames: {data,limit}, data even-length hex representing at most512 bytes (upper/lowercase input accepted), limit integer0..64. No extra keys. JSON booleans are not integers. Output Summary fields are exactly those in model; integer fields use JSON numbers (not strings), sequences preserve order; frames use lowercase hex strings, including "" for empty payload. These are the only admissible witness/counterexample inputs in comprehension, which uses BASE, not change, domain.
+
+Required signature: run(data:Vec<u8>,limit:i64) -> Summary.
+
+Analyze the supplied BASE program without executing it. Return ONE JSON object with keys: predictions (the SIX full normalized Summary objects for the inputs below, in order); witness (any valid BASE input object yielding frames=["01","02"],consumed=6,error=0); direct_calls (names of application functions directly invoked by run, ignoring constructors/builtins/standard-library methods and util.reverse); impacted (names of functions in logic whose return values can change for identical direct arguments if fits changes length<=limit to length<limit; ignore reachability alone); fault_location (the predicate function responsible for that boundary policy); counterexample (any valid BASE input distinguishing the original program from that strict-policy mutant). Bytes in answers are lowercase hexadecimal strings. Use plain function names without module prefixes. No tools/target execution. Inputs:
+[{"data": "", "limit": 0}, {"data": "0000", "limit": 0}, {"data": "02010203", "limit": 2}, {"data": "02010204", "limit": 2}, {"data": "03", "limit": 2}, {"data": "0101010201", "limit": 2}]
+Impact means a different return value for identical well-typed direct arguments satisfying each helper precondition, including internal states not reachable from run. Ignore constructor/builtin/standard-library calls and util.reverse. Predictions use the original source as written, not the mutant.
+Response contract: {"keys": ["predictions", "witness", "direct_calls", "impacted", "fault_location", "counterexample"], "predictions": "array of exactly six full Summary objects, in input order", "witness": "one BASE input object", "direct_calls": "array of unique plain function names", "impacted": "array of unique plain function names", "fault_location": "one plain function name string", "counterexample": "one BASE input object", "encoding": "one bare JSON object, no extra keys, no Markdown fences"}
+Use NO tools. End with ONLY that bare JSON object.
+
+Only declared algorithm files are editable; scratch/ is disposable for probes. Preserve supplied models, adapters and Lobo stable IDs. Do not inspect other directories/trials, real repository, compiler binaries or external skill homes; compiler execution for authoring/checking is allowed. No network/dependencies/IO/native calls in algorithms. Use python3 check.py for at most6 visible checks; builds/checks count within120s/16 command items. No delegation. Fixed wrappers implement input/output only. For comprehension no tools/execution, answer the stated questions using source and the BASE closed domain.
+Blood 0.0.25 compact task guide. namespace study applies to all files; no imports. Use fully qualified std names or prelude names Vec, Option. Functions: pub fn run(xs:Vec<i64>)->i64 { let sum:i64=0; for x in xs { sum += x }; sum }. let is mutable; no let mut. Semicolons are optional. A block's last expression is its value. Use if/else, while, for, match; return/break/continue work. Structs: pub struct A { pub n:i64 }; construct A { n:1 }. @derive(Copy) for scalar enums. Enum expressions .Credit(3), .Lock when Event is expected, otherwise Event.Credit(3); patterns .Credit(n), .Lock. No Rust :: notation. Option expressions .Some(x), .None with expected Option type; match .Some(v)/.None. Constructor names cannot be bare expressions. Integers have explicit conversions .to_i64(), .to_u64(), .to_u8(); no as cast. Vec length/index use u64; [] creates an empty Vec when type is known. v[i] borrows; v.push(x), v.pop() ?? default, v.slice(from,to) (exclusive end), v.clone(), v.len(). for x in xs reads xs. Function parameters borrow by default: you can call step(state,event) repeatedly; clone records/vectors when constructing an owned copy from a borrow. Mutating a parameter requires mut in declaration and call, moving requires move; locals can mutate normally. For all these tasks read-borrow inputs and return an owned Summary. Do not add needs/fails or IO to logic. Standard library helpers are available through the compiler's bundled store. The fixed adapter handles JSON/stdin/stdout; frames are Vec<Vec<u8>>, normalized to lowercase hex by the grader. The package entry is study.main.
+
+Direct compilation (optional, still counts): BLOOD_TOOLCHAIN=local BLOOD_OFFLINE=1 BLOOD_CACHE_DIR=/tmp/lobo-blood-agent-UNIQUE /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/setup/toolchain/blood build study.main -o scratch/program
+Use a unique cache outside the checkout; no shared cache across trials. python3 check.py works without this command.
+
+FILE model.blood
+namespace study
+@derive(std.Json)
+pub struct Summary { pub frames:Vec<Vec<u8>>, pub consumed:i64, pub error:i64 }
+
+FILE logic.blood
+namespace study
+priv struct Header { length:i64, payload:i64, error:i64 }
+priv fn read_header(data:Vec<u8>,start:i64)->Header {
+ let prefix = data[start.to_u64()].to_i64()
+ 
+ Header { length:prefix, payload:start+1, error:0 }
+}
+priv fn fits(length:i64,limit:i64)->bool { length<=limit }
+priv fn checksum(data:Vec<u8>)->i64 {
+ let total:i64 = 0
+ for b in data { total += b.to_i64() }
+ total % 256
+}
+pub fn run(data:Vec<u8>,limit:i64)->Summary {
+ let frames:Vec<Vec<u8>> = []
+ let cursor:i64 = 0
+ let error:i64 = 0
+ while cursor < data.len().to_i64() && error == 0 {
+  let header = read_header(data,cursor)
+  if header.error != 0 { error = header.error }
+  else if !fits(header.length,limit) { error = 3 }
+  else if data.len().to_i64()-header.payload < header.length+1 { error = 1 }
+  else {
+   let value = data.slice(header.payload.to_u64(),(header.payload+header.length).to_u64())
+   if checksum(value) != data[(header.payload+header.length).to_u64()].to_i64() { error = 2 }
+   else { frames.push(value); cursor = header.payload+header.length+1 }
+  }
+ }
+ Summary { frames:frames, consumed:cursor, error:error }
+}
+
+FILE ANSWER_SCHEMA.json
+{
+  "keys": [
+    "predictions",
+    "witness",
+    "direct_calls",
+    "impacted",
+    "fault_location",
+    "counterexample"
+  ],
+  "predictions": "array of exactly six full Summary objects, in input order",
+  "witness": "one BASE input object",
+  "direct_calls": "array of unique plain function names",
+  "impacted": "array of unique plain function names",
+  "fault_location": "one plain function name string",
+  "counterexample": "one BASE input object",
+  "encoding": "one bare JSON object, no extra keys, no Markdown fences"
+}

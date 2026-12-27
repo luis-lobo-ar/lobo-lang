@@ -1,0 +1,2 @@
+namespace study
+pub fn run(events:Vec<Event>,initial:i64)->Summary { Summary { balance:initial, rejected:0, peak:initial, audit:[] } }

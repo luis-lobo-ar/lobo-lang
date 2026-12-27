@@ -1,0 +1,9 @@
+namespace study
+@derive(std.Json)
+priv struct Input { jobs:Vec<Job>,budget:i64 }
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+ let text = std.sys.Stdio.read_all_bytes(1048576)?.to_str()?
+ let input:Input = std.json.decode<Input>(text)?
+ let result = run(input.jobs,input.budget)
+ std.sys.Stdio.write_out(std.json.encode(result))?
+}

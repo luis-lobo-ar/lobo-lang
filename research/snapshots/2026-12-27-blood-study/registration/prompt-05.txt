@@ -1,0 +1,56 @@
+Source-only comprehension. Do not use tools.
+Task family: ledger. Phase: comprehension.
+Implement run(events,initial)->Summary(balance,rejected,peak,audit). Events have kinds Credit(amount), Debit(amount), Lock and Unlock. Start at initial balance, unlocked, rejected=0, peak=initial, empty audit. Credit/Debit amounts are valid iff 0<=amount<=1000000. Invalid amounts reject once and leave the balance unchanged. A valid credit always succeeds, even locked. A debit succeeds iff unlocked and amount<=balance; otherwise reject once. Zero-value credits/debits succeed under the same rules. Lock/Unlock are idempotent and never reject. After EVERY event append the current balance to audit, including rejects and locks. Peak is the maximum balance ever observed, including initial. Inputs: 0<=initial<=1000000, at most32 events, amounts between -1000000 and1000001; Lock/Unlock amounts are ignored. No overflow is possible.
+
+Closed input domain (shared across languages): input is exactly one object with only the stated keys. ledger: {initial,events}, initial integer 0..1000000, at most32 events; each event exactly [kind,amount], integer kind0=Credit,1=Debit,2=Lock,3=Unlock; amount integer -1000000..1000001, ignored for locks. Change adds kind4=Undo, its amount ignored. scheduler: {jobs,budget}, budget integer0..512; at most24 jobs, each exactly {id,cost,deps}, IDs are unique0..n-1 in arbitrary order, cost integer0..64; deps list of valid IDs, may repeat/cycle/self; change adds required priority integer -1000..1000. frames: {data,limit}, data even-length hex representing at most512 bytes (upper/lowercase input accepted), limit integer0..64. No extra keys. JSON booleans are not integers. Output Summary fields are exactly those in model; integer fields use JSON numbers (not strings), sequences preserve order; frames use lowercase hex strings, including "" for empty payload. These are the only admissible witness/counterexample inputs in comprehension, which uses BASE, not change, domain.
+
+Required signature: run(events:&[Event],initial:i64) -> Summary.
+
+Analyze the supplied BASE program without executing it. Return ONE JSON object with keys: predictions (the SIX full normalized Summary objects for the inputs below, in order); witness (any valid BASE input object yielding balance=7,rejected=1,peak=9 (any audit)); direct_calls (names of application functions directly invoked by run, ignoring constructors/builtins/standard-library methods and util.reverse); impacted (names of functions in logic whose return values can change for identical direct arguments if valid_amount changes its upper bound from1000000 to999999; ignore reachability alone); fault_location (the predicate function responsible for that boundary policy); counterexample (any valid BASE input distinguishing the original program from that strict-policy mutant). Bytes in answers are lowercase hexadecimal strings. Use plain function names without module prefixes. No tools/target execution. Inputs:
+[{"initial": 0, "events": [[0, 5], [1, 2], [0, 1]]}, {"initial": 3, "events": [[2, 0], [1, 0], [0, 2], [3, 0], [1, 5]]}, {"initial": 1, "events": [[0, -1], [1, 2], [1, 1]]}, {"initial": 0, "events": [[0, 0], [1, 0], [2, 0], [3, 0]]}, {"initial": 7, "events": [[1, 0], [2, 0], [0, 0], [1, 1]]}, {"initial": 0, "events": [[0, 1000000], [0, 1], [1, 1000001]]}]
+Impact means a different return value for identical well-typed direct arguments satisfying each helper precondition, including internal states not reachable from run. Ignore constructor/builtin/standard-library calls and util.reverse. Predictions use the original source as written, not the mutant.
+Response contract: {"keys": ["predictions", "witness", "direct_calls", "impacted", "fault_location", "counterexample"], "predictions": "array of exactly six full Summary objects, in input order", "witness": "one BASE input object", "direct_calls": "array of unique plain function names", "impacted": "array of unique plain function names", "fault_location": "one plain function name string", "counterexample": "one BASE input object", "encoding": "one bare JSON object, no extra keys, no Markdown fences"}
+Use NO tools. End with ONLY that bare JSON object.
+
+Only declared algorithm files are editable; scratch/ is disposable for probes. Preserve supplied models, adapters and Lobo stable IDs. Do not inspect other directories/trials, real repository, compiler binaries or external skill homes; compiler execution for authoring/checking is allowed. No network/dependencies/IO/native calls in algorithms. Use python3 check.py for at most6 visible checks; builds/checks count within120s/16 command items. No delegation. Fixed wrappers implement input/output only. For comprehension no tools/execution, answer the stated questions using source and the BASE closed domain.
+Rust edition 2021, standard library only. logic.rs exports pub fn run with the signature in TASK.txt; app.rs and model.rs are fixed. Import DTOs with use crate::model::{Event,Summary} or {Job,Summary}. Event payload variants are Event::Credit(i64), Event::Debit(i64), Event::Lock, Event::Unlock; the change model also has Event::Undo. Job has public id:i64, cost:i64, deps:Vec<i64>; the change model also has priority:i64. Summary fields are public and listed in model.rs. Use Vec<T>, slices &[T], .iter(), .len(), .contains(), push/pop, pattern matching and ordinary helpers as needed. Constructors use Summary {field:value,...}. No serde or external crates are available. The host builds optimized machine code with rustc --edition=2021 -C opt-level=3 -C overflow-checks=yes -C panic=abort -C strip=symbols. Build/check work is included in your wall budget. Submit with python3 check.py rather than modifying the wrapper. No file/network/process IO or unsafe code in logic.rs.
+FILE model.rs
+#[derive(Clone)] pub enum Event {Credit(i64),Debit(i64),Lock,Unlock}
+pub struct Summary {pub balance:i64,pub rejected:i64,pub peak:i64,pub audit:Vec<i64>}
+
+FILE logic.rs
+use crate::model::{Event,Summary};
+pub fn valid_amount(value:i64)->bool {value>=0 && value<=1000000}
+struct State {balance:i64,rejected:i64,peak:i64,locked:bool,audit:Vec<i64> }
+fn step(mut state:State,event:&Event)->State {
+ match *event {
+  Event::Credit(amount)=> {if valid_amount(amount) { state.balance+=amount;} else {state.rejected+=1;}},
+  Event::Debit(amount)=> {if !valid_amount(amount) || state.locked || amount>state.balance {state.rejected+=1;} else { state.balance-=amount;}},
+  Event::Lock=>state.locked=true,Event::Unlock=>state.locked=false 
+ }
+ state.peak=state.peak.max(state.balance);state.audit.push(state.balance);state
+}
+pub fn run(events:&[Event],initial:i64)->Summary {
+ let mut state=State {balance:initial,rejected:0,peak:initial,locked:false,audit:Vec::new() };
+ for event in events {state=step(state,event);}
+ Summary {balance:state.balance,rejected:state.rejected,peak:state.peak,audit:state.audit}
+}
+
+FILE ANSWER_SCHEMA.json
+{
+  "keys": [
+    "predictions",
+    "witness",
+    "direct_calls",
+    "impacted",
+    "fault_location",
+    "counterexample"
+  ],
+  "predictions": "array of exactly six full Summary objects, in input order",
+  "witness": "one BASE input object",
+  "direct_calls": "array of unique plain function names",
+  "impacted": "array of unique plain function names",
+  "fault_location": "one plain function name string",
+  "counterexample": "one BASE input object",
+  "encoding": "one bare JSON object, no extra keys, no Markdown fences"
+}

@@ -1,0 +1,21 @@
+namespace study
+@derive(std.Json)
+priv struct Input { data:str,limit:i64 }
+priv fn nibble(b:u8)->u8 {
+ if b >= '0' && b <= '9' { b-'0' }
+ else if b >= 'a' && b <= 'f' { b-'a'+10 }
+ else { b-'A'+10 }
+}
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.json.Bad, std.Malformed } {
+ let text = std.sys.Stdio.read_all_bytes(1048576)?.to_str()?
+ let input:Input = std.json.decode<Input>(text)?
+ let data:Vec<u8> = []
+ let bytes = std.bytes.of_str(input.data)
+ let index:u64 = 0
+ while index < bytes.len() {
+  data.push(nibble(bytes[index])*16+nibble(bytes[index+1]))
+  index += 2
+ }
+ let result = run(data,input.limit)
+ std.sys.Stdio.write_out(std.json.encode(result))?
+}

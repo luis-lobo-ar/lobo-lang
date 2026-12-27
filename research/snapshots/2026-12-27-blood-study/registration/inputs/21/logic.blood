@@ -1,0 +1,34 @@
+namespace study
+priv fn contains(items:Vec<i64>,value:i64)->bool {
+ for item in items { if item == value { return true } }
+ false
+}
+priv fn ready(job:Job,done:Vec<i64>)->bool {
+ for dep in job.deps { if !contains(done,dep) { return false } }
+ true
+}
+priv fn fits(cost:i64,remaining:i64)->bool { cost<=remaining }
+priv fn choose(jobs:Vec<Job>,done:Vec<i64>,remaining:i64)->Option<Job> {
+ let best:Option<Job> = .None
+ for item in jobs {
+  if !contains(done,item.id) && ready(item,done) && fits(item.cost,remaining) {
+   match best {
+    .None => { best = .Some(item.clone()) },
+    .Some(previous) => { if item.id < previous.id { best = .Some(item.clone()) } },
+   }
+  }
+ }
+ best
+}
+pub fn run(jobs:Vec<Job>,budget:i64)->Summary {
+ let done:Vec<i64> = []
+ let remaining = budget
+ let stopped = false
+ while !stopped {
+  match choose(jobs,done,remaining) {
+   .None => { stopped = true },
+   .Some(job) => { done.push(job.id); remaining -= job.cost },
+  }
+ }
+ Summary { order:done.clone(), spent:budget-remaining, blocked:jobs.len().to_i64()-done.len().to_i64() }
+}

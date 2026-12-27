@@ -1,0 +1,80 @@
+Source-only comprehension. Do not use tools.
+Task family: frames. Phase: comprehension.
+Implement run(data,limit)->Summary(frames,consumed,error). data is bytes of length<=512;0<=limit<=64. Each frame is one unsigned length byte n, followed by n payload bytes, followed by one checksum byte equal to sum(payload)%256. Empty payload is valid and needs checksum0. Parse from left to right, retaining payloads in input order. At a frame start: first reject n>limit with error3 EVEN IF payload/checksum is missing; otherwise missing payload/checksum is error1; otherwise wrong checksum is error2. Stop on the first error. consumed is the offending frame's START offset; retain only earlier valid frames. With no error, consumed=len(data),error=0. Empty input succeeds. frames is a list of bytes values, not decoded text.
+
+Closed input domain (shared across languages): input is exactly one object with only the stated keys. ledger: {initial,events}, initial integer 0..1000000, at most32 events; each event exactly [kind,amount], integer kind0=Credit,1=Debit,2=Lock,3=Unlock; amount integer -1000000..1000001, ignored for locks. Change adds kind4=Undo, its amount ignored. scheduler: {jobs,budget}, budget integer0..512; at most24 jobs, each exactly {id,cost,deps}, IDs are unique0..n-1 in arbitrary order, cost integer0..64; deps list of valid IDs, may repeat/cycle/self; change adds required priority integer -1000..1000. frames: {data,limit}, data even-length hex representing at most512 bytes (upper/lowercase input accepted), limit integer0..64. No extra keys. JSON booleans are not integers. Output Summary fields are exactly those in model; integer fields use JSON numbers (not strings), sequences preserve order; frames use lowercase hex strings, including "" for empty payload. These are the only admissible witness/counterexample inputs in comprehension, which uses BASE, not change, domain.
+
+Required signature: run(data:Bytes,limit:I64) -> Summary.
+
+Analyze the supplied BASE program without executing it. Return ONE JSON object with keys: predictions (the SIX full normalized Summary objects for the inputs below, in order); witness (any valid BASE input object yielding frames=["01","02"],consumed=6,error=0); direct_calls (names of application functions directly invoked by run, ignoring constructors/builtins/standard-library methods and util.reverse); impacted (names of functions in logic whose return values can change for identical direct arguments if fits changes length<=limit to length<limit; ignore reachability alone); fault_location (the predicate function responsible for that boundary policy); counterexample (any valid BASE input distinguishing the original program from that strict-policy mutant). Bytes in answers are lowercase hexadecimal strings. Use plain function names without module prefixes. No tools/target execution. Inputs:
+[{"data": "", "limit": 0}, {"data": "0000", "limit": 0}, {"data": "02010203", "limit": 2}, {"data": "02010204", "limit": 2}, {"data": "03", "limit": 2}, {"data": "0101010201", "limit": 2}]
+Impact means a different return value for identical well-typed direct arguments satisfying each helper precondition, including internal states not reachable from run. Ignore constructor/builtin/standard-library calls and util.reverse. Predictions use the original source as written, not the mutant.
+Response contract: {"keys": ["predictions", "witness", "direct_calls", "impacted", "fault_location", "counterexample"], "predictions": "array of exactly six full Summary objects, in input order", "witness": "one BASE input object", "direct_calls": "array of unique plain function names", "impacted": "array of unique plain function names", "fault_location": "one plain function name string", "counterexample": "one BASE input object", "encoding": "one bare JSON object, no extra keys, no Markdown fences"}
+Use NO tools. End with ONLY that bare JSON object.
+
+Only declared algorithm files are editable; scratch/ is disposable for probes. Preserve supplied models, adapters and Lobo stable IDs. Do not inspect other directories/trials, real repository, compiler binaries or external skill homes; compiler execution for authoring/checking is allowed. No network/dependencies/IO/native calls in algorithms. Use python3 check.py for at most6 visible checks; builds/checks count within120s/16 command items. No delegation. Fixed wrappers implement input/output only. For comprehension no tools/execution, answer the stated questions using source and the BASE closed domain.
+Lobo 1.11.2 is a native language. There is no projection/interpreter step. model.lobo declares the immutable DTOs. logic.lobo and its adjacent logic.lobo.ids.json are editable; app/model/util sources are fixed. Each block returns its final expression without a trailing semicolon. Use fn f(x:I64)->I64 {x+1}, let x=...; if condition {a} else {b}, &&/||/!, checked I64 arithmetic, and ==/!= comparisons. Names cannot shadow other visible names or function/type declarations. No assignment, break, continue, return keyword or for statement.
+Records: record Pair {left:I64,right:I64}; Pair {left:1,right:2}; pair.left; Pair {...pair,left:3}. Variants: match event {Credit(n)=> expression,Debit(n)=> expression,Lock=> expression,Unlock=> expression}. Every case must occur. Expected types infer case owners. Parenthesize complex match subjects: match (cursor.best) {...}.
+Lists: List<T>, List::empty<I64>(), List::prepend(value,list), List::length(list), List::head(list), List::tail(list). Head/tail require nonempty. Prepend reverses order; the supplied util.reverse<T> restores order and may infer T. Lists are persistent; no indexing, append or mutation operation.
+Counted loops carry one typed value: fold(i in n,total:I64=0) {total+i}. The index runs 0..n-1; zero iterations return the initial state. For multiple variables, carry a record: fold(i in List::length(items),state:Cursor=Cursor {pending:items,total:0}) {Cursor {pending:List::tail(state.pending),total:state.total+List::head(state.pending)}}. State-driven loop: while(state:State=initial; condition_using_state) {new_state}. To stop early, carry a Bool and test it in the loop condition. Finite execution fuel/heap apply; do not use deep recursive traversal.
+Bytes: Bytes::length(data), Bytes::at(data,index) returns 0..255, Bytes::slice(data,start,count), Bytes::empty(), Bytes::push(data,value). Guard bounds before at/slice. List<Bytes> is supported. Remainder uses %, division truncates toward zero. Ordinary expected failures are values in the declared DTO, not runtime faults.
+New functions/records/variants need identity entries. Existing IDs must stay stable. After adding declarations, run the explicit authoring command below (it only updates the managed identity map). Then use python3 check.py.
+
+/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/matched-study-20261123/freeze/lobo identities sync logic.lobo --source model.lobo --source util.lobo
+
+FILE model.lobo
+module model;
+record Summary {frames:List<Bytes>,consumed:I64,error:I64}
+identities {module:"study.frames.model",Summary:"study.frames.Summary"}
+
+FILE util.lobo
+module util;
+record Reverse<T> { pending:List<T>, output:List<T> }
+fn reverse<T>(items:List<T>)->List<T> {
+ let final=fold(i in List::length(items), state:Reverse<T> =Reverse {pending:items,output:List::empty<T>()}) {
+  Reverse {pending:List::tail(state.pending),output:List::prepend(List::head(state.pending),state.output)}
+ };
+ final.output
+}
+identities {module:"study.util",Reverse:"study.util.Reverse",reverse:"study.util.reverse"}
+
+FILE logic.lobo
+module logic;
+use model {Summary};
+use util {reverse};
+record Header {length:I64,payload:I64,error:I64}
+record State {frames:List<Bytes>,cursor:I64,error:I64}
+fn read_header(data:Bytes,start:I64)->Header {Header {length:Bytes::at(data,start),payload:start+1,error:0}}
+fn fits(length:I64,limit:I64)->Bool {length<=limit}
+fn checksum(data:Bytes)->I64 {fold(i in Bytes::length(data),total:I64=0) {(total+Bytes::at(data,i))%256}}
+fn run(data:Bytes,limit:I64)->Summary {
+ let final=while(state:State=State {frames:List::empty<Bytes>(),cursor:0,error:0};state.cursor<Bytes::length(data) && state.error==0) {
+  let header=read_header(data,state.cursor);
+  if header.error!=0 {State {...state,error:header.error}} else {if !fits(header.length,limit) {State {...state,error:3}} else {
+   if Bytes::length(data)-header.payload<header.length+1 {State {...state,error:1}} else {
+    let payload=Bytes::slice(data,header.payload,header.length);
+    if checksum(payload)!=Bytes::at(data,header.payload+header.length) {State {...state,error:2}} else {State {...state,frames:List::prepend(payload,state.frames),cursor:header.payload+header.length+1}}
+   }
+  }}
+ };
+ Summary {frames:reverse(final.frames),consumed:final.cursor,error:final.error}
+}
+
+FILE ANSWER_SCHEMA.json
+{
+  "keys": [
+    "predictions",
+    "witness",
+    "direct_calls",
+    "impacted",
+    "fault_location",
+    "counterexample"
+  ],
+  "predictions": "array of exactly six full Summary objects, in input order",
+  "witness": "one BASE input object",
+  "direct_calls": "array of unique plain function names",
+  "impacted": "array of unique plain function names",
+  "fault_location": "one plain function name string",
+  "counterexample": "one BASE input object",
+  "encoding": "one bare JSON object, no extra keys, no Markdown fences"
+}

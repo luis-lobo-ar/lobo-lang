@@ -1,0 +1,5 @@
+namespace study
+@derive(Copy)
+pub enum Event { Credit(i64), Debit(i64), Lock, Unlock, Undo }
+@derive(std.Json)
+pub struct Summary { pub balance:i64, pub rejected:i64, pub peak:i64, pub audit:Vec<i64> }

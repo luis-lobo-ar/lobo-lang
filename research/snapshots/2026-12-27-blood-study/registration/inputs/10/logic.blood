@@ -1,0 +1,27 @@
+namespace study
+priv struct State { balance:i64, rejected:i64, peak:i64, locked:bool, audit:Vec<i64>  }
+priv fn valid_amount(value:i64)->bool { value >= 0 && value<=1000000 }
+priv fn step(state:State,event:Event)->State {
+ let next = state.clone()
+ match event {
+  .Lock => { next.locked = true },
+  .Unlock => { next.locked = false },
+  .Credit(amount) => {
+   if !valid_amount(amount) { next.rejected += 1 }
+   else {  next.balance += amount }
+  },
+  .Debit(amount) => {
+   if !valid_amount(amount) || next.locked || amount > next.balance { next.rejected += 1 }
+   else {  next.balance -= amount }
+  },
+  
+ }
+ if next.balance > next.peak { next.peak = next.balance }
+ next.audit.push(next.balance)
+ next
+}
+pub fn run(events:Vec<Event>,initial:i64)->Summary {
+ let state = State { balance:initial, rejected:0, peak:initial, locked:false, audit:[]  }
+ for event in events { state = step(state,event) }
+ Summary { balance:state.balance, rejected:state.rejected, peak:state.peak, audit:state.audit.clone() }
+}

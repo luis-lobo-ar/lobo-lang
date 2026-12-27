@@ -1,0 +1,17 @@
+{
+  "keys": [
+    "predictions",
+    "witness",
+    "direct_calls",
+    "impacted",
+    "fault_location",
+    "counterexample"
+  ],
+  "predictions": "array of exactly six full Summary objects, in input order",
+  "witness": "one BASE input object",
+  "direct_calls": "array of unique plain function names",
+  "impacted": "array of unique plain function names",
+  "fault_location": "one plain function name string",
+  "counterexample": "one BASE input object",
+  "encoding": "one bare JSON object, no extra keys, no Markdown fences"
+}

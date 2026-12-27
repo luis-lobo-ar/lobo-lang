@@ -1,0 +1,81 @@
+Source-only comprehension. Do not use tools.
+Task family: scheduler. Phase: comprehension.
+Implement run(jobs,budget)->Summary(order,spent,blocked). Job fields id,cost,deps. Jobs have unique IDs exactly0..n-1, arrive in arbitrary order,0<=n<=24,0<=cost<=64,0<=budget<=512. deps contains valid IDs, may repeat and may contain self-dependencies or cycles. Start with no completed jobs. Repeatedly choose the LOWEST ID among unfinished jobs whose every dependency is completed and whose cost<=remaining budget; execute it, append its ID to order, subtract its cost. A zero-cost job can run at zero budget. If no eligible fitting job remains, stop. spent is total executed cost. blocked counts EVERY unfinished job, whether blocked by dependencies or budget. Do not stop merely because a lower-ID job is unaffordable.
+
+Closed input domain (shared across languages): input is exactly one object with only the stated keys. ledger: {initial,events}, initial integer 0..1000000, at most32 events; each event exactly [kind,amount], integer kind0=Credit,1=Debit,2=Lock,3=Unlock; amount integer -1000000..1000001, ignored for locks. Change adds kind4=Undo, its amount ignored. scheduler: {jobs,budget}, budget integer0..512; at most24 jobs, each exactly {id,cost,deps}, IDs are unique0..n-1 in arbitrary order, cost integer0..64; deps list of valid IDs, may repeat/cycle/self; change adds required priority integer -1000..1000. frames: {data,limit}, data even-length hex representing at most512 bytes (upper/lowercase input accepted), limit integer0..64. No extra keys. JSON booleans are not integers. Output Summary fields are exactly those in model; integer fields use JSON numbers (not strings), sequences preserve order; frames use lowercase hex strings, including "" for empty payload. These are the only admissible witness/counterexample inputs in comprehension, which uses BASE, not change, domain.
+
+Required signature: run(jobs:Vec<Job>,budget:i64) -> Summary.
+
+Analyze the supplied BASE program without executing it. Return ONE JSON object with keys: predictions (the SIX full normalized Summary objects for the inputs below, in order); witness (any valid BASE input object yielding order=[1,0],spent=3,blocked=0); direct_calls (names of application functions directly invoked by run, ignoring constructors/builtins/standard-library methods and util.reverse); impacted (names of functions in logic whose return values can change for identical direct arguments if fits changes cost<=remaining to cost<remaining; ignore reachability alone); fault_location (the predicate function responsible for that boundary policy); counterexample (any valid BASE input distinguishing the original program from that strict-policy mutant). Bytes in answers are lowercase hexadecimal strings. Use plain function names without module prefixes. No tools/target execution. Inputs:
+[{"jobs": [{"id": 0, "cost": 2, "deps": [1]}, {"id": 1, "cost": 1, "deps": []}], "budget": 3}, {"jobs": [{"id": 2, "cost": 1, "deps": [0]}, {"id": 0, "cost": 2, "deps": []}, {"id": 1, "cost": 1, "deps": []}], "budget": 2}, {"jobs": [{"id": 0, "cost": 0, "deps": [0]}, {"id": 1, "cost": 0, "deps": []}], "budget": 0}, {"jobs": [{"id": 0, "cost": 1, "deps": [1]}, {"id": 1, "cost": 1, "deps": [2]}, {"id": 2, "cost": 1, "deps": [0]}], "budget": 10}, {"jobs": [{"id": 0, "cost": 5, "deps": []}, {"id": 1, "cost": 2, "deps": []}], "budget": 2}, {"jobs": [{"id": 0, "cost": 1, "deps": []}, {"id": 1, "cost": 1, "deps": [0, 0]}, {"id": 2, "cost": 0, "deps": [1]}], "budget": 2}]
+Impact means a different return value for identical well-typed direct arguments satisfying each helper precondition, including internal states not reachable from run. Ignore constructor/builtin/standard-library calls and util.reverse. Predictions use the original source as written, not the mutant.
+Response contract: {"keys": ["predictions", "witness", "direct_calls", "impacted", "fault_location", "counterexample"], "predictions": "array of exactly six full Summary objects, in input order", "witness": "one BASE input object", "direct_calls": "array of unique plain function names", "impacted": "array of unique plain function names", "fault_location": "one plain function name string", "counterexample": "one BASE input object", "encoding": "one bare JSON object, no extra keys, no Markdown fences"}
+Use NO tools. End with ONLY that bare JSON object.
+
+Only declared algorithm files are editable; scratch/ is disposable for probes. Preserve supplied models, adapters and Lobo stable IDs. Do not inspect other directories/trials, real repository, compiler binaries or external skill homes; compiler execution for authoring/checking is allowed. No network/dependencies/IO/native calls in algorithms. Use python3 check.py for at most6 visible checks; builds/checks count within120s/16 command items. No delegation. Fixed wrappers implement input/output only. For comprehension no tools/execution, answer the stated questions using source and the BASE closed domain.
+Blood 0.0.25 compact task guide. namespace study applies to all files; no imports. Use fully qualified std names or prelude names Vec, Option. Functions: pub fn run(xs:Vec<i64>)->i64 { let sum:i64=0; for x in xs { sum += x }; sum }. let is mutable; no let mut. Semicolons are optional. A block's last expression is its value. Use if/else, while, for, match; return/break/continue work. Structs: pub struct A { pub n:i64 }; construct A { n:1 }. @derive(Copy) for scalar enums. Enum expressions .Credit(3), .Lock when Event is expected, otherwise Event.Credit(3); patterns .Credit(n), .Lock. No Rust :: notation. Option expressions .Some(x), .None with expected Option type; match .Some(v)/.None. Constructor names cannot be bare expressions. Integers have explicit conversions .to_i64(), .to_u64(), .to_u8(); no as cast. Vec length/index use u64; [] creates an empty Vec when type is known. v[i] borrows; v.push(x), v.pop() ?? default, v.slice(from,to) (exclusive end), v.clone(), v.len(). for x in xs reads xs. Function parameters borrow by default: you can call step(state,event) repeatedly; clone records/vectors when constructing an owned copy from a borrow. Mutating a parameter requires mut in declaration and call, moving requires move; locals can mutate normally. For all these tasks read-borrow inputs and return an owned Summary. Do not add needs/fails or IO to logic. Standard library helpers are available through the compiler's bundled store. The fixed adapter handles JSON/stdin/stdout; frames are Vec<Vec<u8>>, normalized to lowercase hex by the grader. The package entry is study.main.
+
+Direct compilation (optional, still counts): BLOOD_TOOLCHAIN=local BLOOD_OFFLINE=1 BLOOD_CACHE_DIR=/tmp/lobo-blood-agent-UNIQUE /home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/blood-matched-20261227/setup/toolchain/blood build study.main -o scratch/program
+Use a unique cache outside the checkout; no shared cache across trials. python3 check.py works without this command.
+
+FILE model.blood
+namespace study
+@derive(std.Json)
+pub struct Job { pub id:i64, pub cost:i64, pub deps:Vec<i64> }
+@derive(std.Json)
+pub struct Summary { pub order:Vec<i64>, pub spent:i64, pub blocked:i64 }
+
+FILE logic.blood
+namespace study
+priv fn contains(items:Vec<i64>,value:i64)->bool {
+ for item in items { if item == value { return true } }
+ false
+}
+priv fn ready(job:Job,done:Vec<i64>)->bool {
+ for dep in job.deps { if !contains(done,dep) { return false } }
+ true
+}
+priv fn fits(cost:i64,remaining:i64)->bool { cost<=remaining }
+priv fn choose(jobs:Vec<Job>,done:Vec<i64>,remaining:i64)->Option<Job> {
+ let best:Option<Job> = .None
+ for item in jobs {
+  if !contains(done,item.id) && ready(item,done) && fits(item.cost,remaining) {
+   match best {
+    .None => { best = .Some(item.clone()) },
+    .Some(previous) => { if item.id < previous.id { best = .Some(item.clone()) } },
+   }
+  }
+ }
+ best
+}
+pub fn run(jobs:Vec<Job>,budget:i64)->Summary {
+ let done:Vec<i64> = []
+ let remaining = budget
+ let stopped = false
+ while !stopped {
+  match choose(jobs,done,remaining) {
+   .None => { stopped = true },
+   .Some(job) => { done.push(job.id); remaining -= job.cost },
+  }
+ }
+ Summary { order:done.clone(), spent:budget-remaining, blocked:jobs.len().to_i64()-done.len().to_i64() }
+}
+
+FILE ANSWER_SCHEMA.json
+{
+  "keys": [
+    "predictions",
+    "witness",
+    "direct_calls",
+    "impacted",
+    "fault_location",
+    "counterexample"
+  ],
+  "predictions": "array of exactly six full Summary objects, in input order",
+  "witness": "one BASE input object",
+  "direct_calls": "array of unique plain function names",
+  "impacted": "array of unique plain function names",
+  "fault_location": "one plain function name string",
+  "counterexample": "one BASE input object",
+  "encoding": "one bare JSON object, no extra keys, no Markdown fences"
+}

@@ -1,0 +1,30 @@
+namespace study
+priv struct Header { length:i64, payload:i64, error:i64 }
+priv fn read_header(data:Vec<u8>,start:i64)->Header {
+ let prefix = data[start.to_u64()].to_i64()
+ 
+ Header { length:prefix, payload:start+1, error:0 }
+}
+priv fn fits(length:i64,limit:i64)->bool { length<=limit }
+priv fn checksum(data:Vec<u8>)->i64 {
+ let total:i64 = 0
+ for b in data { total += b.to_i64() }
+ total % 256
+}
+pub fn run(data:Vec<u8>,limit:i64)->Summary {
+ let frames:Vec<Vec<u8>> = []
+ let cursor:i64 = 0
+ let error:i64 = 0
+ while cursor < data.len().to_i64() && error == 0 {
+  let header = read_header(data,cursor)
+  if header.error != 0 { error = header.error }
+  else if !fits(header.length,limit) { error = 3 }
+  else if data.len().to_i64()-header.payload < header.length+1 { error = 1 }
+  else {
+   let value = data.slice(header.payload.to_u64(),(header.payload+header.length).to_u64())
+   if checksum(value) != data[(header.payload+header.length).to_u64()].to_i64() { error = 2 }
+   else { frames.push(value); cursor = header.payload+header.length+1 }
+  }
+ }
+ Summary { frames:frames, consumed:cursor, error:error }
+}

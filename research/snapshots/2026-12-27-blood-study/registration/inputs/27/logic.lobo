@@ -1,0 +1,4 @@
+module logic;
+use model {Summary};
+use util {reverse};
+fn run(data:Bytes,limit:I64)->Summary {Summary {frames:List::empty<Bytes>(),consumed:0,error:0}}

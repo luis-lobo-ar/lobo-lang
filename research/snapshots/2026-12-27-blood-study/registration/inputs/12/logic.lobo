@@ -1,0 +1,4 @@
+module logic;
+use model {Summary,Job};
+use util {reverse};
+fn run(jobs:List<Job>,budget:I64)->Summary {Summary {order:List::empty<I64>(),spent:0,blocked:List::length(jobs)}}
