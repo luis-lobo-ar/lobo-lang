@@ -2,6 +2,9 @@
 
 ## 2026-12-28 — Semantic context and draft authoring (1.11.3)
 
+Raw logs and CSV retain exact bytes through path-scoped Git attributes; see the
+[publication note](benchmarks/results/2026-12-28-agent-workflow-publication.json).
+
 - Add bounded checked semantic queries with stable IDs, signatures/actions/contracts, calls/references,
   types, explicit unknowns, declared unexecuted test links and exact revision/compiler content keys.
 - Add root edit, identity sync and check in one `lobo author` call. It writes a new draft directory,

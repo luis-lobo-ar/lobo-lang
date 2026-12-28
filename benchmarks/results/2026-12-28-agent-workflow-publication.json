@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "implementation_commit": "cf9d471538c39ac0a93175abf6a9f97de3cf5afb",
+  "change": "Add path-scoped Git attributes for byte-exact raw verification evidence and CRLF scenario CSV",
+  "reason": "git diff --check reports intentional tool whitespace and CSV terminators; do not rewrite pinned evidence to silence formatting checks",
+  "evidence_bytes_changed": false,
+  "product_or_verification_source_changed": false,
+  "attributes_sha256": "8244a9f1e83b8772f3b335ef01a3921da140c5717cc1b85c764a0c6c8f79b7b9",
+  "checks": "All199 paper pins and source-manifest hashes remain unchanged; full implementation checks retained rather than rerun for metadata-only publication"
+}

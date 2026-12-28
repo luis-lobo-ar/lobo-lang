@@ -1,0 +1,4 @@
+# Preserve exact engineering evidence bytes, including tool-emitted trailing whitespace.
+/research/snapshots/2026-12-28-agent-workflow/** -text -whitespace
+# CSV uses the standard CRLF record terminator; retain the verified scenario bytes.
+/verification/agent-workflow/cases.csv -text whitespace=cr-at-eol
