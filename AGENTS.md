@@ -1,5 +1,17 @@
 # Working on Lobo
 
+Decision0077 is complete2026-12-28:12 fresh Luna/high matched context/author availability attempts,
+same120s/16commands/6shared compiler requests. Both arms6/6, all808native observations/36comprehension
+items pass. All12 scored usages known; median paired tools/control tokens0.89575 on6pairs, mixed.
+Context invoked once, author zero; no demonstrated command usefulness/correctness gain. Post-run audit
+finds successful unrelated taskvm skill reads in controls0,7,8 and tools9 despite temporary CODEX_HOME.
+Read research/context-author-study-2026-12-28.md: isolation expectation was too strong; keep automated
+primary scores and all traces, no clean command-only efficiency claim.107prerun/109delivery harness,
+15research, native fault calibration, process probes and finite policy/Lean/Conformance controls pass;
+334compiler/182editor receipts reused with unchanged product. Preserve local-052, all51older objects/
+199pins,264protected hashes and frozen1.11.2/1.11.3 binaries. Stop at12; no retuning/replacements/more
+calls or product/skill changes. Stronger isolation and task-driven uptake are proposals requiring selection.
+
 Decision0076 implements compiler/extension1.11.3, Core1.11 unchanged: bounded `lobo context` and
 revision-guarded `lobo author` creating new inspectable drafts with identity sync/static check.
 Read docs/agent-workflow.md and research/agent-workflow-2026-12-28.md. Preserve original inputs,

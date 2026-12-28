@@ -1,0 +1,10 @@
+{
+  "name": "proof",
+  "command": [
+    "/home/luis/.cache/lobo-workflow-verification/lean-4.19.0-linux/bin/lean",
+    "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/proof.lean"
+  ],
+  "exit_code": 0,
+  "stdout": "'Study.timeout_rejected' depends on axioms: [propext]\n'Study.request_limit' depends on axioms: [propext]\n'Study.positive' does not depend on any axioms\n'Study.control_no_context' does not depend on any axioms\n",
+  "stderr": ""
+}

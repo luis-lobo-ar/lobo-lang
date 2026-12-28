@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/context-author-verification/process_smoke.py", line 33, in <module>
+    if __name__=='__main__':run(Path(sys.argv[1]).resolve())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/context-author-verification/process_smoke.py", line 25, in run
+    result=S.run_trial(dict(index=len(rows),task='parcel-construction',family='parcel',phase=phase,arm=arm),out,temp)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/context_author.py", line 195, in run_trial
+    args=B.command(folder,{'phase':'construction'},last);args[args.index('-m')+1]=MODEL
+                                                              ^^^^^^^^^^^^^^^^
+ValueError: '-m' is not in list

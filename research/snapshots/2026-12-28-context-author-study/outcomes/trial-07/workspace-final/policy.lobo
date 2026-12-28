@@ -1,0 +1,5 @@
+module policy;
+fn units(requested:I64,priority:I64)->I64 requires {requested>0 && (priority==0 || priority==1)} {requested*(priority+1)}
+fn minimum(priority:I64)->I64 {if priority==1 {3} else {1}}
+fn unused(x:I64)->I64 {x+99}
+identities {module:"pilot.reservation.policy",units:"pilot.reservation.units",minimum:"pilot.reservation.minimum",unused:"pilot.reservation.unused"}

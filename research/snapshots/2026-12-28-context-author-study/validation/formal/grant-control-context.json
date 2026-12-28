@@ -1,0 +1,11 @@
+{
+  "name": "grant-control-context",
+  "command": [
+    "/usr/bin/python3",
+    "-c",
+    "import sys,unittest;sys.path.insert(0,'/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study');import context_author as S;exec(compile(open('/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/grant-control-context.py.txt').read(),S.__file__,'exec'),S.__dict__);suite=unittest.defaultTestLoader.loadTestsFromName('test_context_author');r=unittest.TextTestRunner().run(suite);raise SystemExit(not r.wasSuccessful())"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "F...........F.\n======================================================================\nFAIL: test_operation_permissions (test_context_author.AcceptanceBoundaryTests.test_operation_permissions)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/test_context_author.py\", line 67, in test_operation_permissions\n    self.assertFalse(S.allowed_operation('tools','comprehension','author'))\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_comprehension_controller_is_static (test_context_author.ToolAvailabilityTests.test_comprehension_controller_is_static)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/test_context_author.py\", line 52, in test_comprehension_controller_is_static\n    with self.assertRaisesRegex(ValueError,'read-only'):S.serve(folder,{},row,dict(op=op,file='logic.lobo'),folder/'out')\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 14 tests in 0.005s\n\nFAILED (failures=2)\n"
+}

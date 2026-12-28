@@ -1,0 +1,29 @@
+[
+  {
+    "index": 0,
+    "start_s": 39.95759362098761,
+    "request": {
+      "op": "check",
+      "file": "logic.lobo"
+    },
+    "response": {
+      "actions": {
+        "pilot.parcel.discount": [],
+        "pilot.parcel.insurance": [],
+        "pilot.parcel.run": [],
+        "pilot.parcel.transport": [],
+        "pilot.parcel.unused": []
+      },
+      "entries": [
+        "pilot.parcel.run",
+        "pilot.parcel.transport",
+        "pilot.parcel.insurance",
+        "pilot.parcel.discount",
+        "pilot.parcel.unused"
+      ],
+      "language": "core/1.11",
+      "status": "ok"
+    },
+    "end_s": 39.959834448993206
+  }
+]

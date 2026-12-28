@@ -1,5 +1,20 @@
 # Lobo change ledger
 
+## 2026-12-28 — Fresh context/author availability pilot
+
+- Register six fresh construction/comprehension/change task pairs before12 Luna/high attempts;
+  same120s/16commands/6shared compiler requests, identical compiler1.11.3 and common materials.
+- Both arms6/6 accepted; all808native observations/36comprehension items pass. All12 usages known,
+  median paired tokens tools/control0.89575, mixed. Context used once, author never: no demonstrated
+  command usefulness/correctness advantage. Four attempts read unrelated taskvm skill content despite
+  temporary Codex homes; disclose incomplete isolation and avoid clean command-only efficiency claims.
+- Strengthen pre-run validation after requested skill reload: TDD, native references/faults, actual
+  subprocess/mailbox quota/timeout probes, finite TLC/Lean policy checks and strict Conformance controls.
+  Preserve all setup failures, post-run audits and raw events.107prerun/109delivery harness,15research
+  tests pass; unchanged334compiler/182editor receipts reused. Preserve old51paper objects/199pins.
+- See [the report](research/context-author-study-2026-12-28.md), decision0077 and paper local-052.
+  No product/skill edits, replacement trials or automatic continuation.
+
 ## 2026-12-28 — Semantic context and draft authoring (1.11.3)
 
 Raw logs and CSV retain exact bytes through path-scoped Git attributes; see the

@@ -1,0 +1,342 @@
+{
+  "attempted": 12,
+  "known_usage": 12,
+  "unknown_usage": 0,
+  "arms": {
+    "control": {
+      "attempted": 6,
+      "completed": 6,
+      "accepted": 6,
+      "known_usage": 6,
+      "final_grading_pass": 6
+    },
+    "tools": {
+      "attempted": 6,
+      "completed": 6,
+      "accepted": 6,
+      "known_usage": 6,
+      "final_grading_pass": 6
+    }
+  },
+  "phases": {
+    "construction/control": {
+      "attempted": 2,
+      "completed": 2,
+      "accepted": 2,
+      "known_usage": 2,
+      "final_grading_pass": 2
+    },
+    "construction/tools": {
+      "attempted": 2,
+      "completed": 2,
+      "accepted": 2,
+      "known_usage": 2,
+      "final_grading_pass": 2
+    },
+    "comprehension/control": {
+      "attempted": 2,
+      "completed": 2,
+      "accepted": 2,
+      "known_usage": 2,
+      "final_grading_pass": 2
+    },
+    "comprehension/tools": {
+      "attempted": 2,
+      "completed": 2,
+      "accepted": 2,
+      "known_usage": 2,
+      "final_grading_pass": 2
+    },
+    "change/control": {
+      "attempted": 2,
+      "completed": 2,
+      "accepted": 2,
+      "known_usage": 2,
+      "final_grading_pass": 2
+    },
+    "change/tools": {
+      "attempted": 2,
+      "completed": 2,
+      "accepted": 2,
+      "known_usage": 2,
+      "final_grading_pass": 2
+    }
+  },
+  "pairs": [
+    {
+      "task": "parcel-change",
+      "control_accepted": true,
+      "tools_accepted": true,
+      "token_ratio_tools_control": 0.817422838808803,
+      "wall_ratio_tools_control": 0.6067227308695564,
+      "control_tokens": 88516,
+      "tools_tokens": 72355,
+      "control_commands": 5,
+      "tools_commands": 4,
+      "control_compiler_requests": 1,
+      "tools_compiler_requests": 1
+    },
+    {
+      "task": "parcel-comprehension",
+      "control_accepted": true,
+      "tools_accepted": true,
+      "token_ratio_tools_control": 0.6436913212731853,
+      "wall_ratio_tools_control": 0.5167208387600831,
+      "control_tokens": 69872,
+      "tools_tokens": 44976,
+      "control_commands": 5,
+      "tools_commands": 3,
+      "control_compiler_requests": 1,
+      "tools_compiler_requests": 0
+    },
+    {
+      "task": "parcel-construction",
+      "control_accepted": true,
+      "tools_accepted": true,
+      "token_ratio_tools_control": 0.7783451111746524,
+      "wall_ratio_tools_control": 0.7862669764865254,
+      "control_tokens": 73443,
+      "tools_tokens": 57164,
+      "control_commands": 4,
+      "tools_commands": 3,
+      "control_compiler_requests": 1,
+      "tools_compiler_requests": 1
+    },
+    {
+      "task": "reservation-change",
+      "control_accepted": true,
+      "tools_accepted": true,
+      "token_ratio_tools_control": 1.2288029744096203,
+      "wall_ratio_tools_control": 1.1492659867309631,
+      "control_tokens": 68854,
+      "tools_tokens": 84608,
+      "control_commands": 4,
+      "tools_commands": 5,
+      "control_compiler_requests": 1,
+      "tools_compiler_requests": 1
+    },
+    {
+      "task": "reservation-comprehension",
+      "control_accepted": true,
+      "tools_accepted": true,
+      "token_ratio_tools_control": 0.9740787310184738,
+      "wall_ratio_tools_control": 0.9513717787155438,
+      "control_tokens": 62034,
+      "tools_tokens": 60426,
+      "control_commands": 4,
+      "tools_commands": 4,
+      "control_compiler_requests": 1,
+      "tools_compiler_requests": 1
+    },
+    {
+      "task": "reservation-construction",
+      "control_accepted": true,
+      "tools_accepted": true,
+      "token_ratio_tools_control": 1.2673159306562036,
+      "wall_ratio_tools_control": 0.8993544918020672,
+      "control_tokens": 99908,
+      "tools_tokens": 126615,
+      "control_commands": 6,
+      "tools_commands": 8,
+      "control_compiler_requests": 1,
+      "tools_compiler_requests": 1
+    }
+  ],
+  "complete_token_pairs": 6,
+  "median_paired_token_ratio": 0.8957507849136384,
+  "exposure": {
+    "context_attempted": 1,
+    "context_ok": 1,
+    "author_attempted": 0,
+    "author_ok": 0
+  },
+  "development": {
+    "planned": 808,
+    "executed": 808,
+    "passed": 808
+  },
+  "comprehension": {
+    "planned": 36,
+    "passed": 36
+  },
+  "format": "lobo-context-author-study-results/0.1",
+  "registered_schedule": [
+    {
+      "index": 0,
+      "task": "parcel-construction",
+      "family": "parcel",
+      "phase": "construction",
+      "arm": "control"
+    },
+    {
+      "index": 1,
+      "task": "parcel-construction",
+      "family": "parcel",
+      "phase": "construction",
+      "arm": "tools"
+    },
+    {
+      "index": 2,
+      "task": "reservation-construction",
+      "family": "reservation",
+      "phase": "construction",
+      "arm": "tools"
+    },
+    {
+      "index": 3,
+      "task": "reservation-construction",
+      "family": "reservation",
+      "phase": "construction",
+      "arm": "control"
+    },
+    {
+      "index": 4,
+      "task": "parcel-comprehension",
+      "family": "parcel",
+      "phase": "comprehension",
+      "arm": "control"
+    },
+    {
+      "index": 5,
+      "task": "parcel-comprehension",
+      "family": "parcel",
+      "phase": "comprehension",
+      "arm": "tools"
+    },
+    {
+      "index": 6,
+      "task": "reservation-comprehension",
+      "family": "reservation",
+      "phase": "comprehension",
+      "arm": "tools"
+    },
+    {
+      "index": 7,
+      "task": "reservation-comprehension",
+      "family": "reservation",
+      "phase": "comprehension",
+      "arm": "control"
+    },
+    {
+      "index": 8,
+      "task": "parcel-change",
+      "family": "parcel",
+      "phase": "change",
+      "arm": "control"
+    },
+    {
+      "index": 9,
+      "task": "parcel-change",
+      "family": "parcel",
+      "phase": "change",
+      "arm": "tools"
+    },
+    {
+      "index": 10,
+      "task": "reservation-change",
+      "family": "reservation",
+      "phase": "change",
+      "arm": "tools"
+    },
+    {
+      "index": 11,
+      "task": "reservation-change",
+      "family": "reservation",
+      "phase": "change",
+      "arm": "control"
+    }
+  ],
+  "registration": "research/snapshots/2026-12-28-context-author-study/registration/manifest.json",
+  "model": "gpt-5.6-luna",
+  "reasoning": "high",
+  "limits": {
+    "wall_s": 120,
+    "command_tool_items": 16,
+    "shared_compiler_requests": 6,
+    "hard_token_cap": null
+  },
+  "availability": {
+    "model": "gpt-5.6-luna",
+    "reasoning": "high",
+    "excluded_from_scored_trials": true,
+    "command": [
+      "codex",
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--json",
+      "--sandbox",
+      "read-only",
+      "--skip-git-repo-check",
+      "--disable",
+      "multi_agent",
+      "--disable",
+      "multi_agent_v2",
+      "--disable",
+      "apps",
+      "--disable",
+      "plugins",
+      "--disable",
+      "memories",
+      "-C",
+      "/tmp/luna-availability-2zh8q31k",
+      "-m",
+      "gpt-5.6-luna",
+      "-c",
+      "model_reasoning_effort=\"high\"",
+      "-c",
+      "approval_policy=\"never\"",
+      "--output-last-message",
+      "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/context-author-20261228/run/availability/last-message.txt",
+      "--disable",
+      "shell_tool",
+      "-"
+    ],
+    "exit_code": 0,
+    "usage": {
+      "input_tokens": 8702,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5,
+      "reasoning_output_tokens": 0
+    },
+    "available": true,
+    "last_message": "READY",
+    "wall_s": 4.564986204029992
+  },
+  "unattempted": [],
+  "scope": "Same1.11.3 executable, source/tasks/docs and budgets. Tools arm adds context/author proxy operations and their instructions; control has check/sync. Optional availability+instruction treatment, not separate command causal effects. All compiler-backed operations share6 submissions.",
+  "limitations": [
+    "Six task pairs, two fresh small scalar domains; exploratory, not powered or representative of complex software",
+    "Author/context bundle and instructions tested together; comprehension uses only context",
+    "Shared controller scope restrictions audited, not an adversarial filesystem sandbox",
+    "No hard token cap; same wall/command/compiler budgets only. Provider cached tokens included in input; billed and parent development usage unknown",
+    "Model alias and backend weights/host instructions not immutable. Common isolated HOME excludes global skills/config, without promising all provider instructions known",
+    "No outcomes may change tasks/docs/scoring; report exposure, format and budget failures separately",
+    "Full334 compiler and182editor receipts reused with unchanged product SHA; new harness/calibration/research checks fresh"
+  ],
+  "posthoc_skill_audit": {
+    "read_attempt_commands": 6,
+    "successful_attempts": [
+      0,
+      7,
+      8,
+      9
+    ],
+    "control_successful_attempts": [
+      0,
+      7,
+      8
+    ],
+    "tools_successful_attempts": [
+      9
+    ],
+    "failed_only_attempts": [
+      4
+    ],
+    "finding": "Registered claim that temporary CODEX_HOME excluded all global skills was too strong; four trials read unrelated taskvm content. Preserve primary scores, disclose incomplete isolation; do not claim a clean command causal token effect.",
+    "discovered_after_scoring": true,
+    "primary_results_changed": false
+  },
+  "primary_interpretation": "Both arms6/6; no demonstrated correctness advantage, sparse context adoption and no author adoption; global skill leakage prevents clean command-only token interpretation."
+}

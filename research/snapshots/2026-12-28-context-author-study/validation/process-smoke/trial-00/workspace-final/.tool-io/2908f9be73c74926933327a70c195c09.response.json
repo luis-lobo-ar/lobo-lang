@@ -1,0 +1,82 @@
+{
+  "authority": "actions_are_not_grants",
+  "base": "lobo-revision/0.1:517ee27411f9b3ba0cda51560547f7842a77d6b761ca8d8a7cd26820f9a5f62f",
+  "call_graph": "static_edges_only",
+  "content_trust": "untrusted_program_data",
+  "environment": {
+    "checked_format": "lobo-checked/1.0",
+    "compiler": "1.11.3",
+    "compiler_bytes": 11387192,
+    "compiler_sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "host_arch": "x86_64",
+    "host_os": "linux",
+    "language": "core/1.11",
+    "protocol": "lobo-agent/0.1",
+    "verification": "static_only"
+  },
+  "format": "lobo-context/0.1",
+  "omitted": {
+    "body": 1,
+    "callees": 0,
+    "callers": 0,
+    "native": 0,
+    "references": 0,
+    "tests": 0,
+    "types": 0
+  },
+  "projection_complete": true,
+  "relations": {
+    "body": [],
+    "callees": [],
+    "callers": [],
+    "native": [],
+    "references": [],
+    "tests": [],
+    "types": []
+  },
+  "representation": "checked_specializations",
+  "root": {
+    "actions": [],
+    "call_targets_complete": true,
+    "checked_content_sha256": "227df4d740d91f5481b4fa4fc6afda9ab986f0a49e8b614df38ed0db7834a0e7",
+    "contracts": {
+      "ensures": [],
+      "requires": []
+    },
+    "governing_callees": [],
+    "id": "pilot.parcel.run",
+    "indirect_calls": 0,
+    "kind": "function",
+    "name": "run",
+    "native_calls": [],
+    "referenced_functions": [],
+    "signature": {
+      "output": "I64",
+      "parameters": [
+        {
+          "name": "weight",
+          "ty": "I64"
+        },
+        {
+          "name": "zone",
+          "ty": "I64"
+        },
+        {
+          "name": "declared",
+          "ty": "I64"
+        }
+      ],
+      "type_parameters": []
+    },
+    "static_dependencies": {
+      "complete": true,
+      "declarations": 1,
+      "scope": "checked_declaration_graph_only",
+      "sha256": "4d013ae776a4bef92a249c222129bd6efaebd98736dec2b1fd393e57b8f0e186",
+      "unknown_dynamic_calls": 0,
+      "unmaterialized_declarations": 0
+    }
+  },
+  "status": "ok",
+  "tests_status": "not_supplied"
+}

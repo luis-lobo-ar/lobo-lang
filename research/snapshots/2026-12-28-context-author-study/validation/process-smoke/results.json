@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "synthetic_no_model": true,
+  "scope": "Real runner/Popen/mailbox; timeout probe sets isolated deadline0.2s; scored limit remains120s",
+  "results": [
+    {
+      "mode": "tools",
+      "status": "completed",
+      "accepted": true,
+      "grading": true,
+      "requests": 3,
+      "commands": 3
+    },
+    {
+      "mode": "requests",
+      "status": "completed",
+      "accepted": false,
+      "grading": true,
+      "requests": 7,
+      "commands": 1
+    },
+    {
+      "mode": "commands",
+      "status": "tool_limit",
+      "accepted": false,
+      "grading": true,
+      "requests": 0,
+      "commands": 17
+    },
+    {
+      "mode": "timeout",
+      "status": "wall_limit",
+      "accepted": false,
+      "grading": false,
+      "requests": 0,
+      "commands": 0
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "model-2",
+  "command": [
+    "java",
+    "-XX:ActiveProcessorCount=1",
+    "-Xmx256m",
+    "-cp",
+    "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261228",
+    "-config",
+    "run.cfg",
+    "Study"
+  ],
+  "exit_code": 12,
+  "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 14 and seed 20261228 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 574748] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/lobo-study-tlc-t9yn1vjt/Study.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Study\nStarting... (2026-12-27 20:24:53)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\nComputed 64 initial states...\nComputed 128 initial states...\nComputed 256 initial states...\nFinished computing initial states: 512 distinct states generated at 2026-12-27 20:24:53.\nError: Invariant Permission is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ permitted = FALSE\n/\\ preserved = FALSE\n/\\ comprehension = FALSE\n/\\ done = FALSE\n/\\ complete = FALSE\n/\\ tools = FALSE\n/\\ op = \"context\"\n/\\ requests = 6\n/\\ accepted = FALSE\n/\\ correct = FALSE\n/\\ commands = 16\n\nState 2: <Evaluate line 13, col 13 to line 16, col 96 of module Study>\n/\\ permitted = TRUE\n/\\ preserved = FALSE\n/\\ comprehension = FALSE\n/\\ done = TRUE\n/\\ complete = FALSE\n/\\ tools = FALSE\n/\\ op = \"context\"\n/\\ requests = 6\n/\\ accepted = FALSE\n/\\ correct = FALSE\n/\\ commands = 16\n\n514 states generated, 514 distinct states found, 511 states left on queue.\nThe depth of the complete state graph search is 2.\nThe average outdegree of the complete state graph is 1 (minimum is 1, the maximum 1 and the 95th percentile is 1).\nFinished in 00s at (2026-12-27 20:24:53)\n",
+  "stderr": ""
+}

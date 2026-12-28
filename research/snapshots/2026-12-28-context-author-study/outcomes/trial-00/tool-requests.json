@@ -1,0 +1,20 @@
+[
+  {
+    "index": 0,
+    "start_s": 27.706972303800285,
+    "request": {
+      "op": "check",
+      "file": "logic.lobo"
+    },
+    "response": {
+      "status": "pass",
+      "issues": [],
+      "passed": 5,
+      "total": 5,
+      "failures": [],
+      "diagnostic": "{\"artifact\":\"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/context-author-20261228/run/trial-00/tool-00/program\",\"entries\":[\"pilot.parcel.run\",\"pilot.parcel.transport\",\"pilot.parcel.insurance\",\"pilot.parcel.discount\",\"pilot.parcel.unused\"],\"format\":\"native\",\"status\":\"ok\"}\n",
+      "error": null
+    },
+    "end_s": 27.870818307856098
+  }
+]

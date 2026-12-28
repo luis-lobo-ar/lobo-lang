@@ -1,0 +1,168 @@
+{
+  "status": "pass",
+  "models": 1,
+  "model_defects": 2,
+  "proof_modules": 1,
+  "proof_defects": 2,
+  "python_policy_defects": 3,
+  "spec_challenge": true,
+  "scope": "Finite/abstract admission and permissions; no OS/process/timing refinement proof",
+  "runs": [
+    {
+      "name": "model-0",
+      "command": [
+        "java",
+        "-XX:ActiveProcessorCount=1",
+        "-Xmx256m",
+        "-cp",
+        "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "20261228",
+        "-config",
+        "run.cfg",
+        "Study"
+      ],
+      "exit_code": 0,
+      "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 51 and seed 20261228 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 574700] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/lobo-study-tlc-_giqclpr/Study.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Study\nStarting... (2026-12-27 20:24:51)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\nComputed 64 initial states...\nComputed 128 initial states...\nComputed 256 initial states...\nFinished computing initial states: 512 distinct states generated at 2026-12-27 20:24:52.\nProgress(2) at 2026-12-27 20:24:52: 1,024 states generated, 1,024 distinct states found, 0 states left on queue.\nChecking temporal properties for the complete state space with 1024 total distinct states at (2026-12-27 20:24:52)\nFinished checking temporal properties in 00s at 2026-12-27 20:24:52\nModel checking completed. No error has been found.\n  Estimates of the probability that TLC did not check all reachable states\n  because two distinct states had the same fingerprint:\n  calculated (optimistic):  val = 0.0\n1024 states generated, 1024 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 2.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).\nFinished in 00s at (2026-12-27 20:24:52)\n",
+      "stderr": ""
+    },
+    {
+      "name": "model-1",
+      "command": [
+        "java",
+        "-XX:ActiveProcessorCount=1",
+        "-Xmx256m",
+        "-cp",
+        "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "20261228",
+        "-config",
+        "run.cfg",
+        "Study"
+      ],
+      "exit_code": 12,
+      "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 100 and seed 20261228 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 574725] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/lobo-study-tlc-5172n_do/Study.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Study\nStarting... (2026-12-27 20:24:52)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\nComputed 64 initial states...\nComputed 128 initial states...\nComputed 256 initial states...\nFinished computing initial states: 512 distinct states generated at 2026-12-27 20:24:52.\nError: Invariant Decision is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ permitted = FALSE\n/\\ preserved = TRUE\n/\\ comprehension = FALSE\n/\\ done = FALSE\n/\\ complete = TRUE\n/\\ tools = FALSE\n/\\ op = \"check\"\n/\\ requests = 7\n/\\ accepted = FALSE\n/\\ correct = TRUE\n/\\ commands = 16\n\nState 2: <Evaluate line 13, col 13 to line 16, col 96 of module Study>\n/\\ permitted = TRUE\n/\\ preserved = TRUE\n/\\ comprehension = FALSE\n/\\ done = TRUE\n/\\ complete = TRUE\n/\\ tools = FALSE\n/\\ op = \"check\"\n/\\ requests = 7\n/\\ accepted = TRUE\n/\\ correct = TRUE\n/\\ commands = 16\n\n753 states generated, 753 distinct states found, 511 states left on queue.\nThe depth of the complete state graph search is 2.\nThe average outdegree of the complete state graph is 1 (minimum is 1, the maximum 1 and the 95th percentile is 1).\nFinished in 00s at (2026-12-27 20:24:53)\n",
+      "stderr": ""
+    },
+    {
+      "name": "model-2",
+      "command": [
+        "java",
+        "-XX:ActiveProcessorCount=1",
+        "-Xmx256m",
+        "-cp",
+        "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-seed",
+        "20261228",
+        "-config",
+        "run.cfg",
+        "Study"
+      ],
+      "exit_code": 12,
+      "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 14 and seed 20261228 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 574748] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/lobo-study-tlc-t9yn1vjt/Study.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Study\nStarting... (2026-12-27 20:24:53)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\nComputed 64 initial states...\nComputed 128 initial states...\nComputed 256 initial states...\nFinished computing initial states: 512 distinct states generated at 2026-12-27 20:24:53.\nError: Invariant Permission is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ permitted = FALSE\n/\\ preserved = FALSE\n/\\ comprehension = FALSE\n/\\ done = FALSE\n/\\ complete = FALSE\n/\\ tools = FALSE\n/\\ op = \"context\"\n/\\ requests = 6\n/\\ accepted = FALSE\n/\\ correct = FALSE\n/\\ commands = 16\n\nState 2: <Evaluate line 13, col 13 to line 16, col 96 of module Study>\n/\\ permitted = TRUE\n/\\ preserved = FALSE\n/\\ comprehension = FALSE\n/\\ done = TRUE\n/\\ complete = FALSE\n/\\ tools = FALSE\n/\\ op = \"context\"\n/\\ requests = 6\n/\\ accepted = FALSE\n/\\ correct = FALSE\n/\\ commands = 16\n\n514 states generated, 514 distinct states found, 511 states left on queue.\nThe depth of the complete state graph search is 2.\nThe average outdegree of the complete state graph is 1 (minimum is 1, the maximum 1 and the 95th percentile is 1).\nFinished in 00s at (2026-12-27 20:24:53)\n",
+      "stderr": ""
+    },
+    {
+      "name": "weakened-spec",
+      "command": [
+        "java",
+        "-XX:ActiveProcessorCount=1",
+        "-Xmx256m",
+        "-cp",
+        "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+        "tlc2.TLC",
+        "-workers",
+        "1",
+        "-config",
+        "run.cfg",
+        "Study"
+      ],
+      "exit_code": 0,
+      "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 82 and seed -6382246586698871457 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 574820] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /tmp/lobo-study-weakened-pmghix1m/Study.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Study\nStarting... (2026-12-27 20:24:54)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nComputed 8 initial states...\nComputed 16 initial states...\nComputed 32 initial states...\nComputed 64 initial states...\nComputed 128 initial states...\nComputed 256 initial states...\nFinished computing initial states: 512 distinct states generated at 2026-12-27 20:24:54.\nProgress(2) at 2026-12-27 20:24:54: 1,024 states generated, 1,024 distinct states found, 0 states left on queue.\nChecking temporal properties for the complete state space with 1024 total distinct states at (2026-12-27 20:24:54)\nFinished checking temporal properties in 00s at 2026-12-27 20:24:54\nModel checking completed. No error has been found.\n  Estimates of the probability that TLC did not check all reachable states\n  because two distinct states had the same fingerprint:\n  calculated (optimistic):  val = 0.0\n1024 states generated, 1024 distinct states found, 0 states left on queue.\nThe depth of the complete state graph search is 2.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).\nFinished in 00s at (2026-12-27 20:24:54)\n",
+      "stderr": ""
+    },
+    {
+      "name": "proof",
+      "command": [
+        "/home/luis/.cache/lobo-workflow-verification/lean-4.19.0-linux/bin/lean",
+        "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/proof.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Study.timeout_rejected' depends on axioms: [propext]\n'Study.request_limit' depends on axioms: [propext]\n'Study.positive' does not depend on any axioms\n'Study.control_no_context' does not depend on any axioms\n",
+      "stderr": ""
+    },
+    {
+      "name": "broken-requests",
+      "command": [
+        "/home/luis/.cache/lobo-workflow-verification/lean-4.19.0-linux/bin/lean",
+        "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-requests.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-requests.lean:4:59: warning: unused variable `requests`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-requests.lean:11:90: error: unsolved goals\ncomplete correct preserved : Bool\ncommands requests : Nat\nh : 6 < requests\n\u22a2 complete = true \u2192 correct = true \u2192 preserved = true \u2192 16 < commands\n'Study.timeout_rejected' depends on axioms: [propext]\n'Study.request_limit' depends on axioms: [propext, sorryAx]\n'Study.positive' does not depend on any axioms\n'Study.control_no_context' does not depend on any axioms\n",
+      "stderr": ""
+    },
+    {
+      "name": "broken-control",
+      "command": [
+        "/home/luis/.cache/lobo-workflow-verification/lean-4.19.0-linux/bin/lean",
+        "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-control.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-control.lean:16:20: warning: unused variable `tools`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-control.lean:18:64: error: tactic 'rfl' failed, the left-hand side\n  contextAllowed false\nis not definitionally equal to the right-hand side\n  false\n\u22a2 contextAllowed false = false\n'Study.timeout_rejected' depends on axioms: [propext]\n'Study.request_limit' depends on axioms: [propext]\n'Study.positive' does not depend on any axioms\n'Study.control_no_context' depends on axioms: [sorryAx]\n",
+      "stderr": ""
+    },
+    {
+      "name": "harness-baseline",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys,unittest;sys.path.insert(0,'/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study');import context_author as S;exec(compile(open('/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/harness-baseline.py.txt').read(),S.__file__,'exec'),S.__dict__);suite=unittest.defaultTestLoader.loadTestsFromName('test_context_author');r=unittest.TextTestRunner().run(suite);raise SystemExit(not r.wasSuccessful())"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nOK\n"
+    },
+    {
+      "name": "skip-request-limit",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys,unittest;sys.path.insert(0,'/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study');import context_author as S;exec(compile(open('/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/skip-request-limit.py.txt').read(),S.__file__,'exec'),S.__dict__);suite=unittest.defaultTestLoader.loadTestsFromName('test_context_author');r=unittest.TextTestRunner().run(suite);raise SystemExit(not r.wasSuccessful())"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ".F............\n======================================================================\nFAIL: test_timely_correct_candidate_is_required (test_context_author.AcceptanceBoundaryTests.test_timely_correct_candidate_is_required)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/test_context_author.py\", line 62, in test_timely_correct_candidate_is_required\n    self.assertFalse(S.timely_accept(status,correct,commands,requests,issues))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "skip-completion",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys,unittest;sys.path.insert(0,'/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study');import context_author as S;exec(compile(open('/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/skip-completion.py.txt').read(),S.__file__,'exec'),S.__dict__);suite=unittest.defaultTestLoader.loadTestsFromName('test_context_author');r=unittest.TextTestRunner().run(suite);raise SystemExit(not r.wasSuccessful())"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ".F............\n======================================================================\nFAIL: test_timely_correct_candidate_is_required (test_context_author.AcceptanceBoundaryTests.test_timely_correct_candidate_is_required)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/test_context_author.py\", line 62, in test_timely_correct_candidate_is_required\n    self.assertFalse(S.timely_accept(status,correct,commands,requests,issues))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "name": "grant-control-context",
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import sys,unittest;sys.path.insert(0,'/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study');import context_author as S;exec(compile(open('/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/grant-control-context.py.txt').read(),S.__file__,'exec'),S.__dict__);suite=unittest.defaultTestLoader.loadTestsFromName('test_context_author');r=unittest.TextTestRunner().run(suite);raise SystemExit(not r.wasSuccessful())"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "F...........F.\n======================================================================\nFAIL: test_operation_permissions (test_context_author.AcceptanceBoundaryTests.test_operation_permissions)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/test_context_author.py\", line 67, in test_operation_permissions\n    self.assertFalse(S.allowed_operation('tools','comprehension','author'))\nAssertionError: True is not false\n\n======================================================================\nFAIL: test_comprehension_controller_is_static (test_context_author.ToolAvailabilityTests.test_comprehension_controller_is_static)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/test_context_author.py\", line 52, in test_comprehension_controller_is_static\n    with self.assertRaisesRegex(ValueError,'read-only'):S.serve(folder,{},row,dict(op=op,file='logic.lobo'),folder/'out')\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 14 tests in 0.005s\n\nFAILED (failures=2)\n"
+    }
+  ]
+}

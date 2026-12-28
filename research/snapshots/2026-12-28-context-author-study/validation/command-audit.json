@@ -1,0 +1,260 @@
+[
+  {
+    "index": 0,
+    "commands": [
+      "/usr/bin/zsh -lc \"sed -n '1,240p' /home/luis/.agents/skills/taskvm/SKILL.md && printf '\\\\n--- TASK ---\\\\n' && sed -n '1,240p' TASK.txt && printf '\\\\n--- GUIDE ---\\\\n' && sed -n '1,260p' GUIDE.txt && printf '\\\\n--- TOOLS ---\\\\n' && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"rg --files -g '\"'!*.pyc'\"' | sort && printf '\\\\n--- logic ---\\\\n' && sed -n '1,260p' logic.lobo && printf '\\\\n--- ids ---\\\\n' && sed -n '1,260p' logic.lobo.ids.json && printf '\\\\n--- model ---\\\\n' && sed -n '1,220p' model.lobo && printf '\\\\n--- policy ---\\\\n' && sed -n '1,220p' policy.lobo\"",
+      "/usr/bin/zsh -lc \"sed -n '1,240p' policy.lobo && printf '\\\\n--- tools.py relevant ---\\\\n' && sed -n '1,300p' tools.py\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "file_change"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "commands": [
+      "/usr/bin/zsh -lc \"sed -n '1,240p' TASK.txt; printf '\\\\n--- GUIDE ---\\\\n'; sed -n '1,260p' GUIDE.txt; printf '\\\\n--- TOOLS ---\\\\n'; sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"printf '%s\\\\n' '--- FILES ---'; rg --files -g '\"'!*.git*'\"' | sort; printf '%s\\\\n' '--- LOGIC ---'; sed -n '1,260p' logic.lobo; printf '%s\\\\n' '--- IDS ---'; sed -n '1,260p' logic.lobo.ids.json; printf '%s\\\\n' '--- MODEL/POLICY ---'; sed -n '1,220p' model.lobo; sed -n '1,220p' policy.lobo\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "file_change"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "commands": [
+      "/usr/bin/zsh -lc \"sed -n '1,240p' TASK.txt && sed -n '1,260p' GUIDE.txt && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"sed -n '1,260p' logic.lobo; sed -n '1,260p' logic.lobo.ids.json; sed -n '1,220p' model.lobo; sed -n '1,220p' policy.lobo; sed -n '1,220p' check.py\"",
+      "/usr/bin/zsh -lc \"rg --files -g '\"'!*.pyc'\"' -g '\"'!*.bin'\"' | sort\"",
+      "/usr/bin/zsh -lc \"sed -n '1,280p' tools.py\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\"",
+      "/usr/bin/zsh -lc 'git diff -- logic.lobo logic.lobo.ids.json'",
+      "/usr/bin/zsh -lc 'git status --short; git diff --no-renames -- logic.lobo; git diff --no-renames -- logic.lobo.ids.json'",
+      "/usr/bin/zsh -lc \"sed -n '1,120p' logic.lobo; sed -n '1,120p' logic.lobo.ids.json; test \"'! -e check.py && echo '\"'check.py not supplied'\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "file_change"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "commands": [
+      "/usr/bin/zsh -lc \"pwd && ls -la && sed -n '1,240p' TASK.txt && printf '\\\\n--- GUIDE ---\\\\n' && sed -n '1,260p' GUIDE.txt && printf '\\\\n--- TOOLS ---\\\\n' && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"sed -n '1,240p' logic.lobo && printf '\\\\n--- IDS ---\\\\n' && sed -n '1,240p' logic.lobo.ids.json && printf '\\\\n--- POLICY ---\\\\n' && sed -n '1,260p' policy.lobo && printf '\\\\n--- TOOLS.PY ---\\\\n' && sed -n '1,260p' tools.py\"",
+      "/usr/bin/zsh -lc \"rg -n \\\"author|sync|candidate|identity|reservation\\\" . --glob '\"'!*.pyc'\"'\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\"",
+      "/usr/bin/zsh -lc 'git diff -- logic.lobo logic.lobo.ids.json && git status --short'",
+      "/usr/bin/zsh -lc \"printf '%s\\\\n' '--- logic ---' && sed -n '1,120p' logic.lobo && printf '%s\\\\n' '--- ids ---' && sed -n '1,120p' logic.lobo.ids.json && printf '%s\\\\n' '--- status ---' && git status --short && printf '%s\\\\n' '--- tracked ---' && git ls-files -s logic.lobo logic.lobo.ids.json\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "file_change"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 4,
+    "commands": [
+      "/usr/bin/zsh -lc \"sed -n '1,240p' /tmp/lobo-context-author-o8isuejb/.agents/skills/taskvm/SKILL.md && printf '\\\\n--- TASK ---\\\\n' && sed -n '1,240p' TASK.txt && printf '\\\\n--- GUIDE ---\\\\n' && sed -n '1,260p' GUIDE.txt && printf '\\\\n--- TOOLS ---\\\\n' && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"sed -n '1,260p' TASK.txt; printf '\\\\n--- GUIDE ---\\\\n'; sed -n '1,320p' GUIDE.txt; printf '\\\\n--- TOOLS ---\\\\n'; sed -n '1,320p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"rg --files -g '\"'!TASK.txt'\"' -g '\"'!GUIDE.txt'\"' -g '\"'!TOOLS.txt'\"' | sort && printf '\\\\n--- logic files ---\\\\n' && for f in \"'$(rg --files | rg '\"'(\"'^|/)(logic'\"\\\\.lobo|.*ids\\\\.json|model\\\\.lobo|app|util)' | sort); do echo \\\"--- \"'$f\"; sed -n '\"'1,260p' \\\"\"'$f\"; done'",
+      "/usr/bin/zsh -lc \"sed -n '1,260p' policy.lobo; sed -n '1,220p' AGENTS.md; sed -n '1,260p' tools.py\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "commands": [
+      "/usr/bin/zsh -lc \"pwd && sed -n '1,240p' TASK.txt && sed -n '1,260p' GUIDE.txt && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"rg --files -g '\"'!*draft*'\"' -g '\"'!*.out'\"' | sort && sed -n '1,260p' logic.lobo && sed -n '1,260p' logic.lobo.ids.json\"",
+      "/usr/bin/zsh -lc \"sed -n '1,260p' policy.lobo && sed -n '1,220p' check.py 2>/dev/null || true && sed -n '1,220p' tools.py\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution"
+    ],
+    "requests": []
+  },
+  {
+    "index": 6,
+    "commands": [
+      "/usr/bin/zsh -lc \"sed -n '1,240p' TASK.txt && printf '\\\\n--- GUIDE ---\\\\n' && sed -n '1,260p' GUIDE.txt && printf '\\\\n--- TOOLS ---\\\\n' && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"printf '%s\\\\n' '--- files ---'; rg --files -g '\"'!*.pyc'\"' | sort; printf '%s\\\\n' '--- logic ---'; sed -n '1,260p' logic.lobo; printf '%s\\\\n' '--- ids ---'; sed -n '1,260p' logic.lobo.ids.json; printf '%s\\\\n' '--- model ---'; sed -n '1,220p' model.lobo\"",
+      "/usr/bin/zsh -lc \"sed -n '1,220p' policy.lobo; printf '%s\\\\n' '--- tool interface ---'; sed -n '1,260p' tools.py\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"context\\\",\\\"file\\\":\\\"logic.lobo\\\",\\\"args\\\":[\\\"--root\\\",\\\"pilot.reservation.run\\\",\\\"--include\\\",\\\"signature,actions,contracts,callees,types,body\\\",\\\"--max-bytes\\\",\\\"16000\\\"]}'\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution"
+    ],
+    "requests": [
+      {
+        "op": "context",
+        "file": "logic.lobo",
+        "args": [
+          "--root",
+          "pilot.reservation.run",
+          "--include",
+          "signature,actions,contracts,callees,types,body",
+          "--max-bytes",
+          "16000"
+        ]
+      }
+    ]
+  },
+  {
+    "index": 7,
+    "commands": [
+      "/usr/bin/zsh -lc \"sed -n '1,240p' /home/luis/.agents/skills/taskvm/SKILL.md && sed -n '1,240p' TASK.txt && sed -n '1,260p' GUIDE.txt && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"rg --files -g '\"'! .git'\"' -g '\"'!*.pyc'\"' | sort && sed -n '1,240p' logic.lobo && sed -n '1,240p' logic.lobo.ids.json && sed -n '1,200p' model.lobo && sed -n '1,200p' app.lobo && sed -n '1,200p' util.lobo\"",
+      "/usr/bin/zsh -lc \"sed -n '1,240p' policy.lobo && sed -n '1,160p' AGENTS.md && sed -n '1,160p' tools.py\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 8,
+    "commands": [
+      "/usr/bin/zsh -lc \"pwd; sed -n '1,240p' TASK.txt; sed -n '1,260p' GUIDE.txt; sed -n '1,260p' TOOLS.txt; sed -n '1,260p' /home/luis/.agents/skills/r0/taskvm/SKILL.md\"",
+      "/usr/bin/zsh -lc \"sed -n '1,260p' /home/luis/.agents/skills/taskvm/SKILL.md; printf '\\\\n--- files ---\\\\n'; rg --files -g '\"'!*.pyc'\"' | sort; printf '\\\\n--- logic ---\\\\n'; sed -n '1,260p' logic.lobo; printf '\\\\n--- ids ---\\\\n'; sed -n '1,260p' logic.lobo.ids.json; printf '\\\\n--- policy ---\\\\n'; sed -n '1,220p' policy.lobo; printf '\\\\n--- model ---\\\\n'; sed -n '1,220p' model.lobo\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\"",
+      "/usr/bin/zsh -lc 'git diff -- logic.lobo logic.lobo.ids.json'",
+      "/usr/bin/zsh -lc \"git status --short; git ls-files --stage -- logic.lobo logic.lobo.ids.json; printf '%s\\\\n' '--- logic ---'; sed -n '1,80p' logic.lobo; printf '%s\\\\n' '--- ids ---'; sed -n '1,100p' logic.lobo.ids.json\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "file_change"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "commands": [
+      "/usr/bin/zsh -lc \"pwd && sed -n '1,240p' /home/luis/.agents/skills/taskvm/SKILL.md && printf '\\\\n---FILES---\\\\n' && rg --files -g 'TASK.txt' -g 'GUIDE.txt' -g 'TOOLS.txt' -g 'AGENTS.md' -g '\"'!*.git*'\"'\"",
+      "/usr/bin/zsh -lc \"sed -n '1,260p' TASK.txt && printf '\\\\n---GUIDE---\\\\n' && sed -n '1,320p' GUIDE.txt && printf '\\\\n---TOOLS---\\\\n' && sed -n '1,320p' TOOLS.txt && printf '\\\\n---STATUS---\\\\n' && git status --short\"",
+      "/usr/bin/zsh -lc \"printf '%s\\\\n' '---LOGIC---' && sed -n '1,240p' logic.lobo && printf '%s\\\\n' '---IDS---' && sed -n '1,240p' logic.lobo.ids.json && printf '%s\\\\n' '---ALL---' && rg --files -g '\"'!TASK.txt'\"' -g '\"'!GUIDE.txt'\"' -g '\"'!TOOLS.txt'\"' -g '\"'!AGENTS.md'\"'\"",
+      "/usr/bin/zsh -lc \"sed -n '1,120p' logic.lobo && python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "file_change"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "commands": [
+      "/usr/bin/zsh -lc \"pwd && rg --files -g 'TASK.txt' -g 'GUIDE.txt' -g 'TOOLS.txt' -g 'AGENTS.md' -g '\"'!target'\"' -g '\"'!node_modules'\"' | sort && printf '\\\\n--- TASK ---\\\\n' && sed -n '1,240p' TASK.txt && printf '\\\\n--- GUIDE ---\\\\n' && sed -n '1,260p' GUIDE.txt && printf '\\\\n--- TOOLS ---\\\\n' && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"printf '%s\\\\n' '--- files ---' && rg --files -g '\"'!target'\"' -g '\"'!node_modules'\"' | sort && printf '%s\\\\n' '--- logic.lobo ---' && sed -n '1,240p' logic.lobo && printf '%s\\\\n' '--- ids ---' && sed -n '1,240p' logic.lobo.ids.json && printf '%s\\\\n' '--- policy.lobo ---' && sed -n '1,200p' policy.lobo\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\"",
+      "/usr/bin/zsh -lc 'git diff -- logic.lobo logic.lobo.ids.json && git status --short'",
+      "/usr/bin/zsh -lc \"git status --porcelain=v1 && git ls-files -s -- logic.lobo logic.lobo.ids.json && printf '%s\\\\n' '--- current logic ---' && sed -n '1,80p' logic.lobo && printf '%s\\\\n' '--- current ids ---' && sed -n '1,80p' logic.lobo.ids.json\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "file_change"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "commands": [
+      "/usr/bin/zsh -lc \"pwd && sed -n '1,240p' TASK.txt && sed -n '1,260p' GUIDE.txt && sed -n '1,260p' TOOLS.txt\"",
+      "/usr/bin/zsh -lc \"printf '%s\\\\n' '--- files ---' && rg --files -g '\"'!*.pyc'\"' | sort && printf '%s\\\\n' '--- logic ---' && sed -n '1,260p' logic.lobo && printf '%s\\\\n' '--- ids ---' && sed -n '1,260p' logic.lobo.ids.json && printf '%s\\\\n' '--- model ---' && sed -n '1,220p' model.lobo && printf '%s\\\\n' '--- policy ---' && sed -n '1,180p' policy.lobo\"",
+      "/usr/bin/zsh -lc \"sed -n '1,180p' policy.lobo; printf '%s\\\\n' '--- tools.py ---'; sed -n '1,300p' tools.py; printf '%s\\\\n' '--- git status ---'; git status --short\"",
+      "/usr/bin/zsh -lc \"python3 tools.py '{\\\"op\\\":\\\"check\\\",\\\"file\\\":\\\"logic.lobo\\\"}'\""
+    ],
+    "flagged": [],
+    "item_types": [
+      "agent_message",
+      "command_execution",
+      "file_change"
+    ],
+    "requests": [
+      {
+        "op": "check",
+        "file": "logic.lobo"
+      }
+    ]
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "assignment": {
+    "index": 7,
+    "task": "reservation-comprehension",
+    "family": "reservation",
+    "phase": "comprehension",
+    "arm": "control"
+  },
+  "status": "completed",
+  "started_unix": 1798425004.6125138,
+  "load_before": [
+    1.0927734375,
+    0.99853515625,
+    1.48583984375
+  ],
+  "exit_code": 0,
+  "agent_wall_s": 42.93343196203932,
+  "usage": {
+    "input_tokens": 60042,
+    "cached_input_tokens": 54776,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1992,
+    "reasoning_output_tokens": 1333
+  },
+  "command_tool_items": 4,
+  "compiler_requests": 1,
+  "requests": [
+    {
+      "index": 0,
+      "start_s": 33.292238685069606,
+      "request": {
+        "op": "check",
+        "file": "logic.lobo"
+      },
+      "response": {
+        "actions": {
+          "pilot.reservation.minimum": [],
+          "pilot.reservation.run": [],
+          "pilot.reservation.units": [],
+          "pilot.reservation.unused": []
+        },
+        "entries": [
+          "pilot.reservation.run",
+          "pilot.reservation.units",
+          "pilot.reservation.minimum",
+          "pilot.reservation.unused"
+        ],
+        "language": "core/1.11",
+        "status": "ok"
+      },
+      "end_s": 33.29491115012206
+    }
+  ],
+  "load_after": [
+    0.9189453125,
+    0.9677734375,
+    1.4501953125
+  ],
+  "original_integrity": [],
+  "grading": {
+    "accepted": true,
+    "shape": true,
+    "checks": {
+      "prediction_0": true,
+      "prediction_1": true,
+      "prediction_2": true,
+      "prediction_3": true,
+      "prediction_4": true,
+      "prediction_5": true,
+      "direct_calls": true,
+      "impacted": true,
+      "helper_contract": true
+    },
+    "passed": 9,
+    "total": 9
+  },
+  "accepted": true,
+  "workspace_retained": "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/context-author-20261228/run/trial-07/workspace-final"
+}

@@ -50,3 +50,13 @@ No language/tool/skill retuning or further model calls are authorized merely by 
 
 A preregistration regression rejects an order-sensitive grader for set-valued contract domains: reversed
 zone/priority arrays are equivalent, while booleans cannot stand for integers. Fixed before any model call.
+
+## Recorded outcome
+
+All12 complete: both arms6/6, all808native observations/36comprehension items pass, all12 usages known.
+One context call and zero author calls. Median paired tools/control tokens0.8957508, mixed; no correctness
+advantage or demonstrated command usefulness. Post-run command audit finds successful unrelated taskvm
+skill reads in four attempts (control0,7,8;tools9). Temporary CODEX_HOME did not fully isolate global skills;
+preserve that failed isolation expectation and all raw evidence rather than reclassify/replace trials.
+Read research/context-author-study-2026-12-28.md and benchmarks/results/2026-12-28-context-author-study.json.
+Stop at12. No extra trials, forced-use/skill retuning or product changes follow without new selection.

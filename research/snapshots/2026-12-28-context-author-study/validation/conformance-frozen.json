@@ -1,0 +1,73 @@
+{
+  "results": [
+    {
+      "action": "verify",
+      "assumptions": [
+        "Trusted local host/controller, cooperative scoped agents; finite admission policy not OS/process/timing refinement",
+        "Native Python oracle/reference calibration performed separately; no model outcomes may tune frozen tasks",
+        "All compiler-backed requests share six submissions; wall120s and16 shell items remain equal"
+      ],
+      "engines": {
+        "policy": {
+          "checks": [
+            "policy_models",
+            "policy_proofs",
+            "fault_controls"
+          ],
+          "details": {
+            "logs": "target/context-author-study-evidence/formal-smro5pgn",
+            "model_defects": 2,
+            "models": 1,
+            "proof_defects": 2,
+            "proof_modules": 1,
+            "python_policy_defects": 3,
+            "spec_challenge": true
+          },
+          "scope": "Finite and abstract study-admission policy with actual Python unit mutants; no language/product change"
+        }
+      },
+      "id": "lobo.context_author_study",
+      "inputs": {
+        "core": {
+          "affected.py": "4fea223dec7cc02a8fefbfc01f144c3eff78b2815fa2873d950a1eda1b135448",
+          "cli.py": "3b0e066f97867c889393c8742cd4bacd5b3a366460ad5b6073675dfe41dfdd84",
+          "conformance.py": "7a15314c1cf504cc8629255590d45c19159dc35976f56840980685a0e827164c",
+          "contracts.py": "ae02d2d3db6cbc329b4c34bb7bd7db0d8ef7a2241a72f2683805b6af6915d8ac",
+          "engines.py": "fe95dd2e3d551f5a106c8334e1ab0d80144f9779088be44adc80d255724d8793"
+        },
+        "files": {
+          "benchmarks/context-author-verification/README.md": "7d6a92dcfafa8d41b419dca65cf22af2d9d2f88c38d81ebd774090fbcda10bd4",
+          "benchmarks/context-author-verification/Study.lean": "9193997c6c52844cb8f39ff0111e255a8014a16b14058e44ac9c818b8684f31e",
+          "benchmarks/context-author-verification/Study.tla": "b7437e61c76de4af77f5e4ca7ea132bdbcc7c920b4559afa2f24b3b13477db7f",
+          "benchmarks/context-author-verification/adapt.py": "12cdffa5e70531933432078c6297c5f1b1c46dfc9696da6d152be25d6d2c99ee",
+          "benchmarks/context-author-verification/cases.csv": "6780b2db9c26c5d89ca7a262fbac613ea93e6b3e048c5cd68731617d4d75a432",
+          "benchmarks/context-author-verification/check.py": "4442cb67f06d5bef6426886d9a27587892ef7b4001223fcb003f9ad730d180c3",
+          "benchmarks/context-author-verification/engine.py": "8d92a8a1115dbd9598d21b668716f3c95f02bf8ad68408c69632360c705f0fbe",
+          "benchmarks/context-author-verification/matrix.json": "3ce4bfb4466a6214f4ff637c459c337e8f0cb7b53503b37b4934a15340490a34",
+          "benchmarks/context-author-verification/process_smoke.py": "915a642ddf08752d249b6ef33cfd312196d49e1d7d54da70c06aab288a668d7e",
+          "benchmarks/matched-study/context_author.py": "09ead736546e631e73415824982e1236a263e172b3870871919eaa66fb30147a",
+          "benchmarks/matched-study/development.py": "567021ff5c5362ad899765630460388e8ff9d9b0dae72361fe47060779400225",
+          "benchmarks/matched-study/luna.py": "5c02b9846c7af3211ad70cf212e8f119b3360bce8e29b2c2032a9792b321509c",
+          "benchmarks/matched-study/study.py": "1c05a60a0c431a9d9336f7b28c9fcfb9f69446cb24ead52f380d1a5d4c838bf0",
+          "benchmarks/matched-study/test_context_author.py": "178daf1c270dc4b29ab40a6220b5039d7ad0966f4407abecce7dc2598b7f468b",
+          "benchmarks/results/2026-11-23-matched-study-registration-amendment-1.json": "3bd72c150d0efdb36791fec17d4699cf94f264764d09a6a419e24fd297aec7b2",
+          "context-author-study.contract.json": "b5238d4f6fd8f287975269d8650898055efd4764d6395f968a0c3a0b7a4e484d",
+          "verification/agent-workflow/toolchain.json": "eb55df693fa545ba6ae5be66a8f9b7abfd2d3ab01708978ced741da2af5078c0"
+        }
+      },
+      "requirements": {
+        "require_detail": [],
+        "strict_details": true
+      },
+      "rules": [
+        "STUDY"
+      ],
+      "scenarios": {
+        "adapters": 2,
+        "cases": 10
+      },
+      "version": 1
+    }
+  ],
+  "version": 1
+}

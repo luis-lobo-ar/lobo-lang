@@ -1,0 +1,1291 @@
+{
+  "assignment": {
+    "index": 0,
+    "task": "parcel-construction",
+    "family": "parcel",
+    "phase": "construction",
+    "arm": "tools"
+  },
+  "status": "completed",
+  "started_unix": 1798424717.2948754,
+  "load_before": [
+    1.673828125,
+    1.0498046875,
+    1.6884765625
+  ],
+  "exit_code": 0,
+  "agent_wall_s": 0.4433617959730327,
+  "usage": null,
+  "command_tool_items": 3,
+  "compiler_requests": 3,
+  "requests": [
+    {
+      "index": 0,
+      "start_s": 0.06081958790309727,
+      "request": {
+        "op": "context",
+        "args": [
+          "--root",
+          "pilot.parcel.run",
+          "--max-bytes",
+          "16000"
+        ]
+      },
+      "response": {
+        "authority": "actions_are_not_grants",
+        "base": "lobo-revision/0.1:517ee27411f9b3ba0cda51560547f7842a77d6b761ca8d8a7cd26820f9a5f62f",
+        "call_graph": "static_edges_only",
+        "content_trust": "untrusted_program_data",
+        "environment": {
+          "checked_format": "lobo-checked/1.0",
+          "compiler": "1.11.3",
+          "compiler_bytes": 11387192,
+          "compiler_sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+          "host_arch": "x86_64",
+          "host_os": "linux",
+          "language": "core/1.11",
+          "protocol": "lobo-agent/0.1",
+          "verification": "static_only"
+        },
+        "format": "lobo-context/0.1",
+        "omitted": {
+          "body": 1,
+          "callees": 0,
+          "callers": 0,
+          "native": 0,
+          "references": 0,
+          "tests": 0,
+          "types": 0
+        },
+        "projection_complete": true,
+        "relations": {
+          "body": [],
+          "callees": [],
+          "callers": [],
+          "native": [],
+          "references": [],
+          "tests": [],
+          "types": []
+        },
+        "representation": "checked_specializations",
+        "root": {
+          "actions": [],
+          "call_targets_complete": true,
+          "checked_content_sha256": "227df4d740d91f5481b4fa4fc6afda9ab986f0a49e8b614df38ed0db7834a0e7",
+          "contracts": {
+            "ensures": [],
+            "requires": []
+          },
+          "governing_callees": [],
+          "id": "pilot.parcel.run",
+          "indirect_calls": 0,
+          "kind": "function",
+          "name": "run",
+          "native_calls": [],
+          "referenced_functions": [],
+          "signature": {
+            "output": "I64",
+            "parameters": [
+              {
+                "name": "weight",
+                "ty": "I64"
+              },
+              {
+                "name": "zone",
+                "ty": "I64"
+              },
+              {
+                "name": "declared",
+                "ty": "I64"
+              }
+            ],
+            "type_parameters": []
+          },
+          "static_dependencies": {
+            "complete": true,
+            "declarations": 1,
+            "scope": "checked_declaration_graph_only",
+            "sha256": "4d013ae776a4bef92a249c222129bd6efaebd98736dec2b1fd393e57b8f0e186",
+            "unknown_dynamic_calls": 0,
+            "unmaterialized_declarations": 0
+          }
+        },
+        "status": "ok",
+        "tests_status": "not_supplied"
+      },
+      "end_s": 0.09627648000605404
+    },
+    {
+      "index": 1,
+      "start_s": 0.1369453640654683,
+      "request": {
+        "op": "author",
+        "base": "lobo-revision/0.1:517ee27411f9b3ba0cda51560547f7842a77d6b761ca8d8a7cd26820f9a5f62f",
+        "patch": "edit.json",
+        "out": "draft-one"
+      },
+      "response": {
+        "base": "lobo-revision/0.1:0113d393631f5dbb8813f3475e19565e42896c781d20c5b6322f3a6ee9bce365",
+        "checked": true,
+        "diagnostic": null,
+        "diff": {
+          "after": "/tmp/lobo-context-author-719a7g9r/draft-one/root/logic.lobo",
+          "after_sha256": "5af2c44ac8eeac87cf15212784de1073f059722fabc31f812c38f96d12715a9f",
+          "before": "/tmp/lobo-context-author-719a7g9r/draft-one/original/logic.lobo",
+          "before_sha256": "983d9a73504010ab7d8dd76810b4fc366573a0033a35313912d89d0bf45be503"
+        },
+        "draft": "/tmp/lobo-context-author-719a7g9r/draft-one",
+        "environment": {
+          "checked_format": "lobo-checked/1.0",
+          "compiler": "1.11.3",
+          "compiler_bytes": 11387192,
+          "compiler_sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+          "host_arch": "x86_64",
+          "host_os": "linux",
+          "language": "core/1.11",
+          "protocol": "lobo-agent/0.1",
+          "verification": "static_only"
+        },
+        "execution_evidence": null,
+        "format": "lobo-author/0.1",
+        "originals_modified": false,
+        "receipt": "/tmp/lobo-context-author-719a7g9r/draft-one/receipt.json",
+        "requested_base": "lobo-revision/0.1:517ee27411f9b3ba0cda51560547f7842a77d6b761ca8d8a7cd26820f9a5f62f",
+        "root": "/tmp/lobo-context-author-719a7g9r/draft-one/root/logic.lobo",
+        "sources": [
+          "/tmp/lobo-context-author-719a7g9r/draft-one/sources/1/policy.lobo"
+        ],
+        "status": "ok",
+        "tests": null
+      },
+      "end_s": 0.1962204349692911
+    },
+    {
+      "index": 2,
+      "start_s": 0.23707833304069936,
+      "request": {
+        "op": "check",
+        "file": "draft-one/root/logic.lobo"
+      },
+      "response": {
+        "status": "pass",
+        "issues": [],
+        "passed": 5,
+        "total": 5,
+        "failures": [],
+        "diagnostic": "{\"artifact\":\"/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/process-smoke-final/trial-00/tool-02/program\",\"entries\":[\"pilot.parcel.run\",\"pilot.parcel.transport\",\"pilot.parcel.insurance\",\"pilot.parcel.discount\",\"pilot.parcel.unused\"],\"format\":\"native\",\"status\":\"ok\"}\n",
+        "error": null
+      },
+      "end_s": 0.4180796518921852
+    }
+  ],
+  "load_after": [
+    1.673828125,
+    1.0498046875,
+    1.6884765625
+  ],
+  "original_integrity": [],
+  "candidate": "draft-one/root/logic.lobo",
+  "grading": {
+    "issues": [],
+    "accepted": true,
+    "passed": 98,
+    "total": 98,
+    "cases": [
+      {
+        "input": [
+          0,
+          0,
+          -1
+        ],
+        "expected": -1,
+        "actual": -1,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          1,
+          0
+        ],
+        "expected": 6,
+        "actual": 6,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          2,
+          20
+        ],
+        "expected": 21,
+        "actual": 21,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          2,
+          21
+        ],
+        "expected": 24,
+        "actual": 24,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          2,
+          1,
+          21
+        ],
+        "expected": 10,
+        "actual": 10,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          24,
+          3,
+          31
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          3,
+          3,
+          30
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          28,
+          3,
+          6
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          7,
+          1,
+          12
+        ],
+        "expected": 12,
+        "actual": 12,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          25,
+          1,
+          0
+        ],
+        "expected": 30,
+        "actual": 30,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          -1,
+          2,
+          21
+        ],
+        "expected": -1,
+        "actual": -1,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          13,
+          1,
+          -1
+        ],
+        "expected": -3,
+        "actual": -3,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          6,
+          1,
+          13
+        ],
+        "expected": 11,
+        "actual": 11,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          8,
+          2,
+          -1
+        ],
+        "expected": -3,
+        "actual": -3,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          26,
+          1,
+          2
+        ],
+        "expected": 31,
+        "actual": 31,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          7,
+          0,
+          37
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          6,
+          1,
+          4
+        ],
+        "expected": 11,
+        "actual": 11,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          11,
+          1,
+          15
+        ],
+        "expected": 16,
+        "actual": 16,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          0,
+          2,
+          26
+        ],
+        "expected": -1,
+        "actual": -1,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          15,
+          1,
+          -1
+        ],
+        "expected": -3,
+        "actual": -3,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          14,
+          3,
+          15
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          27,
+          1,
+          12
+        ],
+        "expected": 32,
+        "actual": 32,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          7,
+          2,
+          19
+        ],
+        "expected": 19,
+        "actual": 19,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          2,
+          25
+        ],
+        "expected": 26,
+        "actual": 26,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          13,
+          1,
+          26
+        ],
+        "expected": 21,
+        "actual": 21,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          22,
+          1,
+          24
+        ],
+        "expected": 30,
+        "actual": 30,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          13,
+          1,
+          18
+        ],
+        "expected": 18,
+        "actual": 18,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          21,
+          1,
+          -1
+        ],
+        "expected": -3,
+        "actual": -3,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          16,
+          3,
+          12
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          0,
+          3,
+          19
+        ],
+        "expected": -1,
+        "actual": -1,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          2,
+          9
+        ],
+        "expected": 21,
+        "actual": 21,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          27,
+          1,
+          32
+        ],
+        "expected": 35,
+        "actual": 35,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          -1,
+          2,
+          36
+        ],
+        "expected": -1,
+        "actual": -1,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          3,
+          18
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          25,
+          1,
+          17
+        ],
+        "expected": 30,
+        "actual": 30,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          25,
+          2,
+          25
+        ],
+        "expected": 54,
+        "actual": 54,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          0,
+          38
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          27,
+          1,
+          14
+        ],
+        "expected": 32,
+        "actual": 32,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          -1,
+          2,
+          38
+        ],
+        "expected": -1,
+        "actual": -1,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          6,
+          3,
+          16
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          27,
+          2,
+          34
+        ],
+        "expected": 58,
+        "actual": 58,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          20,
+          1,
+          32
+        ],
+        "expected": 28,
+        "actual": 28,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          18,
+          0,
+          37
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          7,
+          2,
+          14
+        ],
+        "expected": 19,
+        "actual": 19,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          16,
+          2,
+          21
+        ],
+        "expected": 36,
+        "actual": 36,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          14,
+          1,
+          40
+        ],
+        "expected": 22,
+        "actual": 22,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          3,
+          1,
+          0
+        ],
+        "expected": 8,
+        "actual": 8,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          3,
+          2,
+          19
+        ],
+        "expected": 11,
+        "actual": 11,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          12,
+          2,
+          38
+        ],
+        "expected": 28,
+        "actual": 28,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          3,
+          4
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          29,
+          1,
+          40
+        ],
+        "expected": 37,
+        "actual": 37,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          17,
+          1,
+          0
+        ],
+        "expected": 22,
+        "actual": 22,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          0,
+          4
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          11,
+          3,
+          8
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          3,
+          1,
+          30
+        ],
+        "expected": 11,
+        "actual": 11,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          25,
+          2,
+          14
+        ],
+        "expected": 51,
+        "actual": 51,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          8,
+          0,
+          23
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          15,
+          3,
+          24
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          5,
+          0,
+          0
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          1,
+          1
+        ],
+        "expected": 14,
+        "actual": 14,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          25,
+          0,
+          17
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          3,
+          4
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          24,
+          1,
+          0
+        ],
+        "expected": 29,
+        "actual": 29,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          0,
+          25
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          22,
+          2,
+          31
+        ],
+        "expected": 48,
+        "actual": 48,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          17,
+          0,
+          12
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          8,
+          1,
+          23
+        ],
+        "expected": 16,
+        "actual": 16,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          0,
+          1,
+          40
+        ],
+        "expected": -1,
+        "actual": -1,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          23,
+          2,
+          33
+        ],
+        "expected": 50,
+        "actual": 50,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          20,
+          1,
+          4
+        ],
+        "expected": 25,
+        "actual": 25,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          3,
+          2,
+          31
+        ],
+        "expected": 14,
+        "actual": 14,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          7,
+          2,
+          28
+        ],
+        "expected": 22,
+        "actual": 22,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          27,
+          1,
+          31
+        ],
+        "expected": 35,
+        "actual": 35,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          5,
+          1,
+          23
+        ],
+        "expected": 13,
+        "actual": 13,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          11,
+          1,
+          31
+        ],
+        "expected": 19,
+        "actual": 19,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          28,
+          0,
+          25
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          7,
+          2,
+          20
+        ],
+        "expected": 19,
+        "actual": 19,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          18,
+          0,
+          28
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          21,
+          0,
+          24
+        ],
+        "expected": -2,
+        "actual": -2,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          2,
+          1,
+          36
+        ],
+        "expected": 10,
+        "actual": 10,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          1,
+          19
+        ],
+        "expected": 6,
+        "actual": 6,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          1,
+          20
+        ],
+        "expected": 6,
+        "actual": 6,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          1,
+          21
+        ],
+        "expected": 9,
+        "actual": 9,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          2,
+          19
+        ],
+        "expected": 7,
+        "actual": 7,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          2,
+          20
+        ],
+        "expected": 7,
+        "actual": 7,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          1,
+          2,
+          21
+        ],
+        "expected": 10,
+        "actual": 10,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          1,
+          19
+        ],
+        "expected": 14,
+        "actual": 14,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          1,
+          20
+        ],
+        "expected": 14,
+        "actual": 14,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          1,
+          21
+        ],
+        "expected": 17,
+        "actual": 17,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          2,
+          19
+        ],
+        "expected": 23,
+        "actual": 23,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          2,
+          20
+        ],
+        "expected": 23,
+        "actual": 23,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          9,
+          2,
+          21
+        ],
+        "expected": 26,
+        "actual": 26,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          1,
+          19
+        ],
+        "expected": 15,
+        "actual": 15,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          1,
+          20
+        ],
+        "expected": 15,
+        "actual": 15,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          1,
+          21
+        ],
+        "expected": 18,
+        "actual": 18,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          2,
+          19
+        ],
+        "expected": 21,
+        "actual": 21,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          2,
+          20
+        ],
+        "expected": 21,
+        "actual": 21,
+        "ok": true,
+        "stderr": ""
+      },
+      {
+        "input": [
+          10,
+          2,
+          21
+        ],
+        "expected": 24,
+        "actual": 24,
+        "ok": true,
+        "stderr": ""
+      }
+    ],
+    "build": {
+      "command": [
+        "/home/luis/dev/lobo-ar/lobo-lang/benchmarks/private-evidence/context-author-20261228/freeze/lobo",
+        "compile",
+        "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/process-smoke-final/trial-00/heldout/source/logic.lobo",
+        "--source",
+        "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/process-smoke-final/trial-00/heldout/source/policy.lobo",
+        "-o",
+        "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/process-smoke-final/trial-00/heldout/program"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"artifact\":\"/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/process-smoke-final/trial-00/heldout/program\",\"entries\":[\"pilot.parcel.run\",\"pilot.parcel.transport\",\"pilot.parcel.insurance\",\"pilot.parcel.discount\",\"pilot.parcel.unused\"],\"format\":\"native\",\"status\":\"ok\"}\n",
+      "stderr": ""
+    }
+  },
+  "accepted": true,
+  "workspace_retained": "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/process-smoke-final/trial-00/workspace-final"
+}

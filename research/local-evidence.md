@@ -1,5 +1,13 @@
 # Local evidence for the Lobo paper
 
+## Context/author availability pilot
+
+Paper local-052 adds [the fresh pilot](context-author-study-2026-12-28.md) and
+[all12 outcomes](../benchmarks/results/2026-12-28-context-author-study.json). Both arms6/6; all native and
+comprehension observations pass. Context is used once, author never; four attempts read unrelated global
+skill content. All usages are known and the paired token median is lower, but no correctness or clean
+command-only efficiency gain is demonstrated. Preserve all51earlier objects/199pins and frozen versions.
+
 ## Semantic context and draft authoring implementation
 
 Paper local-051 adds [implementation evidence](agent-workflow-2026-12-28.md) and

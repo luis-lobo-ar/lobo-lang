@@ -1,0 +1,1 @@
+Isolated matched study. Follow TASK.txt, GUIDE.txt and TOOLS.txt. All six compiler-backed requests share one budget. Preserve fixed files and existing IDs. No outside-directory reads, model delegation, binary inspection or alternative native execution.

@@ -1,0 +1,1853 @@
+[
+  {
+    "index": 0,
+    "entry": {
+      "name": "run",
+      "id": "pilot.parcel.run",
+      "parameters": [
+        {
+          "name": "weight",
+          "ty": "I64"
+        },
+        {
+          "name": "zone",
+          "ty": "I64"
+        },
+        {
+          "name": "declared",
+          "ty": "I64"
+        }
+      ],
+      "output": "I64",
+      "actions": [],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "bindings": [],
+        "value": {
+          "kind": "If",
+          "condition": {
+            "kind": "Binary",
+            "op": "<=",
+            "left": {
+              "kind": "Name",
+              "name": "weight"
+            },
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "kind": "If",
+              "condition": {
+                "kind": "Binary",
+                "op": "||",
+                "left": {
+                  "kind": "Binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "Name",
+                    "name": "zone"
+                  },
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "1"
+                    }
+                  }
+                },
+                "right": {
+                  "kind": "Binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "Name",
+                    "name": "zone"
+                  },
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "2"
+                    }
+                  }
+                }
+              },
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "If",
+                  "condition": {
+                    "kind": "Binary",
+                    "op": "<",
+                    "left": {
+                      "kind": "Name",
+                      "name": "declared"
+                    },
+                    "right": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "0"
+                      }
+                    }
+                  },
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Binary",
+                      "op": "-",
+                      "left": {
+                        "kind": "Binary",
+                        "op": "+",
+                        "left": {
+                          "kind": "Call",
+                          "function": "pilot.parcel.transport",
+                          "arguments": [
+                            {
+                              "kind": "Name",
+                              "name": "weight"
+                            },
+                            {
+                              "kind": "Name",
+                              "name": "zone"
+                            }
+                          ]
+                        },
+                        "right": {
+                          "kind": "Call",
+                          "function": "pilot.parcel.insurance",
+                          "arguments": [
+                            {
+                              "kind": "Name",
+                              "name": "declared"
+                            }
+                          ]
+                        }
+                      },
+                      "right": {
+                        "kind": "Call",
+                        "function": "pilot.parcel.discount",
+                        "arguments": [
+                          {
+                            "kind": "Name",
+                            "name": "weight"
+                          },
+                          {
+                            "kind": "Name",
+                            "name": "zone"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": "90805a25b0ee1515843c4f73c4056498d7bc41bb735807ee9548a4bc6345f557"
+  },
+  {
+    "index": 1,
+    "entry": {
+      "name": "run",
+      "id": "pilot.parcel.run",
+      "parameters": [
+        {
+          "name": "weight",
+          "ty": "I64"
+        },
+        {
+          "name": "zone",
+          "ty": "I64"
+        },
+        {
+          "name": "declared",
+          "ty": "I64"
+        }
+      ],
+      "output": "I64",
+      "actions": [],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "bindings": [],
+        "value": {
+          "kind": "If",
+          "condition": {
+            "kind": "Binary",
+            "op": "<=",
+            "left": {
+              "kind": "Name",
+              "name": "weight"
+            },
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "kind": "If",
+              "condition": {
+                "kind": "Binary",
+                "op": "||",
+                "left": {
+                  "kind": "Binary",
+                  "op": "<",
+                  "left": {
+                    "kind": "Name",
+                    "name": "zone"
+                  },
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "1"
+                    }
+                  }
+                },
+                "right": {
+                  "kind": "Binary",
+                  "op": ">",
+                  "left": {
+                    "kind": "Name",
+                    "name": "zone"
+                  },
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "2"
+                    }
+                  }
+                }
+              },
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "If",
+                  "condition": {
+                    "kind": "Binary",
+                    "op": "<",
+                    "left": {
+                      "kind": "Name",
+                      "name": "declared"
+                    },
+                    "right": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "0"
+                      }
+                    }
+                  },
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Binary",
+                      "op": "-",
+                      "left": {
+                        "kind": "Binary",
+                        "op": "+",
+                        "left": {
+                          "kind": "Call",
+                          "function": "pilot.parcel.transport",
+                          "arguments": [
+                            {
+                              "kind": "Name",
+                              "name": "weight"
+                            },
+                            {
+                              "kind": "Name",
+                              "name": "zone"
+                            }
+                          ]
+                        },
+                        "right": {
+                          "kind": "Call",
+                          "function": "pilot.parcel.insurance",
+                          "arguments": [
+                            {
+                              "kind": "Name",
+                              "name": "declared"
+                            }
+                          ]
+                        }
+                      },
+                      "right": {
+                        "kind": "Call",
+                        "function": "pilot.parcel.discount",
+                        "arguments": [
+                          {
+                            "kind": "Name",
+                            "name": "weight"
+                          },
+                          {
+                            "kind": "Name",
+                            "name": "zone"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": "90805a25b0ee1515843c4f73c4056498d7bc41bb735807ee9548a4bc6345f557"
+  },
+  {
+    "index": 2,
+    "entry": {
+      "name": "run",
+      "id": "pilot.reservation.run",
+      "parameters": [
+        {
+          "name": "seats",
+          "ty": "I64"
+        },
+        {
+          "name": "requested",
+          "ty": "I64"
+        },
+        {
+          "name": "priority",
+          "ty": "I64"
+        }
+      ],
+      "output": "I64",
+      "actions": [],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "bindings": [],
+        "value": {
+          "kind": "If",
+          "condition": {
+            "kind": "Binary",
+            "op": "<",
+            "left": {
+              "kind": "Name",
+              "name": "seats"
+            },
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "kind": "If",
+              "condition": {
+                "kind": "Binary",
+                "op": "<=",
+                "left": {
+                  "kind": "Name",
+                  "name": "requested"
+                },
+                "right": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "0"
+                  }
+                }
+              },
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "If",
+                  "condition": {
+                    "kind": "Binary",
+                    "op": "||",
+                    "left": {
+                      "kind": "Binary",
+                      "op": "<",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "0"
+                        }
+                      }
+                    },
+                    "right": {
+                      "kind": "Binary",
+                      "op": ">",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "1"
+                        }
+                      }
+                    }
+                  },
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "If",
+                      "condition": {
+                        "kind": "Binary",
+                        "op": ">",
+                        "left": {
+                          "kind": "Name",
+                          "name": "requested"
+                        },
+                        "right": {
+                          "kind": "Name",
+                          "name": "seats"
+                        }
+                      },
+                      "then_block": {
+                        "bindings": [],
+                        "value": {
+                          "kind": "Literal",
+                          "value": {
+                            "type": "I64",
+                            "value": "0"
+                          }
+                        }
+                      },
+                      "else_block": {
+                        "bindings": [
+                          {
+                            "name": "cost",
+                            "annotation": null,
+                            "value": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.units",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "requested"
+                                },
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "value": {
+                          "kind": "If",
+                          "condition": {
+                            "kind": "Binary",
+                            "op": ">=",
+                            "left": {
+                              "kind": "Name",
+                              "name": "cost"
+                            },
+                            "right": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.minimum",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            }
+                          },
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Name",
+                              "name": "cost"
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "0"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": "7167bdc4b68ff4bf7938312356c3a7ec17a8112a817f563d1ae2e9bc88b20d97"
+  },
+  {
+    "index": 3,
+    "entry": {
+      "name": "run",
+      "id": "pilot.reservation.run",
+      "parameters": [
+        {
+          "name": "seats",
+          "ty": "I64"
+        },
+        {
+          "name": "requested",
+          "ty": "I64"
+        },
+        {
+          "name": "priority",
+          "ty": "I64"
+        }
+      ],
+      "output": "I64",
+      "actions": [],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "bindings": [],
+        "value": {
+          "kind": "If",
+          "condition": {
+            "kind": "Binary",
+            "op": "<",
+            "left": {
+              "kind": "Name",
+              "name": "seats"
+            },
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "kind": "If",
+              "condition": {
+                "kind": "Binary",
+                "op": "<=",
+                "left": {
+                  "kind": "Name",
+                  "name": "requested"
+                },
+                "right": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "0"
+                  }
+                }
+              },
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "If",
+                  "condition": {
+                    "kind": "Binary",
+                    "op": "||",
+                    "left": {
+                      "kind": "Binary",
+                      "op": "<",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "0"
+                        }
+                      }
+                    },
+                    "right": {
+                      "kind": "Binary",
+                      "op": ">",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "1"
+                        }
+                      }
+                    }
+                  },
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "If",
+                      "condition": {
+                        "kind": "Binary",
+                        "op": ">",
+                        "left": {
+                          "kind": "Name",
+                          "name": "requested"
+                        },
+                        "right": {
+                          "kind": "Name",
+                          "name": "seats"
+                        }
+                      },
+                      "then_block": {
+                        "bindings": [],
+                        "value": {
+                          "kind": "Literal",
+                          "value": {
+                            "type": "I64",
+                            "value": "0"
+                          }
+                        }
+                      },
+                      "else_block": {
+                        "bindings": [],
+                        "value": {
+                          "kind": "If",
+                          "condition": {
+                            "kind": "Binary",
+                            "op": ">=",
+                            "left": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.units",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "requested"
+                                },
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            },
+                            "right": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.minimum",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            }
+                          },
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.units",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "requested"
+                                },
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "0"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": "24d674edea845dff05580abce277880636ceb52b0b96276ea25ee403684b693e"
+  },
+  {
+    "index": 8,
+    "entry": {
+      "name": "run",
+      "id": "pilot.parcel.run",
+      "parameters": [
+        {
+          "name": "weight",
+          "ty": "I64"
+        },
+        {
+          "name": "zone",
+          "ty": "I64"
+        },
+        {
+          "name": "declared",
+          "ty": "I64"
+        }
+      ],
+      "output": "I64",
+      "actions": [],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "bindings": [],
+        "value": {
+          "kind": "If",
+          "condition": {
+            "kind": "Binary",
+            "op": "<=",
+            "left": {
+              "kind": "Name",
+              "name": "weight"
+            },
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "kind": "If",
+              "condition": {
+                "kind": "Binary",
+                "op": "&&",
+                "left": {
+                  "kind": "Binary",
+                  "op": "!=",
+                  "left": {
+                    "kind": "Name",
+                    "name": "zone"
+                  },
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "1"
+                    }
+                  }
+                },
+                "right": {
+                  "kind": "Binary",
+                  "op": "!=",
+                  "left": {
+                    "kind": "Name",
+                    "name": "zone"
+                  },
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "2"
+                    }
+                  }
+                }
+              },
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "If",
+                  "condition": {
+                    "kind": "Binary",
+                    "op": "<",
+                    "left": {
+                      "kind": "Name",
+                      "name": "declared"
+                    },
+                    "right": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "0"
+                      }
+                    }
+                  },
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [
+                      {
+                        "name": "charge",
+                        "annotation": null,
+                        "value": {
+                          "kind": "If",
+                          "condition": {
+                            "kind": "Binary",
+                            "op": "==",
+                            "left": {
+                              "kind": "Name",
+                              "name": "zone"
+                            },
+                            "right": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "1"
+                              }
+                            }
+                          },
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "0"
+                              }
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Binary",
+                              "op": "*",
+                              "left": {
+                                "kind": "Call",
+                                "function": "pilot.parcel.insurance",
+                                "arguments": [
+                                  {
+                                    "kind": "Name",
+                                    "name": "declared"
+                                  }
+                                ]
+                              },
+                              "right": {
+                                "kind": "Literal",
+                                "value": {
+                                  "type": "I64",
+                                  "value": "2"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "value": {
+                      "kind": "Binary",
+                      "op": "-",
+                      "left": {
+                        "kind": "Binary",
+                        "op": "+",
+                        "left": {
+                          "kind": "Call",
+                          "function": "pilot.parcel.transport",
+                          "arguments": [
+                            {
+                              "kind": "Name",
+                              "name": "weight"
+                            },
+                            {
+                              "kind": "Name",
+                              "name": "zone"
+                            }
+                          ]
+                        },
+                        "right": {
+                          "kind": "Name",
+                          "name": "charge"
+                        }
+                      },
+                      "right": {
+                        "kind": "Call",
+                        "function": "pilot.parcel.discount",
+                        "arguments": [
+                          {
+                            "kind": "Name",
+                            "name": "weight"
+                          },
+                          {
+                            "kind": "Name",
+                            "name": "zone"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": "790e8eb4a957dce12e8d995329aece98994e1eda5e5414428b59f8c215a2f474"
+  },
+  {
+    "index": 9,
+    "entry": {
+      "name": "run",
+      "id": "pilot.parcel.run",
+      "parameters": [
+        {
+          "name": "weight",
+          "ty": "I64"
+        },
+        {
+          "name": "zone",
+          "ty": "I64"
+        },
+        {
+          "name": "declared",
+          "ty": "I64"
+        }
+      ],
+      "output": "I64",
+      "actions": [],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "bindings": [],
+        "value": {
+          "kind": "If",
+          "condition": {
+            "kind": "Binary",
+            "op": "<=",
+            "left": {
+              "kind": "Name",
+              "name": "weight"
+            },
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "kind": "If",
+              "condition": {
+                "kind": "Binary",
+                "op": "&&",
+                "left": {
+                  "kind": "Binary",
+                  "op": "!=",
+                  "left": {
+                    "kind": "Name",
+                    "name": "zone"
+                  },
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "1"
+                    }
+                  }
+                },
+                "right": {
+                  "kind": "Binary",
+                  "op": "!=",
+                  "left": {
+                    "kind": "Name",
+                    "name": "zone"
+                  },
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "2"
+                    }
+                  }
+                }
+              },
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "If",
+                  "condition": {
+                    "kind": "Binary",
+                    "op": "<",
+                    "left": {
+                      "kind": "Name",
+                      "name": "declared"
+                    },
+                    "right": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "0"
+                      }
+                    }
+                  },
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [
+                      {
+                        "name": "charge",
+                        "annotation": null,
+                        "value": {
+                          "kind": "If",
+                          "condition": {
+                            "kind": "Binary",
+                            "op": "==",
+                            "left": {
+                              "kind": "Name",
+                              "name": "zone"
+                            },
+                            "right": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "1"
+                              }
+                            }
+                          },
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "0"
+                              }
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Binary",
+                              "op": "*",
+                              "left": {
+                                "kind": "Call",
+                                "function": "pilot.parcel.insurance",
+                                "arguments": [
+                                  {
+                                    "kind": "Name",
+                                    "name": "declared"
+                                  }
+                                ]
+                              },
+                              "right": {
+                                "kind": "Literal",
+                                "value": {
+                                  "type": "I64",
+                                  "value": "2"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "value": {
+                      "kind": "Binary",
+                      "op": "-",
+                      "left": {
+                        "kind": "Binary",
+                        "op": "+",
+                        "left": {
+                          "kind": "Call",
+                          "function": "pilot.parcel.transport",
+                          "arguments": [
+                            {
+                              "kind": "Name",
+                              "name": "weight"
+                            },
+                            {
+                              "kind": "Name",
+                              "name": "zone"
+                            }
+                          ]
+                        },
+                        "right": {
+                          "kind": "Name",
+                          "name": "charge"
+                        }
+                      },
+                      "right": {
+                        "kind": "Call",
+                        "function": "pilot.parcel.discount",
+                        "arguments": [
+                          {
+                            "kind": "Name",
+                            "name": "weight"
+                          },
+                          {
+                            "kind": "Name",
+                            "name": "zone"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": "790e8eb4a957dce12e8d995329aece98994e1eda5e5414428b59f8c215a2f474"
+  },
+  {
+    "index": 10,
+    "entry": {
+      "name": "run",
+      "id": "pilot.reservation.run",
+      "parameters": [
+        {
+          "name": "seats",
+          "ty": "I64"
+        },
+        {
+          "name": "requested",
+          "ty": "I64"
+        },
+        {
+          "name": "priority",
+          "ty": "I64"
+        }
+      ],
+      "output": "I64",
+      "actions": [],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "bindings": [],
+        "value": {
+          "kind": "If",
+          "condition": {
+            "kind": "Binary",
+            "op": "<",
+            "left": {
+              "kind": "Name",
+              "name": "seats"
+            },
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "kind": "If",
+              "condition": {
+                "kind": "Binary",
+                "op": "<=",
+                "left": {
+                  "kind": "Name",
+                  "name": "requested"
+                },
+                "right": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "0"
+                  }
+                }
+              },
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "If",
+                  "condition": {
+                    "kind": "Binary",
+                    "op": "&&",
+                    "left": {
+                      "kind": "Binary",
+                      "op": "!=",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "0"
+                        }
+                      }
+                    },
+                    "right": {
+                      "kind": "Binary",
+                      "op": "!=",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "1"
+                        }
+                      }
+                    }
+                  },
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [
+                      {
+                        "name": "capacity",
+                        "annotation": null,
+                        "value": {
+                          "kind": "If",
+                          "condition": {
+                            "kind": "Binary",
+                            "op": "==",
+                            "left": {
+                              "kind": "Name",
+                              "name": "priority"
+                            },
+                            "right": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "1"
+                              }
+                            }
+                          },
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Binary",
+                              "op": "+",
+                              "left": {
+                                "kind": "Name",
+                                "name": "seats"
+                              },
+                              "right": {
+                                "kind": "Literal",
+                                "value": {
+                                  "type": "I64",
+                                  "value": "2"
+                                }
+                              }
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Name",
+                              "name": "seats"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "value": {
+                      "kind": "If",
+                      "condition": {
+                        "kind": "Binary",
+                        "op": ">",
+                        "left": {
+                          "kind": "Name",
+                          "name": "requested"
+                        },
+                        "right": {
+                          "kind": "Name",
+                          "name": "capacity"
+                        }
+                      },
+                      "then_block": {
+                        "bindings": [],
+                        "value": {
+                          "kind": "Literal",
+                          "value": {
+                            "type": "I64",
+                            "value": "0"
+                          }
+                        }
+                      },
+                      "else_block": {
+                        "bindings": [
+                          {
+                            "name": "cost",
+                            "annotation": null,
+                            "value": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.units",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "requested"
+                                },
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "value": {
+                          "kind": "If",
+                          "condition": {
+                            "kind": "Binary",
+                            "op": ">=",
+                            "left": {
+                              "kind": "Name",
+                              "name": "cost"
+                            },
+                            "right": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.minimum",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            }
+                          },
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Name",
+                              "name": "cost"
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "0"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": "c7b01f4932d0fffb8c872a2379d095ba1de252d370a9f16162666f20e28965c2"
+  },
+  {
+    "index": 11,
+    "entry": {
+      "name": "run",
+      "id": "pilot.reservation.run",
+      "parameters": [
+        {
+          "name": "seats",
+          "ty": "I64"
+        },
+        {
+          "name": "requested",
+          "ty": "I64"
+        },
+        {
+          "name": "priority",
+          "ty": "I64"
+        }
+      ],
+      "output": "I64",
+      "actions": [],
+      "requires": [],
+      "ensures": [],
+      "body": {
+        "bindings": [],
+        "value": {
+          "kind": "If",
+          "condition": {
+            "kind": "Binary",
+            "op": "<",
+            "left": {
+              "kind": "Name",
+              "name": "seats"
+            },
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "kind": "If",
+              "condition": {
+                "kind": "Binary",
+                "op": "<=",
+                "left": {
+                  "kind": "Name",
+                  "name": "requested"
+                },
+                "right": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "0"
+                  }
+                }
+              },
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "If",
+                  "condition": {
+                    "kind": "Binary",
+                    "op": "&&",
+                    "left": {
+                      "kind": "Binary",
+                      "op": "!=",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "0"
+                        }
+                      }
+                    },
+                    "right": {
+                      "kind": "Binary",
+                      "op": "!=",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "1"
+                        }
+                      }
+                    }
+                  },
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [
+                      {
+                        "name": "capacity",
+                        "annotation": null,
+                        "value": {
+                          "kind": "If",
+                          "condition": {
+                            "kind": "Binary",
+                            "op": "==",
+                            "left": {
+                              "kind": "Name",
+                              "name": "priority"
+                            },
+                            "right": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "1"
+                              }
+                            }
+                          },
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Binary",
+                              "op": "+",
+                              "left": {
+                                "kind": "Name",
+                                "name": "seats"
+                              },
+                              "right": {
+                                "kind": "Literal",
+                                "value": {
+                                  "type": "I64",
+                                  "value": "2"
+                                }
+                              }
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Name",
+                              "name": "seats"
+                            }
+                          }
+                        }
+                      }
+                    ],
+                    "value": {
+                      "kind": "If",
+                      "condition": {
+                        "kind": "Binary",
+                        "op": ">",
+                        "left": {
+                          "kind": "Name",
+                          "name": "requested"
+                        },
+                        "right": {
+                          "kind": "Name",
+                          "name": "capacity"
+                        }
+                      },
+                      "then_block": {
+                        "bindings": [],
+                        "value": {
+                          "kind": "Literal",
+                          "value": {
+                            "type": "I64",
+                            "value": "0"
+                          }
+                        }
+                      },
+                      "else_block": {
+                        "bindings": [
+                          {
+                            "name": "cost",
+                            "annotation": null,
+                            "value": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.units",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "requested"
+                                },
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            }
+                          }
+                        ],
+                        "value": {
+                          "kind": "If",
+                          "condition": {
+                            "kind": "Binary",
+                            "op": ">=",
+                            "left": {
+                              "kind": "Name",
+                              "name": "cost"
+                            },
+                            "right": {
+                              "kind": "Call",
+                              "function": "pilot.reservation.minimum",
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ]
+                            }
+                          },
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Name",
+                              "name": "cost"
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "0"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sha256": "c7b01f4932d0fffb8c872a2379d095ba1de252d370a9f16162666f20e28965c2"
+  }
+]

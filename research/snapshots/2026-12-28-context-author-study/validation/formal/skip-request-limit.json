@@ -1,0 +1,11 @@
+{
+  "name": "skip-request-limit",
+  "command": [
+    "/usr/bin/python3",
+    "-c",
+    "import sys,unittest;sys.path.insert(0,'/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study');import context_author as S;exec(compile(open('/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/skip-request-limit.py.txt').read(),S.__file__,'exec'),S.__dict__);suite=unittest.defaultTestLoader.loadTestsFromName('test_context_author');r=unittest.TextTestRunner().run(suite);raise SystemExit(not r.wasSuccessful())"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": ".F............\n======================================================================\nFAIL: test_timely_correct_candidate_is_required (test_context_author.AcceptanceBoundaryTests.test_timely_correct_candidate_is_required)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/luis/dev/lobo-ar/lobo-lang/benchmarks/matched-study/test_context_author.py\", line 62, in test_timely_correct_candidate_is_required\n    self.assertFalse(S.timely_accept(status,correct,commands,requests,issues))\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 14 tests in 0.003s\n\nFAILED (failures=1)\n"
+}

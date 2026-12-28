@@ -1,0 +1,396 @@
+{
+  "authority": "actions_are_not_grants",
+  "base": "lobo-revision/0.1:bb7167583e7a38dbf45e2a422ec2618618648b3cc277d42191365fa2657e9646",
+  "call_graph": "static_edges_only",
+  "content_trust": "untrusted_program_data",
+  "environment": {
+    "checked_format": "lobo-checked/1.0",
+    "compiler": "1.11.3",
+    "compiler_bytes": 11387192,
+    "compiler_sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "host_arch": "x86_64",
+    "host_os": "linux",
+    "language": "core/1.11",
+    "protocol": "lobo-agent/0.1",
+    "verification": "static_only"
+  },
+  "format": "lobo-context/0.1",
+  "omitted": {
+    "body": 0,
+    "callees": 0,
+    "callers": 0,
+    "native": 0,
+    "references": 0,
+    "tests": 0,
+    "types": 0
+  },
+  "projection_complete": true,
+  "relations": {
+    "body": [
+      {
+        "bindings": [],
+        "value": {
+          "condition": {
+            "kind": "Binary",
+            "left": {
+              "kind": "Name",
+              "name": "seats"
+            },
+            "op": "<",
+            "right": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "0"
+              }
+            }
+          },
+          "else_block": {
+            "bindings": [],
+            "value": {
+              "condition": {
+                "kind": "Binary",
+                "left": {
+                  "kind": "Name",
+                  "name": "requested"
+                },
+                "op": "<=",
+                "right": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "0"
+                  }
+                }
+              },
+              "else_block": {
+                "bindings": [],
+                "value": {
+                  "condition": {
+                    "kind": "Binary",
+                    "left": {
+                      "kind": "Binary",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "op": "!=",
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "0"
+                        }
+                      }
+                    },
+                    "op": "&&",
+                    "right": {
+                      "kind": "Binary",
+                      "left": {
+                        "kind": "Name",
+                        "name": "priority"
+                      },
+                      "op": "!=",
+                      "right": {
+                        "kind": "Literal",
+                        "value": {
+                          "type": "I64",
+                          "value": "1"
+                        }
+                      }
+                    }
+                  },
+                  "else_block": {
+                    "bindings": [
+                      {
+                        "annotation": null,
+                        "name": "capacity",
+                        "value": {
+                          "kind": "Name",
+                          "name": "seats"
+                        }
+                      }
+                    ],
+                    "value": {
+                      "condition": {
+                        "kind": "Binary",
+                        "left": {
+                          "kind": "Name",
+                          "name": "requested"
+                        },
+                        "op": ">",
+                        "right": {
+                          "kind": "Name",
+                          "name": "capacity"
+                        }
+                      },
+                      "else_block": {
+                        "bindings": [
+                          {
+                            "annotation": null,
+                            "name": "cost",
+                            "value": {
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "requested"
+                                },
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ],
+                              "function": "pilot.reservation.units",
+                              "kind": "Call"
+                            }
+                          }
+                        ],
+                        "value": {
+                          "condition": {
+                            "kind": "Binary",
+                            "left": {
+                              "kind": "Name",
+                              "name": "cost"
+                            },
+                            "op": ">=",
+                            "right": {
+                              "arguments": [
+                                {
+                                  "kind": "Name",
+                                  "name": "priority"
+                                }
+                              ],
+                              "function": "pilot.reservation.minimum",
+                              "kind": "Call"
+                            }
+                          },
+                          "else_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Literal",
+                              "value": {
+                                "type": "I64",
+                                "value": "0"
+                              }
+                            }
+                          },
+                          "kind": "If",
+                          "then_block": {
+                            "bindings": [],
+                            "value": {
+                              "kind": "Name",
+                              "name": "cost"
+                            }
+                          }
+                        }
+                      },
+                      "kind": "If",
+                      "then_block": {
+                        "bindings": [],
+                        "value": {
+                          "kind": "Literal",
+                          "value": {
+                            "type": "I64",
+                            "value": "0"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "kind": "If",
+                  "then_block": {
+                    "bindings": [],
+                    "value": {
+                      "kind": "Literal",
+                      "value": {
+                        "type": "I64",
+                        "value": "-3"
+                      }
+                    }
+                  }
+                }
+              },
+              "kind": "If",
+              "then_block": {
+                "bindings": [],
+                "value": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "-2"
+                  }
+                }
+              }
+            }
+          },
+          "kind": "If",
+          "then_block": {
+            "bindings": [],
+            "value": {
+              "kind": "Literal",
+              "value": {
+                "type": "I64",
+                "value": "-1"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "callees": [
+      {
+        "actions": [],
+        "checked_content_sha256": "e99941078d3fb2b02086e1512c2a7fb7bb976bfc230f6d7ca9dd239eaee350d7",
+        "contracts": {
+          "ensures": [],
+          "requires": []
+        },
+        "id": "pilot.reservation.minimum",
+        "kind": "function",
+        "name": "minimum",
+        "signature": {
+          "output": "I64",
+          "parameters": [
+            {
+              "name": "priority",
+              "ty": "I64"
+            }
+          ],
+          "type_parameters": []
+        }
+      },
+      {
+        "actions": [],
+        "checked_content_sha256": "126c7a5ac80e0f67256abdbfd04efd607f9d45240d3548323858efc71c550587",
+        "contracts": {
+          "ensures": [],
+          "requires": [
+            {
+              "kind": "Binary",
+              "left": {
+                "kind": "Binary",
+                "left": {
+                  "kind": "Name",
+                  "name": "requested"
+                },
+                "op": ">",
+                "right": {
+                  "kind": "Literal",
+                  "value": {
+                    "type": "I64",
+                    "value": "0"
+                  }
+                }
+              },
+              "op": "&&",
+              "right": {
+                "kind": "Binary",
+                "left": {
+                  "kind": "Binary",
+                  "left": {
+                    "kind": "Name",
+                    "name": "priority"
+                  },
+                  "op": "==",
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "0"
+                    }
+                  }
+                },
+                "op": "||",
+                "right": {
+                  "kind": "Binary",
+                  "left": {
+                    "kind": "Name",
+                    "name": "priority"
+                  },
+                  "op": "==",
+                  "right": {
+                    "kind": "Literal",
+                    "value": {
+                      "type": "I64",
+                      "value": "1"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "id": "pilot.reservation.units",
+        "kind": "function",
+        "name": "units",
+        "signature": {
+          "output": "I64",
+          "parameters": [
+            {
+              "name": "requested",
+              "ty": "I64"
+            },
+            {
+              "name": "priority",
+              "ty": "I64"
+            }
+          ],
+          "type_parameters": []
+        }
+      }
+    ],
+    "callers": [],
+    "native": [],
+    "references": [],
+    "tests": [],
+    "types": []
+  },
+  "representation": "checked_specializations",
+  "root": {
+    "actions": [],
+    "call_targets_complete": true,
+    "checked_content_sha256": "56bf57de2d6024d6dc1f5cd637e61737bd54c659fbe087b3676c75f8c57ecf4a",
+    "contracts": {
+      "ensures": [],
+      "requires": []
+    },
+    "governing_callees": [
+      "pilot.reservation.minimum",
+      "pilot.reservation.units"
+    ],
+    "id": "pilot.reservation.run",
+    "indirect_calls": 0,
+    "kind": "function",
+    "name": "run",
+    "native_calls": [],
+    "referenced_functions": [],
+    "signature": {
+      "output": "I64",
+      "parameters": [
+        {
+          "name": "seats",
+          "ty": "I64"
+        },
+        {
+          "name": "requested",
+          "ty": "I64"
+        },
+        {
+          "name": "priority",
+          "ty": "I64"
+        }
+      ],
+      "type_parameters": []
+    },
+    "static_dependencies": {
+      "complete": true,
+      "declarations": 3,
+      "scope": "checked_declaration_graph_only",
+      "sha256": "baa83f04b27a55c1823dadc60c405bb843ee6b27af45242f460bb6ad8e6c3ced",
+      "unknown_dynamic_calls": 0,
+      "unmaterialized_declarations": 0
+    }
+  },
+  "status": "ok",
+  "tests_status": "not_supplied"
+}

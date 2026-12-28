@@ -1,0 +1,10 @@
+{
+  "name": "broken-control",
+  "command": [
+    "/home/luis/.cache/lobo-workflow-verification/lean-4.19.0-linux/bin/lean",
+    "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-control.lean"
+  ],
+  "exit_code": 1,
+  "stdout": "/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-control.lean:16:20: warning: unused variable `tools`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\n/home/luis/dev/lobo-ar/lobo-lang/target/context-author-study-evidence/formal-smro5pgn/broken-control.lean:18:64: error: tactic 'rfl' failed, the left-hand side\n  contextAllowed false\nis not definitionally equal to the right-hand side\n  false\n\u22a2 contextAllowed false = false\n'Study.timeout_rejected' depends on axioms: [propext]\n'Study.request_limit' depends on axioms: [propext]\n'Study.positive' does not depend on any axioms\n'Study.control_no_context' depends on axioms: [sorryAx]\n",
+  "stderr": ""
+}

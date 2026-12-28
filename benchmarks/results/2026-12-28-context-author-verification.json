@@ -1,0 +1,95 @@
+{
+  "format": "lobo-context-author-study-verification/0.1",
+  "date": "2026-12-28",
+  "status": "pass",
+  "registration_commit": "ddcb056",
+  "protected_files": 264,
+  "protected_hashes_unchanged": true,
+  "prior_entry_objects": 51,
+  "prior_pins": 199,
+  "compiler_sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+  "frozen_baseline_sha256": "8d9f84530b8d34a6a72597d25befc249a604430a6569656b4184721e1e444d9d",
+  "registered_driver_unchanged": true,
+  "registration_unchanged": true,
+  "harness_tests": 109,
+  "research_tests": 15,
+  "calibration_references": 4,
+  "calibration_defects": 4,
+  "conformance": {
+    "logs": "target/context-author-study-evidence/formal-smro5pgn",
+    "model_defects": 2,
+    "models": 1,
+    "proof_defects": 2,
+    "proof_modules": 1,
+    "python_policy_defects": 3,
+    "spec_challenge": true
+  },
+  "native_artifacts": [
+    {
+      "index": 0,
+      "bytes": 18760,
+      "sha256": "cd187ce359721828a1d02b4459d5af3b3c82c5ec06124204d72f0fcb68816b9d"
+    },
+    {
+      "index": 1,
+      "bytes": 18760,
+      "sha256": "cd187ce359721828a1d02b4459d5af3b3c82c5ec06124204d72f0fcb68816b9d"
+    },
+    {
+      "index": 2,
+      "bytes": 18760,
+      "sha256": "2c749277381648acdafc1d59620b9d24bea972da8900d439a4c794501318feaf"
+    },
+    {
+      "index": 3,
+      "bytes": 18760,
+      "sha256": "715c23f26af4c78e2e551e180978408c168c19ee298058601293a8e49b3645e3"
+    },
+    {
+      "index": 8,
+      "bytes": 18760,
+      "sha256": "5bb8204311dcdd50ea63f7cb32e8601ab49acd3f2024a128fbd598b03f0210d8"
+    },
+    {
+      "index": 9,
+      "bytes": 18760,
+      "sha256": "5bb8204311dcdd50ea63f7cb32e8601ab49acd3f2024a128fbd598b03f0210d8"
+    },
+    {
+      "index": 10,
+      "bytes": 18760,
+      "sha256": "cb6c01a59b37928498d88ba1e71141f34cb6cc42184a07d570787590988b74dd"
+    },
+    {
+      "index": 11,
+      "bytes": 18760,
+      "sha256": "cb6c01a59b37928498d88ba1e71141f34cb6cc42184a07d570787590988b74dd"
+    }
+  ],
+  "archive": {
+    "path": "benchmarks/private-evidence/context-author-20261228/raw-evidence.tar.gz",
+    "sha256": "930f8342fb21f7828f88bbad72e08d4f57dd222757f08b4c43177ffd5edb09bb",
+    "bytes": 3949827,
+    "files": 1053,
+    "member_hashes_verified": true,
+    "local_only": true,
+    "backup": false
+  },
+  "limits": [
+    "Unsigned local evidence",
+    "Bounded/abstract formal checks; no process/OS refinement proof",
+    "334compiler/182editor results reused, not rerun; product sources/binary unchanged",
+    "No retries/replacements/additional model calls; raw events retained locally; public event projection contains only command/usage events and withholds incidental global-skill output"
+  ],
+  "postrun_audits": {
+    "checked_entry_type_audits": 8,
+    "global_skill_isolation_achieved": false,
+    "successful_external_skill_reads_by_attempt": [
+      0,
+      7,
+      8,
+      9
+    ],
+    "scope": "Primary automated scores unchanged; incidental skill exposure disclosed, exact raw events retained locally; no causal command-only efficiency claim"
+  }
+}
