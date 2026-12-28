@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "lobo.context_author_study",
+  "matrix": "benchmarks/context-author-verification/matrix.json",
+  "rules": [
+    "STUDY"
+  ],
+  "assumptions": [
+    "Trusted local host/controller, cooperative scoped agents; finite admission policy not OS/process/timing refinement",
+    "Native Python oracle/reference calibration performed separately; no model outcomes may tune frozen tasks",
+    "All compiler-backed requests share six submissions; wall120s and16 shell items remain equal"
+  ],
+  "inputs": [
+    "benchmarks/matched-study/context_author.py",
+    "benchmarks/matched-study/test_context_author.py",
+    "benchmarks/matched-study/development.py",
+    "benchmarks/matched-study/luna.py",
+    "benchmarks/matched-study/study.py",
+    "benchmarks/results/2026-11-23-matched-study-registration-amendment-1.json",
+    "verification/agent-workflow/toolchain.json",
+    "benchmarks/context-author-verification/Study.lean",
+    "benchmarks/context-author-verification/Study.tla",
+    "benchmarks/context-author-verification/adapt.py",
+    "benchmarks/context-author-verification/cases.csv",
+    "benchmarks/context-author-verification/check.py",
+    "benchmarks/context-author-verification/engine.py",
+    "benchmarks/context-author-verification/matrix.json",
+    "benchmarks/context-author-verification/process_smoke.py",
+    "benchmarks/context-author-verification/README.md"
+  ],
+  "engines": {
+    "policy": {
+      "command": [
+        "python3",
+        "benchmarks/context-author-verification/engine.py"
+      ],
+      "checks": [
+        "policy_models",
+        "policy_proofs",
+        "fault_controls"
+      ],
+      "scope": "Finite and abstract study-admission policy with actual Python unit mutants; no language/product change",
+      "detail_checks": {
+        "models": {
+          "path": [
+            "models"
+          ],
+          "equals": 1
+        },
+        "model_defects": {
+          "path": [
+            "model_defects"
+          ],
+          "equals": 2
+        },
+        "proof_modules": {
+          "path": [
+            "proof_modules"
+          ],
+          "equals": 1
+        },
+        "proof_defects": {
+          "path": [
+            "proof_defects"
+          ],
+          "equals": 2
+        },
+        "python_policy_defects": {
+          "path": [
+            "python_policy_defects"
+          ],
+          "equals": 3
+        },
+        "spec_challenge": {
+          "path": [
+            "spec_challenge"
+          ],
+          "equals": true
+        }
+      }
+    }
+  },
+  "adapters": [
+    "model",
+    "cli"
+  ]
+}

@@ -1,0 +1,11 @@
+id,rule,arm,phase,op,complete,correct,preserved,commands,requests,permitted,accepted
+positive,STUDY,tools,construction,author,true,true,true,16,6,true,true
+control-context,STUDY,control,construction,context,true,true,true,1,1,false,true
+comp-author,STUDY,tools,comprehension,author,true,true,true,1,1,false,true
+comp-context,STUDY,tools,comprehension,context,true,true,true,1,1,true,true
+timeout,STUDY,tools,change,author,false,true,true,1,1,true,false
+requests,STUDY,control,construction,sync,true,true,true,1,7,true,false
+commands,STUDY,control,change,check,true,true,true,17,1,true,false
+wrong,STUDY,tools,construction,check,true,false,true,1,1,true,false
+identity,STUDY,tools,change,author,true,true,false,1,1,true,false
+unknown,STUDY,tools,construction,other,true,true,true,0,0,false,true

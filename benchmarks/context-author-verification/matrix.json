@@ -1,0 +1,38 @@
+{
+  "cwd": "matrix",
+  "cases": "cases.csv",
+  "sequence": [
+    "positive",
+    "control-context",
+    "comp-author",
+    "comp-context",
+    "timeout",
+    "requests",
+    "commands",
+    "wrong",
+    "identity",
+    "unknown"
+  ],
+  "outputs": [
+    "permitted",
+    "accepted"
+  ],
+  "rules": {
+    "STUDY": {
+      "model": "Independent admission/tool policy",
+      "cli": "context_author.py actual permission and timely_accept functions"
+    }
+  },
+  "adapters": {
+    "model": [
+      "python3",
+      "adapt.py",
+      "oracle"
+    ],
+    "cli": [
+      "python3",
+      "adapt.py",
+      "actual"
+    ]
+  }
+}

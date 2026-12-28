@@ -1,0 +1,42 @@
+{
+  "cases": 10,
+  "contracts": [
+    {
+      "action": "verify",
+      "assumptions": [
+        "Trusted local host/controller, cooperative scoped agents; finite admission policy not OS/process/timing refinement",
+        "Native Python oracle/reference calibration performed separately; no model outcomes may tune frozen tasks",
+        "All compiler-backed requests share six submissions; wall120s and16 shell items remain equal"
+      ],
+      "cases": 10,
+      "checks": {
+        "policy": [
+          "policy_models",
+          "policy_proofs",
+          "fault_controls"
+        ]
+      },
+      "detail_checks": {
+        "policy": [
+          "model_defects",
+          "models",
+          "proof_defects",
+          "proof_modules",
+          "python_policy_defects",
+          "spec_challenge"
+        ]
+      },
+      "id": "lobo.context_author_study",
+      "requested_requirements": {
+        "require_detail": [],
+        "strict_details": true
+      },
+      "requirements": {
+        "require_detail": [],
+        "strict_details": true
+      }
+    }
+  ],
+  "head": null,
+  "scope": "Unsigned evidence with matching local hashes. No checks rerun. Engine details outside contract and CLI checks are opaque."
+}
