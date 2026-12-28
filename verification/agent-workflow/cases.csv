@@ -1,0 +1,9 @@
+id,rule,operation,stale,occupied,valid,protected,budget,outcome,originals,identities,output
+context,CTX,context,false,false,true,false,8192,context,preserved,preserved,absent
+stale-context,CTX,context,true,false,true,false,8192,base_conflict,preserved,preserved,absent
+bounded-context,CTX,context,false,false,true,false,512,incomplete,preserved,preserved,absent
+valid-draft,AUTHOR,author,false,false,true,false,8192,checked_draft,preserved,preserved,created
+invalid-draft,AUTHOR,author,false,false,false,false,8192,invalid_draft,preserved,preserved,created
+stale-draft,AUTHOR,author,true,false,true,false,8192,base_conflict,preserved,preserved,absent
+occupied,AUTHOR,author,false,true,true,false,8192,output_exists,preserved,preserved,untouched
+protected-slot,AUTHOR,author,false,false,true,true,8192,output_overlap,preserved,preserved,absent

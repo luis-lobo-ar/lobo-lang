@@ -1,0 +1,30 @@
+{
+  "removed": [
+    {
+      "path": "/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build",
+      "estimated_logical_bytes": 583464912
+    },
+    {
+      "path": "/home/luis/.cache/lobo-workflow-verification/lean-4.19.0-linux.tar.zst",
+      "estimated_logical_bytes": 343842845
+    },
+    {
+      "path": "/home/luis/.cache/lobo-workflow-verification/slow-download.partial",
+      "estimated_logical_bytes": 7340032
+    }
+  ],
+  "free_bytes_before": 64186191872,
+  "free_bytes_after": 64993964032,
+  "observed_free_change": 807772160,
+  "attribution": "Shared filesystem; observed free-space change may include other activity",
+  "retained": [
+    {
+      "path": "/home/luis/.cache/lobo-workflow-verification/lean-4.19.0-linux",
+      "reason": "Pinned installed Lean SDK remains necessary for the reproducible formal gate"
+    },
+    {
+      "path": "target/agent-workflow-evidence",
+      "reason": "Required raw failures/counterexamples/results; archived before final delivery"
+    }
+  ]
+}

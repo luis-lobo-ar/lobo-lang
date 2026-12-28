@@ -1850,6 +1850,45 @@
         "Implementation, compiler refinement/Lean proof, leak-freedom, sandboxing or native security guarantees for proposed constructs",
         "A complete semantic-store/provider/property workflow comparison, or authorization for more trials/feature or skill changes"
       ]
+    },
+    {
+      "id": "local-051",
+      "date": "2026-12-28",
+      "title": "Semantic context queries and combined draft edit/sync/check implementation",
+      "evidence_kind": "Engineering implementation, finite TLA+ models, abstract Lean policy proofs, independent CLI scenarios and compiled mutation controls",
+      "status": "Implemented compiler/extension1.11.3; Core1.11 unchanged; no new agent trial",
+      "files": [
+        {
+          "path": "research/agent-workflow-2026-12-28.md",
+          "sha256": "ba10c5dbc06c38d1f38d4f63867e22c194c1eacddad7a7838b8528310ea3a854"
+        },
+        {
+          "path": "benchmarks/results/2026-12-28-agent-workflow-verification.json",
+          "sha256": "7961ab8f2ad3715be7f7628ba206862600217a06a859d94ac50b71779050dfb3"
+        },
+        {
+          "path": "research/snapshots/2026-12-28-agent-workflow/evidence-manifest.json",
+          "sha256": "a6bcade70b7de236c2bfcd5ff97cd12f3a63ef0a68b1ffacf299f8f880bc4662"
+        },
+        {
+          "path": "agent-workflow.contract.json",
+          "sha256": "cf752b724ae21d8d698d643cbffb61b3bae5c42c109d3465934fb81bb2e63723"
+        }
+      ],
+      "supports": [
+        "Revision/executable-bound bounded checked context with stable IDs, explicit omissions and unknowns",
+        "New-directory draft authoring preserves original inputs and IDs, rejects stale/occupied/protected outputs and retains invalid candidates",
+        "334 fresh compiler tests including22 CLI,182 editor tests/package,93 harness and15 research tests",
+        "Eight independent scenarios, two finite policy models, nine model faults, one Lean module/three broken-rule controls and four compiled Rust faults",
+        "Native C/LLVM demonstration returns43 and matches frozen1.11.2 checked artifact exactly",
+        "All50 earlier entry objects/195pins preserved; old400 protected input hashes verified at task-start Git revision; verified local-only raw archive retained"
+      ],
+      "does_not_establish": [
+        "Improved LLM construction/comprehension/change success or token efficiency; no participant model was invoked",
+        "Mechanical refinement proof of filesystem/Rust/compiler behavior, adversarial sandboxing or crash durability",
+        "Runtime grants, executed-test evidence, safe execution-evidence reuse or general program correctness",
+        "An in-place apply command, persistent semantic store, complete generic-template source browser or authorization for further feature/trial expansion"
+      ]
     }
   ],
   "backend_recommendation": {

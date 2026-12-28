@@ -1,5 +1,14 @@
 # Local evidence for the Lobo paper
 
+## Semantic context and draft authoring implementation
+
+Paper local-051 adds [implementation evidence](agent-workflow-2026-12-28.md) and
+[fresh engineering checks](../benchmarks/results/2026-12-28-agent-workflow-verification.json).
+These tools implement selected proposals after the frozen matched pilot; no new agent benefit is measured.
+The earlier50 entry objects/195pins stay intact. Native checked-artifact equivalence to frozen1.11.2,
+full compiler/editor checks, finite policy models, Lean proofs, independent CLI scenarios and deliberate
+fault controls have distinct scopes. The verification sources state their assumptions and limits.
+
 ## Grammar-first development skill revision
 
 Paper local-046 adds [the revised skill comparison](skill-revision-study-2026-11-26.md),

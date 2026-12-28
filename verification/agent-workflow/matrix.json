@@ -1,0 +1,40 @@
+{
+  "cwd": "matrix",
+  "cases": "cases.csv",
+  "sequence": [
+    "context",
+    "stale-context",
+    "bounded-context",
+    "valid-draft",
+    "invalid-draft",
+    "stale-draft",
+    "occupied",
+    "protected-slot"
+  ],
+  "outputs": [
+    "outcome",
+    "originals",
+    "identities",
+    "output"
+  ],
+  "rules": {
+    "CTX": {
+      "model": "decision0076 and Policy.lean abstract guard",
+      "cli": "src/agent_workflow.rs actual execute entrypoint"
+    },
+    "AUTHOR": {
+      "model": "decision0076 and Policy.lean abstract guard",
+      "cli": "src/agent_workflow.rs actual execute entrypoint"
+    }
+  },
+  "adapters": {
+    "model": [
+      "python3",
+      "oracle.py"
+    ],
+    "cli": [
+      "python3",
+      "cli_adapter.py"
+    ]
+  }
+}

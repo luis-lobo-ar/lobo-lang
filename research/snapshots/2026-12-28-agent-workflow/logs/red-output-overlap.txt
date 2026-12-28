@@ -1,0 +1,22 @@
+   Compiling lobo-lang v1.11.3 (/home/luis/dev/lobo-ar/lobo-lang)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running tests/agent_workflow.rs (target/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)
+
+running 1 test
+test output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot ... FAILED
+
+failures:
+
+---- output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot stdout ----
+
+thread 'output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot' (420284) panicked at tests/agent_workflow.rs:686:9:
+reserved input metadata path must not become an output directory: {"base":"lobo-revision/0.1:c924c962bbf7f585a43a0e970d657254d57b86ce25e3799d45c9033ba3e23238","checked":true,"diagnostic":null,"diff":{"after":"/tmp/lobo-workflow-420283-1798422342911960274/helper.lobo.ids.json/root/app.lobo","after_sha256":"a2e42f0afa993457119e7d6ae47bc9139b5f63736d8f18685f6440b57eebf8b7","before":"/tmp/lobo-workflow-420283-1798422342911960274/helper.lobo.ids.json/original/app.lobo","before_sha256":"b40cca96a6161a82a12f8ea348cc9979fa314f4565912be432d390696082de02"},"draft":"/tmp/lobo-workflow-420283-1798422342911960274/helper.lobo.ids.json","environment":{"checked_format":"lobo-checked/1.0","compiler":"1.11.3","compiler_bytes":46532952,"compiler_sha256":"5ae287ed262bc290c052c0faeb504f59bc0a35521c52e6c4130fb79b9b93c082","host_arch":"x86_64","host_os":"linux","language":"core/1.11","protocol":"lobo-agent/0.1","verification":"static_only"},"execution_evidence":null,"format":"lobo-author/0.1","originals_modified":false,"receipt":"/tmp/lobo-workflow-420283-1798422342911960274/helper.lobo.ids.json/receipt.json","requested_base":"lobo-revision/0.1:1ab3393881921bf8a689e1deb18fe8a4faf890280f90678c4ed7ddd5a997e7b0","root":"/tmp/lobo-workflow-420283-1798422342911960274/helper.lobo.ids.json/root/app.lobo","sources":["/tmp/lobo-workflow-420283-1798422342911960274/helper.lobo.ids.json/sources/1/helper.lobo"],"status":"ok","tests":null}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 20 filtered out; finished in 2.07s
+
+error: test failed, to rerun pass `--test agent_workflow`

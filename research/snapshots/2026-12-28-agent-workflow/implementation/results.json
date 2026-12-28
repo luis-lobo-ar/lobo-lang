@@ -1,0 +1,98 @@
+{
+  "results": [
+    {
+      "kind": "baseline",
+      "test": null,
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--test",
+        "agent_workflow",
+        "--",
+        "--test-threads=2"
+      ],
+      "ok": true,
+      "exit_code": 0,
+      "stdout": "\nrunning 22 tests\ntest an_inline_id_retarget_is_not_accepted_as_a_valid_edit ... ok\ntest a_failed_draft_can_be_repaired_using_its_own_revision ... ok\ntest author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids ... ok\ntest author_explicit_rename_keeps_id_while_implicit_rename_fails ... ok\ntest author_requires_a_current_base_and_never_overwrites_an_existing_draft ... ok\ntest checked_record_types_contract_calls_and_inverse_callers_are_visible ... ok\ntest competing_authors_have_one_winner_and_preserve_the_completed_receipt ... ok\ntest context_binds_the_running_compiler_and_bounds_diagnostics_too ... ok\ntest context_budget_reports_omissions_and_keeps_required_root_facts ... ok\ntest context_resolves_checked_relationships_contracts_and_ids_without_writes ... ok\ntest context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged ... ok\ntest context_revision_includes_exact_identity_bytes_and_is_portable_between_locations ... ok\ntest declaration_and_dependency_digests_distinguish_implementation_from_unrelated_changes ... ok\ntest declared_test_links_are_revision_bound_and_never_claim_execution ... ok\ntest failed_author_retains_the_draft_diagnostic_and_original_identity_bindings ... ok\ntest module_inventory_names_the_entrypoints_and_source_binding_lookup_is_pure ... ok\ntest function_references_are_not_misreported_as_direct_calls_and_dynamic_targets_stay_unknown ... ok\ntest native_actions_and_operations_are_described_without_execution ... ok\ntest new_managed_source_can_be_initialized_by_author_and_frozen_sources_stay_read_only ... ok\ntest request_shape_is_strict_and_invalid_patches_leave_no_output ... ok\ntest output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot ... ok\ntest symlink_inputs_and_outputs_are_rejected_without_touching_the_target ... ok\n\ntest result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.59s\n\n",
+      "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.12s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\n"
+    },
+    {
+      "kind": "ignore-base",
+      "test": "context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--test",
+        "agent_workflow",
+        "context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged",
+        "--",
+        "--test-threads=2",
+        "--exact"
+      ],
+      "ok": true,
+      "exit_code": 101,
+      "stdout": "\nrunning 1 test\ntest context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged ... FAILED\n\nfailures:\n\n---- context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged stdout ----\n\nthread 'context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged' (473256) panicked at tests/agent_workflow.rs:90:5:\nassertion failed: !ok\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.17s\n\n",
+      "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\nwarning: method `guard` is never used\n   --> src/agent_workflow.rs:168:8\n    |\n102 | impl Snapshot {\n    | ------------- method in this implementation\n...\n168 |     fn guard(&self, expected: Option<&str>) -> Result<()> {\n    |        ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `lobo-lang` (bin \"lobo\") generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\nerror: test failed, to rerun pass `--test agent_workflow`\n"
+    },
+    {
+      "kind": "false-checked",
+      "test": "failed_author_retains_the_draft_diagnostic_and_original_identity_bindings",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--test",
+        "agent_workflow",
+        "failed_author_retains_the_draft_diagnostic_and_original_identity_bindings",
+        "--",
+        "--test-threads=2",
+        "--exact"
+      ],
+      "ok": true,
+      "exit_code": 101,
+      "stdout": "\nrunning 1 test\ntest failed_author_retains_the_draft_diagnostic_and_original_identity_bindings ... FAILED\n\nfailures:\n\n---- failed_author_retains_the_draft_diagnostic_and_original_identity_bindings stdout ----\n\nthread 'failed_author_retains_the_draft_diagnostic_and_original_identity_bindings' (473506) panicked at tests/agent_workflow.rs:188:5:\nassertion `left == right` failed\n  left: Bool(true)\n right: false\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    failed_author_retains_the_draft_diagnostic_and_original_identity_bindings\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.39s\n\n",
+      "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.47s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\nerror: test failed, to rerun pass `--test agent_workflow`\n"
+    },
+    {
+      "kind": "overlap-original-namespace",
+      "test": "output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--test",
+        "agent_workflow",
+        "output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot",
+        "--",
+        "--test-threads=2",
+        "--exact"
+      ],
+      "ok": true,
+      "exit_code": 101,
+      "stdout": "\nrunning 1 test\ntest output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot ... FAILED\n\nfailures:\n\n---- output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot stdout ----\n\nthread 'output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot' (473839) panicked at tests/agent_workflow.rs:687:9:\nreserved input metadata path must not become an output directory: {\"base\":\"lobo-revision/0.1:3ae9145f96d94b99b57653f0661946598267bd72fe413f2badc219d7ea1c13ec\",\"checked\":true,\"diagnostic\":null,\"diff\":{\"after\":\"/tmp/lobo-workflow-473838-1798423017819592916/helper.lobo.ids.json/root/app.lobo\",\"after_sha256\":\"a2e42f0afa993457119e7d6ae47bc9139b5f63736d8f18685f6440b57eebf8b7\",\"before\":\"/tmp/lobo-workflow-473838-1798423017819592916/helper.lobo.ids.json/original/app.lobo\",\"before_sha256\":\"b40cca96a6161a82a12f8ea348cc9979fa314f4565912be432d390696082de02\"},\"draft\":\"/tmp/lobo-workflow-473838-1798423017819592916/helper.lobo.ids.json\",\"environment\":{\"checked_format\":\"lobo-checked/1.0\",\"compiler\":\"1.11.3\",\"compiler_bytes\":46624400,\"compiler_sha256\":\"6dfea39f43fbab299c3775cc1a6bf5edec4f8d8fc5e3f0ea8d9278d7e05efa27\",\"host_arch\":\"x86_64\",\"host_os\":\"linux\",\"language\":\"core/1.11\",\"protocol\":\"lobo-agent/0.1\",\"verification\":\"static_only\"},\"execution_evidence\":null,\"format\":\"lobo-author/0.1\",\"originals_modified\":false,\"receipt\":\"/tmp/lobo-workflow-473838-1798423017819592916/helper.lobo.ids.json/receipt.json\",\"requested_base\":\"lobo-revision/0.1:595a1ec864170538c6de90fa0f11a3156822812cc8cad73950139132143f85ae\",\"root\":\"/tmp/lobo-workflow-473838-1798423017819592916/helper.lobo.ids.json/root/app.lobo\",\"sources\":[\"/tmp/lobo-workflow-473838-1798423017819592916/helper.lobo.ids.json/sources/1/helper.lobo\"],\"status\":\"ok\",\"tests\":null}\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.22s\n\n",
+      "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\nerror: test failed, to rerun pass `--test agent_workflow`\n"
+    },
+    {
+      "kind": "write-original",
+      "test": "author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids",
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "--test",
+        "agent_workflow",
+        "author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids",
+        "--",
+        "--test-threads=2",
+        "--exact"
+      ],
+      "ok": true,
+      "exit_code": 101,
+      "stdout": "\nrunning 1 test\ntest author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids ... FAILED\n\nfailures:\n\n---- author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids stdout ----\n\nthread 'author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids' (474165) panicked at tests/agent_workflow.rs:162:5:\nassertion `left == right` failed\n  left: [109, 111, 100, 117, 108, 101, 32, 97, 112, 112, 59, 32, 117, 115, 101, 32, 104, 101, 108, 112, 101, 114, 32, 123, 100, 111, 117, 98, 108, 101, 100, 125, 59, 32, 102, 110, 32, 109, 97, 105, 110, 40, 110, 58, 73, 54, 52, 41, 45, 62, 73, 54, 52, 32, 123, 97, 110, 115, 119, 101, 114, 40, 110, 41, 125, 32, 102, 110, 32, 97, 110, 115, 119, 101, 114, 40, 110, 58, 73, 54, 52, 41, 45, 62, 73, 54, 52, 32, 123, 100, 111, 117, 98, 108, 101, 100, 40, 110, 41, 43, 49, 125, 10]\n right: [109, 111, 100, 117, 108, 101, 32, 97, 112, 112, 59, 32, 117, 115, 101, 32, 104, 101, 108, 112, 101, 114, 32, 123, 32, 100, 111, 117, 98, 108, 101, 100, 32, 125, 59, 10, 102, 110, 32, 109, 97, 105, 110, 40, 110, 58, 73, 54, 52, 41, 45, 62, 73, 54, 52, 32, 114, 101, 113, 117, 105, 114, 101, 115, 32, 123, 110, 62, 61, 48, 125, 32, 101, 110, 115, 117, 114, 101, 115, 32, 123, 114, 101, 115, 117, 108, 116, 62, 61, 48, 125, 32, 123, 100, 111, 117, 98, 108, 101, 100, 40, 110, 41, 125, 10]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.22s\n\n",
+      "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\nerror: test failed, to rerun pass `--test agent_workflow`\n"
+    }
+  ],
+  "scope": "Actual CLI tests; four compiled faults killed; synthetic temp sources only; no live/frozen source changes."
+}

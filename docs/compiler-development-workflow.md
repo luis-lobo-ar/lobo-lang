@@ -193,3 +193,12 @@ Record the difference between an injected provider test, real OS execution and a
 Compiler/extension 1.11.2 add typed permission library sets on Core 1.11. Include libraries/native/permissions.lobo
 with the OS wrapper or HTTP transport. Use named permission helpers in maintained consumers; raw masks remain
 at the explicit ABI adapter and regression boundary. Both HTTP workspace files include the new dependency.
+
+## Compiler1.11.3 agent tooling
+
+Core1.11 and code generation stay unchanged. See [semantic context/draft authoring](agent-workflow.md)
+for explicit source revisions, mandatory context facts, new-directory edit/sync/check and receipt semantics.
+Use [the tooling verification gate](../verification/agent-workflow/README.md) for covered CLI/identity changes.
+It complements the normal compiler/editor suite; it does not replace native program tests or frozen-baseline
+preservation. Historical tested skills/reference packets remain unchanged; an additive tooling reference
+is available under the maintained programming skill's references directory.

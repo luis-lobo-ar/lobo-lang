@@ -1,0 +1,7 @@
+module demo;
+use math { double };
+
+fn main(n:I64)->I64
+requires {n>=0 && n<=1000000}
+ensures {result==n+n}
+{ double(n) }

@@ -1,0 +1,45 @@
+{
+  "cases": 8,
+  "contracts": [
+    {
+      "action": "verify",
+      "assumptions": [
+        "Trusted local filesystem and standard OS atomic directory creation; no hostile same-user modification or multi-file crash-durability claim",
+        "The existing compiler and identity author enforce language validity/ID allocation; queries are checked-specialization/static facts, not execution or proof of program requirements",
+        "Exact running executable and captured source/identity/test-link bytes define base; relocations within the same toolchain preserve filename slots",
+        "Only synthetic temp projects are exercised; original user files are never author output targets"
+      ],
+      "cases": 8,
+      "checks": {
+        "policy": [
+          "bounded_models",
+          "policy_proofs",
+          "negative_controls",
+          "spec_challenge",
+          "implementation_controls"
+        ]
+      },
+      "detail_checks": {
+        "policy": [
+          "implementation_defects",
+          "model_defects",
+          "models",
+          "proof_defects",
+          "proofs",
+          "spec_challenge"
+        ]
+      },
+      "id": "lobo.agent_workflow",
+      "requested_requirements": {
+        "require_detail": [],
+        "strict_details": true
+      },
+      "requirements": {
+        "require_detail": [],
+        "strict_details": true
+      }
+    }
+  ],
+  "head": null,
+  "scope": "Unsigned evidence with matching local hashes. No checks rerun. Engine details outside contract and CLI checks are opaque."
+}

@@ -1,0 +1,47 @@
+{
+  "status": "pass",
+  "base": "lobo-revision/0.1:3eb69d33d199399cddc83d452ca8fdff31831aacc4bf858c95fa34b1deceeb9a",
+  "draft": {
+    "base": "lobo-revision/0.1:aa5261c3c8efd8703e3ad273de2c13e8588c7ca63286e17d4630f6a8a733dc22",
+    "checked": true,
+    "diagnostic": null,
+    "diff": {
+      "after": "/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-evidence/native-demo-final/draft/root/app.lobo",
+      "after_sha256": "8ad07b5fa851e45ac2f28d64f00f3308331975d4c0eeed80e004130f09bdf641",
+      "before": "/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-evidence/native-demo-final/draft/original/app.lobo",
+      "before_sha256": "6e053fe9d84a1ca5556ce8af312394e0c80ce64d79a615d27b953676efc70624"
+    },
+    "draft": "/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-evidence/native-demo-final/draft",
+    "environment": {
+      "checked_format": "lobo-checked/1.0",
+      "compiler": "1.11.3",
+      "compiler_bytes": 11387192,
+      "compiler_sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+      "host_arch": "x86_64",
+      "host_os": "linux",
+      "language": "core/1.11",
+      "protocol": "lobo-agent/0.1",
+      "verification": "static_only"
+    },
+    "execution_evidence": null,
+    "format": "lobo-author/0.1",
+    "originals_modified": false,
+    "receipt": "/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-evidence/native-demo-final/draft/receipt.json",
+    "requested_base": "lobo-revision/0.1:3eb69d33d199399cddc83d452ca8fdff31831aacc4bf858c95fa34b1deceeb9a",
+    "root": "/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-evidence/native-demo-final/draft/root/app.lobo",
+    "sources": [
+      "/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-evidence/native-demo-final/draft/sources/1/math.lobo"
+    ],
+    "status": "ok",
+    "tests": null
+  },
+  "checked_equivalent_to_frozen": true,
+  "native_backends": [
+    "c",
+    "llvm"
+  ],
+  "expected_output": 43,
+  "original_fixtures_unchanged": true,
+  "frozen_compiler_sha256": "8d9f84530b8d34a6a72597d25befc249a604430a6569656b4184721e1e444d9d",
+  "compiler_sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8"
+}

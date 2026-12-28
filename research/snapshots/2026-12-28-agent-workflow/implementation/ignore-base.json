@@ -1,0 +1,19 @@
+{
+  "kind": "ignore-base",
+  "test": "context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--test",
+    "agent_workflow",
+    "context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged",
+    "--",
+    "--test-threads=2",
+    "--exact"
+  ],
+  "ok": true,
+  "exit_code": 101,
+  "stdout": "\nrunning 1 test\ntest context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged ... FAILED\n\nfailures:\n\n---- context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged stdout ----\n\nthread 'context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged' (473256) panicked at tests/agent_workflow.rs:90:5:\nassertion failed: !ok\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.17s\n\n",
+  "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\nwarning: method `guard` is never used\n   --> src/agent_workflow.rs:168:8\n    |\n102 | impl Snapshot {\n    | ------------- method in this implementation\n...\n168 |     fn guard(&self, expected: Option<&str>) -> Result<()> {\n    |        ^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `lobo-lang` (bin \"lobo\") generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\nerror: test failed, to rerun pass `--test agent_workflow`\n"
+}

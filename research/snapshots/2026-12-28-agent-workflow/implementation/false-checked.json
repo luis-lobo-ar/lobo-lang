@@ -1,0 +1,19 @@
+{
+  "kind": "false-checked",
+  "test": "failed_author_retains_the_draft_diagnostic_and_original_identity_bindings",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--test",
+    "agent_workflow",
+    "failed_author_retains_the_draft_diagnostic_and_original_identity_bindings",
+    "--",
+    "--test-threads=2",
+    "--exact"
+  ],
+  "ok": true,
+  "exit_code": 101,
+  "stdout": "\nrunning 1 test\ntest failed_author_retains_the_draft_diagnostic_and_original_identity_bindings ... FAILED\n\nfailures:\n\n---- failed_author_retains_the_draft_diagnostic_and_original_identity_bindings stdout ----\n\nthread 'failed_author_retains_the_draft_diagnostic_and_original_identity_bindings' (473506) panicked at tests/agent_workflow.rs:188:5:\nassertion `left == right` failed\n  left: Bool(true)\n right: false\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    failed_author_retains_the_draft_diagnostic_and_original_identity_bindings\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.39s\n\n",
+  "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.47s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\nerror: test failed, to rerun pass `--test agent_workflow`\n"
+}

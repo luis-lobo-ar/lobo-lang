@@ -1,0 +1,123 @@
+{
+  "results": [
+    {
+      "action": "verify",
+      "assumptions": [
+        "Trusted local filesystem and standard OS atomic directory creation; no hostile same-user modification or multi-file crash-durability claim",
+        "The existing compiler and identity author enforce language validity/ID allocation; queries are checked-specialization/static facts, not execution or proof of program requirements",
+        "Exact running executable and captured source/identity/test-link bytes define base; relocations within the same toolchain preserve filename slots",
+        "Only synthetic temp projects are exercised; original user files are never author output targets"
+      ],
+      "engines": {
+        "policy": {
+          "checks": [
+            "bounded_models",
+            "policy_proofs",
+            "negative_controls",
+            "spec_challenge",
+            "implementation_controls"
+          ],
+          "details": {
+            "implementation_defects": 4,
+            "logs": "target/agent-workflow-evidence/conformance/run-91b_7zy3",
+            "model_defects": 9,
+            "models": 2,
+            "proof_defects": 3,
+            "proofs": 1,
+            "scope": "Abstract policy proof plus finite model/real CLI controls; no mechanical filesystem/compiler refinement proof",
+            "spec_challenge": true
+          },
+          "scope": "Source-bound CLI/static draft policy; models/Lean abstract, real CLI and compiled mutants separate"
+        }
+      },
+      "id": "lobo.agent_workflow",
+      "inputs": {
+        "core": {
+          "affected.py": "4fea223dec7cc02a8fefbfc01f144c3eff78b2815fa2873d950a1eda1b135448",
+          "cli.py": "3b0e066f97867c889393c8742cd4bacd5b3a366460ad5b6073675dfe41dfdd84",
+          "conformance.py": "7a15314c1cf504cc8629255590d45c19159dc35976f56840980685a0e827164c",
+          "contracts.py": "ae02d2d3db6cbc329b4c34bb7bd7db0d8ef7a2241a72f2683805b6af6915d8ac",
+          "engines.py": "fe95dd2e3d551f5a106c8334e1ab0d80144f9779088be44adc80d255724d8793"
+        },
+        "files": {
+          "Cargo.lock": "05a6cd87cf678b47c4d09ac6a7978addf7ee6901110a56e5dd29d2ee58a2a036",
+          "Cargo.toml": "0a971311e705d6c94de74de9b5038c5eda1acf3a231327e9f79d8520cffc5a8a",
+          "agent-workflow.contract.json": "cf752b724ae21d8d698d643cbffb61b3bae5c42c109d3465934fb81bb2e63723",
+          "benchmarks/compare.rs": "8d52ed43e1261adf765344abef4163b1be507ad8a9c1d41e2672b4a2660495e6",
+          "src/agent_testing/mod.rs": "bb7af5ffc591fa4e59ed14bc91929205caa5c58e39332df0ecda9edccd42f25d",
+          "src/agent_testing/process.rs": "b008879f8838f0a19ab8358588d1f26956a33c3a996c7f18565d11989fd0562f",
+          "src/agent_workflow.rs": "bbf1f4781b5a7d17b4e6992c5d04569bdc9839a5d411aeff79f23246a87d5f84",
+          "src/bin/lobo-test.rs": "b515be623037786da54bc49b3e7880b535d1d46a672379b007617d7d2c099904",
+          "src/buffers.rs": "0ddb57c285f24319f1726ef8721baec05c01fca28f4e9b261f4b30d72cc9e149",
+          "src/callbacks.rs": "20ac7ba2a70164aa8005b0ae49bff1d3ae1b22a31914b6890e22709e41193f62",
+          "src/compact.rs": "a6d6cc55f07babc0d3f6d4775d5f5ef1a2a3786819cda20d041d4144601dd157",
+          "src/floats.rs": "995acfb181f0c3e56bb9062208a2551e516cfd4d0cc9544b8f9a2396e80f0481",
+          "src/generics.rs": "ef77f4e0c06cd4685a5f16a0fb4adc4491b26434cf38d497f5dfddb1b2600440",
+          "src/identities.rs": "4a57f776db837bb400d88b5bf5e550bc081a6c251d932a270a55cd4f8af16430",
+          "src/inference.rs": "708dd8a65d7b3936bc4364dddba280c8be5a751de6af212053152d9d5185ffa0",
+          "src/lib.rs": "bc64679603f54c06e3636c359d1e14173f3054e3835190e10428327cfd1c066c",
+          "src/lists.rs": "e070811e4d6420fe414efdafaebb86bc56f3c66d0926c0e6f67e937d9509ec7c",
+          "src/main.rs": "342634fe3e33dcfbfc4a0f14a4f4f09d6a7fff92eeaa3e5531e249b16a15ddc2",
+          "src/modules.rs": "3bb44a2da5d04aa0616447033decadd2c2554e34e301e888d2ffd89410e01554",
+          "src/native.rs": "5b1b30b58cb3bd1cfac2394cb978b709681384f117fd9fcb651fdecb353b9421",
+          "src/native_api.c": "15d789a2129b16e2009c74e28987097c24ed7083a628fea9cc5cd03c43772c20",
+          "src/native_api.h": "cdd404270a54d0b010417c784b7ea13aa43d04445579363c2f15b86a15511372",
+          "src/native_api.rs": "212421107fab33819a734ab3d8bd49d537062ff4e21243532d733a61afe5be82",
+          "src/native_buffers.c": "9ce58d4580aba0abbfd2596a60c7326e1594a3326c46fdbca3604f167aa1a082",
+          "src/native_floats.c": "220319911c79b000771df91778e78f1e8b5d6d73bd3b78ebdf24df1ca2a3858c",
+          "src/native_lists.rs": "9434167f93bcb02352ad7624abdb157b39fbf421fd380b85a8db6e3c47f3c91f",
+          "src/native_llvm.rs": "8786eb67394c132c2c63fca4da103749e1fb10af83aea57d0e14d78dae210368",
+          "src/native_llvm_runtime.c": "4708bd969fc5e58cba4d913dd9e0bde8bf62ae7da74af7f562f662874a0e0ec3",
+          "src/native_runtime.c": "32a67f4913cddeee51fe33d6464afeb42d9740f81350ddb0ae45d88015f7564c",
+          "src/native_sqlite.c": "7c686679a4082d02a1d722782a3ee832b421059ea06bfc6efcb52d98bde54538",
+          "src/native_windows_snapshot.c": "2ad986d6ac7cd809a49eb5198566178a06eb63863a0edc994c5e8dcc20b7f48a",
+          "src/native_windows_tcp.c": "2018bf578e13d83e18b2e69831e87f0e493c2aedc70f0c5aacff495c19876833",
+          "src/operators.rs": "8b1c9be4052f9a936b5324057f82618f89bbc7fee4f1a4dfe89fa31097ebb07b",
+          "src/propagation.rs": "3cc6af70d461b7e98c5f43f1dad4198dfa9076a17940a4c0397537a706468155",
+          "src/records.rs": "42c7122c9cbe2fdf0548366839865d066c5f668a26e236d54612022a4b96dac3",
+          "src/sqlite_api.h": "6544115ba3bac924c09d7c5f94d7cd72c30c6708304331a3dd9e2f98c40be6ee",
+          "src/sqlite_profile.h": "5fe390bbeb43b6f440498a8703098da9e3ceda44038f62fee01b8ee219040fb1",
+          "tests/agent_workflow.rs": "f328ebe4f4034ad6370ea7ad6763e89bfa0655f742f643d12e044069e6f89412",
+          "vendor/sqlite/NOTICE.txt": "ae86554c978ea7469dd494dcd758b88bad916af31e39d2d86ad9ce5a691cf033",
+          "vendor/sqlite/README.md": "01ecbb13dba72cb4f928d3b91cc51220d9ae382bda8894509c81e4f639f38468",
+          "vendor/sqlite/provenance.json": "3085c011dac3355fbb0d8ac71f43ef73b962cfbcac9f643f6fc7474054e98470",
+          "vendor/sqlite/sqlite3.c": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52",
+          "vendor/sqlite/sqlite3.h": "d6c84557261893439b341d2e6c35187ae3ea24fbfd843ad94616f72d89242b8c",
+          "verification/agent-workflow/Context.tla": "ec78fe299328e6d3a41271c27a78a936e27db41e6daacfc1f86bd0b4a41745aa",
+          "verification/agent-workflow/Policy.lean": "a53effd46f8dcac9ad03db4d60f85f84999fb9ab37732b336b3e416691ed5276",
+          "verification/agent-workflow/README.md": "4a5add13ae13a62aa5d4d713c4e5ae64c4d15c037760d369da3417993d7ea053",
+          "verification/agent-workflow/Workflow.tla": "a0545223948f80a8f7d8be5660230e2d10c14fc06313255a18439b893f55907d",
+          "verification/agent-workflow/cases.csv": "8429ec5cc31bc6dedd650332626b9104ca9b7889cef37ebb443ccab9d40627c9",
+          "verification/agent-workflow/check.py": "488e1dde96b1ffbfc33f9db8372ff52a0355ed5a1cadd0196bfc162917704991",
+          "verification/agent-workflow/cli_adapter.py": "d0f5321b5ebcd3409235cf5a52e34527708def129ac00bc340a3e6f37654c7de",
+          "verification/agent-workflow/demo.py": "978901be56074817ed57770da3a801e19a392e8dc5ac2997218db6a052bc3d9e",
+          "verification/agent-workflow/engine.py": "c03839abbfc5b2d1310218f4af43b74f07cac3bef368d463bec67e7fa6eab219",
+          "verification/agent-workflow/fixtures/app.lobo": "6e053fe9d84a1ca5556ce8af312394e0c80ce64d79a615d27b953676efc70624",
+          "verification/agent-workflow/fixtures/app.lobo.ids.json": "7318db231e9f5850aab9e2f43dc05ec1d738a8803d7ec0133b44c67112d399ea",
+          "verification/agent-workflow/fixtures/edit.json": "eac4283202030554c11c3bc004542e4e2fed33c8d90a9424178c3d2fa53798ce",
+          "verification/agent-workflow/fixtures/math.lobo": "786f1bdc5b7b97c558e0e1ed7bc6fe41730f01727739a470d3cc9fdaa2272752",
+          "verification/agent-workflow/fixtures/math.lobo.ids.json": "061930a94c78f6e8c1ac12046e78d2a65a69d237a32240ab2668b1fff5ee2961",
+          "verification/agent-workflow/fixtures/tests.json": "df4686ffa6bccf7a83154f687b86beeade69e9cd6de0a38edfa3a674507f6e5c",
+          "verification/agent-workflow/matrix.json": "77deb5428ebe2ae6182036778d0235b875355037115be6947972962163970bdd",
+          "verification/agent-workflow/mutate.py": "be87faf57cbe1e6409505fbb282080999a0700cf72dbdfd0bf1f106f1ac6c1c5",
+          "verification/agent-workflow/oracle.py": "7fa2a33f6bc6e27b768515f1747ae3d6a0c93f7fd5ce7a1473030e15c2b03ab7",
+          "verification/agent-workflow/toolchain.json": "eb55df693fa545ba6ae5be66a8f9b7abfd2d3ab01708978ced741da2af5078c0"
+        }
+      },
+      "requirements": {
+        "require_detail": [],
+        "strict_details": true
+      },
+      "rules": [
+        "CTX",
+        "AUTHOR"
+      ],
+      "scenarios": {
+        "adapters": 2,
+        "cases": 8
+      },
+      "version": 1
+    }
+  ],
+  "version": 1
+}

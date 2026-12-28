@@ -256,6 +256,15 @@ fn existing(source: &SourceFile, scan: &Header) -> Fallible<Option<Bindings>> {
     Ok(Some(ids))
 }
 
+/// Read existing persistent bindings without allocating identities or writing files.
+pub fn source_bindings(source: &SourceFile) -> Fallible<Option<Bindings>> {
+    if let Some(ids) = &source.identities {
+        validate(ids)?;
+        return Ok(Some(ids.clone()));
+    }
+    existing(source, &header(&source.text)?)
+}
+
 fn fresh(used: &mut BTreeSet<String>) -> Fallible<String> {
     for _ in 0..32 {
         let mut bytes = [0u8; 16];

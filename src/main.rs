@@ -1,3 +1,4 @@
+mod agent_workflow;
 use lobo_core::{
     compile, compile_bundle, compile_bundle_json, identities, Artifact, NativeBackend, DEFAULT_HEAP_CELLS,
     LANGUAGE, MAX_SOURCE_BYTES,
@@ -62,9 +63,14 @@ fn execute(args: &[String]) -> Result<Json, Json> {
             "lobo check FILE [--source FILE ...] | lobo check --stdin | lobo check --bundle-stdin", "lobo compile FILE [--source FILE ...] -o NEW_EXECUTABLE [--emit native|checked|c|llvm] [--backend c|llvm]",
             "lobo run FILE [--source FILE ...] [--backend c|llvm] --entry FUNCTION_ID [--arg TYPED_VALUE] [--fuel 100000] [--heap-cells 1000000]",
             "lobo eval FILE [--source FILE ...] --entry FUNCTION_ID [--arg TYPED_VALUE] [--fuel 100000] [--heap-cells 1000000] (reference evaluator)"
-            ,"lobo identities init|sync FILE [--source FILE ...]",
+            ,"lobo context FILE [--source FILE ...] [--root ID] [--base REV] [--include VIEWS] [--max-bytes N] [--json]",
+            "lobo author FILE [--source FILE ...] --base REV --patch EDIT.json|- --out NEW_DIRECTORY [--json]",
+            "lobo identities init|sync FILE [--source FILE ...]",
             "lobo identities rename FILE OLD NEW [--source FILE ...] (retarget metadata after renaming source)"
         ]}));
+    }
+    if matches!(args.first().map(String::as_str), Some("context" | "author")) {
+        return agent_workflow::execute(args);
     }
     if args.len() < 2 {
         return Err(error("invocation.cli.invalid", "expected command and file"));

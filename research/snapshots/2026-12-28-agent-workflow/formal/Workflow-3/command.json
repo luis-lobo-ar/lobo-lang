@@ -1,0 +1,26 @@
+{
+  "model": "Workflow",
+  "mode": 3,
+  "expected": "Checked",
+  "ok": true,
+  "command": [
+    "java",
+    "-XX:ActiveProcessorCount=1",
+    "-Xmx256m",
+    "-cp",
+    "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261228",
+    "-config",
+    "run.cfg",
+    "-metadir",
+    "/tmp/lobo-workflow-tlc-rds6pov6",
+    "Workflow"
+  ],
+  "exit_code": 12,
+  "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 110 and seed 20261228 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 469562] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-evidence/conformance/run-91b_7zy3/formal/Workflow-3/Workflow.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Workflow\nStarting... (2026-12-27 19:56:09)\nImplied-temporal checking--satisfiability problem has 2 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nFinished computing initial states: 8 distinct states generated at 2026-12-27 19:56:09.\nError: Invariant Checked is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ checked = FALSE\n/\\ overwrite = FALSE\n/\\ writesOriginal = FALSE\n/\\ phase = \"capture\"\n/\\ valid = FALSE\n/\\ receipt = FALSE\n/\\ vacant = TRUE\n/\\ matches = TRUE\n/\\ preservesIds = TRUE\n\nState 2: <Capture line 9, col 12 to line 12, col 92 of module Workflow>\n/\\ checked = FALSE\n/\\ overwrite = FALSE\n/\\ writesOriginal = FALSE\n/\\ phase = \"reserved\"\n/\\ valid = FALSE\n/\\ receipt = FALSE\n/\\ vacant = TRUE\n/\\ matches = TRUE\n/\\ preservesIds = TRUE\n\nState 3: <Edit line 13, col 9 to line 15, col 84 of module Workflow>\n/\\ checked = FALSE\n/\\ overwrite = FALSE\n/\\ writesOriginal = FALSE\n/\\ phase = \"edited\"\n/\\ valid = FALSE\n/\\ receipt = FALSE\n/\\ vacant = TRUE\n/\\ matches = TRUE\n/\\ preservesIds = TRUE\n\nState 4: <Sync line 16, col 9 to line 17, col 86 of module Workflow>\n/\\ checked = FALSE\n/\\ overwrite = FALSE\n/\\ writesOriginal = FALSE\n/\\ phase = \"synced\"\n/\\ valid = FALSE\n/\\ receipt = FALSE\n/\\ vacant = TRUE\n/\\ matches = TRUE\n/\\ preservesIds = TRUE\n\nState 5: <Check line 18, col 10 to line 20, col 84 of module Workflow>\n/\\ checked = TRUE\n/\\ overwrite = FALSE\n/\\ writesOriginal = FALSE\n/\\ phase = \"finished\"\n/\\ valid = FALSE\n/\\ receipt = TRUE\n/\\ vacant = TRUE\n/\\ matches = TRUE\n/\\ preservesIds = TRUE\n\n21 states generated, 21 distinct states found, 1 states left on queue.\nThe depth of the complete state graph search is 5.\nThe average outdegree of the complete state graph is 1 (minimum is 0, the maximum 1 and the 95th percentile is 1).\nFinished in 00s at (2026-12-27 19:56:09)\n",
+  "stderr": ""
+}

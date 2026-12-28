@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "id": "lobo.agent_workflow",
+  "matrix": "verification/agent-workflow/matrix.json",
+  "rules": [
+    "CTX",
+    "AUTHOR"
+  ],
+  "assumptions": [
+    "Trusted local filesystem and standard OS atomic directory creation; no hostile same-user modification or multi-file crash-durability claim",
+    "The existing compiler and identity author enforce language validity/ID allocation; queries are checked-specialization/static facts, not execution or proof of program requirements",
+    "Exact running executable and captured source/identity/test-link bytes define base; relocations within the same toolchain preserve filename slots",
+    "Only synthetic temp projects are exercised; original user files are never author output targets"
+  ],
+  "inputs": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "benchmarks/compare.rs",
+    "src/agent_testing/mod.rs",
+    "src/agent_testing/process.rs",
+    "src/agent_workflow.rs",
+    "src/bin/lobo-test.rs",
+    "src/buffers.rs",
+    "src/callbacks.rs",
+    "src/compact.rs",
+    "src/floats.rs",
+    "src/generics.rs",
+    "src/identities.rs",
+    "src/inference.rs",
+    "src/lib.rs",
+    "src/lists.rs",
+    "src/main.rs",
+    "src/modules.rs",
+    "src/native.rs",
+    "src/native_api.c",
+    "src/native_api.h",
+    "src/native_api.rs",
+    "src/native_buffers.c",
+    "src/native_floats.c",
+    "src/native_lists.rs",
+    "src/native_llvm.rs",
+    "src/native_llvm_runtime.c",
+    "src/native_runtime.c",
+    "src/native_sqlite.c",
+    "src/native_windows_snapshot.c",
+    "src/native_windows_tcp.c",
+    "src/operators.rs",
+    "src/propagation.rs",
+    "src/records.rs",
+    "src/sqlite_api.h",
+    "src/sqlite_profile.h",
+    "tests/agent_workflow.rs",
+    "vendor/sqlite/NOTICE.txt",
+    "vendor/sqlite/README.md",
+    "vendor/sqlite/provenance.json",
+    "vendor/sqlite/sqlite3.c",
+    "vendor/sqlite/sqlite3.h",
+    "verification/agent-workflow/Context.tla",
+    "verification/agent-workflow/Policy.lean",
+    "verification/agent-workflow/README.md",
+    "verification/agent-workflow/Workflow.tla",
+    "verification/agent-workflow/cases.csv",
+    "verification/agent-workflow/check.py",
+    "verification/agent-workflow/cli_adapter.py",
+    "verification/agent-workflow/demo.py",
+    "verification/agent-workflow/engine.py",
+    "verification/agent-workflow/fixtures/app.lobo",
+    "verification/agent-workflow/fixtures/app.lobo.ids.json",
+    "verification/agent-workflow/fixtures/edit.json",
+    "verification/agent-workflow/fixtures/math.lobo",
+    "verification/agent-workflow/fixtures/math.lobo.ids.json",
+    "verification/agent-workflow/fixtures/tests.json",
+    "verification/agent-workflow/matrix.json",
+    "verification/agent-workflow/mutate.py",
+    "verification/agent-workflow/oracle.py",
+    "verification/agent-workflow/toolchain.json"
+  ],
+  "adapters": [
+    "model",
+    "cli"
+  ],
+  "engines": {
+    "policy": {
+      "command": [
+        "python3",
+        "verification/agent-workflow/engine.py"
+      ],
+      "checks": [
+        "bounded_models",
+        "policy_proofs",
+        "negative_controls",
+        "spec_challenge",
+        "implementation_controls"
+      ],
+      "scope": "Source-bound CLI/static draft policy; models/Lean abstract, real CLI and compiled mutants separate",
+      "detail_checks": {
+        "models": {
+          "path": [
+            "models"
+          ],
+          "equals": 2
+        },
+        "model_defects": {
+          "path": [
+            "model_defects"
+          ],
+          "equals": 9
+        },
+        "proofs": {
+          "path": [
+            "proofs"
+          ],
+          "equals": 1
+        },
+        "proof_defects": {
+          "path": [
+            "proof_defects"
+          ],
+          "equals": 3
+        },
+        "implementation_defects": {
+          "path": [
+            "implementation_defects"
+          ],
+          "equals": 4
+        },
+        "spec_challenge": {
+          "path": [
+            "spec_challenge"
+          ],
+          "equals": true
+        }
+      }
+    }
+  }
+}

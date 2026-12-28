@@ -1,0 +1,1106 @@
+
+> lobo-syntax@1.11.3 test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: action-bound callback types preserve inferred fields, references and parameter navigation
+ok 1 - action-bound callback types preserve inferred fields, references and parameter navigation
+  ---
+  duration_ms: 33.409602
+  type: 'test'
+  ...
+# Subtest: action-bound callbacks retain cross-module navigation and contextual generic inference
+ok 2 - action-bound callbacks retain cross-module navigation and contextual generic inference
+  ---
+  duration_ms: 35.773759
+  type: 'test'
+  ...
+# Subtest: malformed action-bound types fail closed in local navigation
+ok 3 - malformed action-bound types fail closed in local navigation
+  ---
+  duration_ms: 15.433055
+  type: 'test'
+  ...
+# Subtest: bundle checker preserves defining-source diagnostics for generic specialization errors
+ok 4 - bundle checker preserves defining-source diagnostics for generic specialization errors
+  ---
+  duration_ms: 72.370175
+  type: 'test'
+  ...
+# Subtest: operator lowering keeps generic local-binding errors attached to their source
+ok 5 - operator lowering keeps generic local-binding errors attached to their source
+  ---
+  duration_ms: 44.964771
+  type: 'test'
+  ...
+# Subtest: bundle checker uses caller-supplied snapshots and validates diagnostic ranges against the named dependency
+ok 6 - bundle checker uses caller-supplied snapshots and validates diagnostic ranges against the named dependency
+  ---
+  duration_ms: 45.588727
+  type: 'test'
+  ...
+# Subtest: bundle adapter rejects unknown source labels, mismatched ranges, old success versions and oversized input before spawn
+ok 7 - bundle adapter rejects unknown source labels, mismatched ranges, old success versions and oversized input before spawn
+  ---
+  duration_ms: 143.189282
+  type: 'test'
+  ...
+# Subtest: typed MVC JSON calls and constructors navigate to the supplied helper module
+ok 8 - typed MVC JSON calls and constructors navigate to the supplied helper module
+  ---
+  duration_ms: 432.633356
+  type: 'test'
+  ...
+# Subtest: web app helpers navigate across their explicit library module
+ok 9 - web app helpers navigate across their explicit library module
+  ---
+  duration_ms: 96.588434
+  type: 'test'
+  ...
+# Subtest: imported generic results retain caller nominal identity for field navigation
+ok 10 - imported generic results retain caller nominal identity for field navigation
+  ---
+  duration_ms: 1.758646
+  type: 'test'
+  ...
+# Subtest: bundle navigation follows selected aliases and nominal fields/cases to their owning source
+ok 11 - bundle navigation follows selected aliases and nominal fields/cases to their owning source
+  ---
+  duration_ms: 17.050407
+  type: 'test'
+  ...
+# Subtest: inferred hidden nominal payloads keep identity despite same-spelling types in other modules
+ok 12 - inferred hidden nominal payloads keep identity despite same-spelling types in other modules
+  ---
+  duration_ms: 1.331758
+  type: 'test'
+  ...
+# Subtest: mutual function imports resolve without initialization or source ordering
+ok 13 - mutual function imports resolve without initialization or source ordering
+  ---
+  duration_ms: 0.585714
+  type: 'test'
+  ...
+# Subtest: missing/ambiguous closures and aggregate budgets fail closed
+ok 14 - missing/ambiguous closures and aggregate budgets fail closed
+  ---
+  duration_ms: 9.819196
+  type: 'test'
+  ...
+# Subtest: actual collection/tree callers navigate to one shared reverse and cursor shape
+ok 15 - actual collection/tree callers navigate to one shared reverse and cursor shape
+  ---
+  duration_ms: 78.048685
+  type: 'test'
+  ...
+# Subtest: ordinary testing laws navigate imported helpers and inferred summary fields
+ok 16 - ordinary testing laws navigate imported helpers and inferred summary fields
+  ---
+  duration_ms: 42.115277
+  type: 'test'
+  ...
+# Subtest: try navigates an imported producer payload without unused type imports
+ok 17 - try navigates an imported producer payload without unused type imports
+  ---
+  duration_ms: 16.888053
+  type: 'test'
+  ...
+# Subtest: maintained try snapshot resolves its OS producers with the explicit three-file closure
+ok 18 - maintained try snapshot resolves its OS producers with the explicit three-file closure
+  ---
+  duration_ms: 127.821429
+  type: 'test'
+  ...
+# Subtest: SQLite row helpers and their typed try payloads navigate through the maintained bundle
+ok 19 - SQLite row helpers and their typed try payloads navigate through the maintained bundle
+  ---
+  duration_ms: 752.481287
+  type: 'test'
+  ...
+# Subtest: SQLite app navigates to the shared context server and actionful controller
+ok 20 - SQLite app navigates to the shared context server and actionful controller
+  ---
+  duration_ms: 249.580563
+  type: 'test'
+  ...
+# Subtest: pure REST app navigates its lifecycle entry and the shared accept state fields
+ok 21 - pure REST app navigates its lifecycle entry and the shared accept state fields
+  ---
+  duration_ms: 273.23044
+  type: 'test'
+  ...
+# Subtest: typed OS permission cases and HTTP profile navigate to their definitions
+ok 22 - typed OS permission cases and HTTP profile navigate to their definitions
+  ---
+  duration_ms: 91.832047
+  type: 'test'
+  ...
+# Subtest: inferred call results preserve field and contextual callback navigation
+ok 23 - inferred call results preserve field and contextual callback navigation
+  ---
+  duration_ms: 98.317275
+  type: 'test'
+  ...
+# Subtest: inferred imported generics and callback aliases navigate by identity
+ok 24 - inferred imported generics and callback aliases navigate by identity
+  ---
+  duration_ms: 14.473031
+  type: 'test'
+  ...
+# Subtest: maintained generic MVC navigates its inferred adapter, callback and view fields
+ok 25 - maintained generic MVC navigates its inferred adapter, callback and view fields
+  ---
+  duration_ms: 234.783937
+  type: 'test'
+  ...
+# Subtest: compact source checks with persistent identities and original-source navigation
+ok 26 - compact source checks with persistent identities and original-source navigation
+  ---
+  duration_ms: 139.888245
+  type: 'test'
+  ...
+# Subtest: modern source needs no marker and the diagnostic adapter sends original text to the compiler
+ok 27 - modern source needs no marker and the diagnostic adapter sends original text to the compiler
+  ---
+  duration_ms: 76.480835
+  type: 'test'
+  ...
+# Subtest: generic modern declarations and block arms retain structural navigation
+ok 28 - generic modern declarations and block arms retain structural navigation
+  ---
+  duration_ms: 60.631332
+  type: 'test'
+  ...
+# Subtest: compact diagnostics retain exact Unicode/CRLF source ranges
+ok 29 - compact diagnostics retain exact Unicode/CRLF source ranges
+  ---
+  duration_ms: 31.591846
+  type: 'test'
+  ...
+# Subtest: compact projection fails closed for missing, stale and duplicate identity metadata
+ok 30 - compact projection fails closed for missing, stale and duplicate identity metadata
+  ---
+  duration_ms: 156.620558
+  type: 'test'
+  ...
+# Subtest: actual compact MVC checks and qualified calls navigate to supplied definitions
+ok 31 - actual compact MVC checks and qualified calls navigate to supplied definitions
+  ---
+  duration_ms: 356.712086
+  type: 'test'
+  ...
+# Subtest: comments and quoted code remain data, with bounded projection and no stale IDs
+ok 32 - comments and quoted code remain data, with bounded projection and no stale IDs
+  ---
+  duration_ms: 92.382196
+  type: 'test'
+  ...
+# Subtest: projection CLI uses explicit sources and refuses to overwrite generated output
+ok 33 - projection CLI uses explicit sources and refuses to overwrite generated output
+  ---
+  duration_ms: 706.299221
+  type: 'test'
+  ...
+# Subtest: source checker accepts operator bindings and reports target-signature errors
+ok 34 - source checker accepts operator bindings and reports target-signature errors
+  ---
+  duration_ms: 71.491283
+  type: 'test'
+  ...
+# Subtest: source checker accepts explicit generic calls and diagnoses concrete type errors
+ok 35 - source checker accepts explicit generic calls and diagnoses concrete type errors
+  ---
+  duration_ms: 61.078328
+  type: 'test'
+  ...
+# Subtest: source checker accepts list-guarded recursive data but diagnoses inline recursion
+ok 36 - source checker accepts list-guarded recursive data but diagnoses inline recursion
+  ---
+  duration_ms: 34.465726
+  type: 'test'
+  ...
+# Subtest: source checker consumes real compiler JSON for unsaved source and success
+ok 37 - source checker consumes real compiler JSON for unsaved source and success
+  ---
+  duration_ms: 43.89318
+  type: 'test'
+  ...
+# Subtest: source checker reports action-bound failures from the real compiler
+ok 38 - source checker reports action-bound failures from the real compiler
+  ---
+  duration_ms: 66.186481
+  type: 'test'
+  ...
+# Subtest: compiler process has fixed arguments, piped stdin, and no shell
+ok 39 - compiler process has fixed arguments, piped stdin, and no shell
+  ---
+  duration_ms: 22.513995
+  type: 'test'
+  ...
+# Subtest: missing compiler, malformed output, and legacy CLI errors are infrastructure, not squiggles
+ok 40 - missing compiler, malformed output, and legacy CLI errors are infrastructure, not squiggles
+  ---
+  duration_ms: 27.199349
+  type: 'test'
+  ...
+# Subtest: a timed-out compiler that ignores graceful termination is force-killed
+ok 41 - a timed-out compiler that ignores graceful termination is force-killed
+  ---
+  duration_ms: 40.369696
+  type: 'test'
+  ...
+# Subtest: cancellation, timeout, and output budgets terminate checks without false diagnostics
+ok 42 - cancellation, timeout, and output budgets terminate checks without false diagnostics
+  ---
+  duration_ms: 10.074453
+  type: 'test'
+  ...
+# Subtest: malformed/missing ranges are not converted into guessed error locations
+ok 43 - malformed/missing ranges are not converted into guessed error locations
+  ---
+  duration_ms: 1.95356
+  type: 'test'
+  ...
+# Subtest: frontend budget failures are reported as limits, not an instruction to upgrade a working compiler
+ok 44 - frontend budget failures are reported as limits, not an instruction to upgrade a working compiler
+  ---
+  duration_ms: 12.626221
+  type: 'test'
+  ...
+# Subtest: source checker accepts core 1.8 try and locates error payload mismatches
+ok 45 - source checker accepts core 1.8 try and locates error payload mismatches
+  ---
+  duration_ms: 59.940653
+  type: 'test'
+  ...
+# Subtest: contextual cases resolve to their expected variant and inferred records retain fields
+ok 46 - contextual cases resolve to their expected variant and inferred records retain fields
+  ---
+  duration_ms: 16.80064
+  type: 'test'
+  ...
+# Subtest: qualified payload inference supplies a later field or match type without context
+ok 47 - qualified payload inference supplies a later field or match type without context
+  ---
+  duration_ms: 6.901354
+  type: 'test'
+  ...
+# Subtest: imported expected variant identities select cases with the same spelling
+ok 48 - imported expected variant identities select cases with the same spelling
+  ---
+  duration_ms: 17.214243
+  type: 'test'
+  ...
+# Subtest: annotations, static arguments and loop state supply constructor navigation context
+ok 49 - annotations, static arguments and loop state supply constructor navigation context
+  ---
+  duration_ms: 9.23262
+  type: 'test'
+  ...
+# Subtest: inferred constructor type growth fails closed at the compiler nesting bound
+ok 50 - inferred constructor type growth fails closed at the compiler nesting bound
+  ---
+  duration_ms: 12.802319
+  type: 'test'
+  ...
+# Subtest: trusted current source is debounced and compiler ranges become editor diagnostics
+ok 51 - trusted current source is debounced and compiler ranges become editor diagnostics
+  ---
+  duration_ms: 11.541354
+  type: 'test'
+  ...
+# Subtest: untrusted workspaces never launch compiler checks, even after edit events
+ok 52 - untrusted workspaces never launch compiler checks, even after edit events
+  ---
+  duration_ms: 0.494964
+  type: 'test'
+  ...
+# Subtest: new unsaved versions cancel old checks and reject out-of-order results
+ok 53 - new unsaved versions cancel old checks and reject out-of-order results
+  ---
+  duration_ms: 0.889902
+  type: 'test'
+  ...
+# Subtest: closed documents and disposed controllers cannot publish late results
+ok 54 - closed documents and disposed controllers cannot publish late results
+  ---
+  duration_ms: 0.644705
+  type: 'test'
+  ...
+# Subtest: compiler infrastructure failures clear stale squiggles and are reported as infrastructure
+ok 55 - compiler infrastructure failures clear stale squiggles and are reported as infrastructure
+  ---
+  duration_ms: 10.935261
+  type: 'test'
+  ...
+# Subtest: trust grants and setting changes reschedule checks without changing documents
+ok 56 - trust grants and setting changes reschedule checks without changing documents
+  ---
+  duration_ms: 0.688467
+  type: 'test'
+  ...
+# Subtest: at most two compiler checks run concurrently; queued documents wait for a slot
+ok 57 - at most two compiler checks run concurrently; queued documents wait for a slot
+  ---
+  duration_ms: 1.06998
+  type: 'test'
+  ...
+# Subtest: dependency diagnostics use their source URI and dependency changes cancel unchanged-root checks
+ok 58 - dependency diagnostics use their source URI and dependency changes cancel unchanged-root checks
+  ---
+  duration_ms: 13.069198
+  type: 'test'
+  ...
+# Subtest: compact authoring declarations, imports, JSON and match arms have scopes
+ok 59 - compact authoring declarations, imports, JSON and match arms have scopes
+  ---
+  duration_ms: 73.497181
+  type: 'test'
+  ...
+# Subtest: modern syntax highlights without an opt-in marker
+ok 60 - modern syntax highlights without an opt-in marker
+  ---
+  duration_ms: 3.241947
+  type: 'test'
+  ...
+# Subtest: operator binding declarations highlight the keyword, symbol and named target
+ok 61 - operator binding declarations highlight the keyword, symbol and named target
+  ---
+  duration_ms: 1.800935
+  type: 'test'
+  ...
+# Subtest: generic function parameters and explicit calls have type and function scopes
+ok 62 - generic function parameters and explicit calls have type and function scopes
+  ---
+  duration_ms: 13.544436
+  type: 'test'
+  ...
+# Subtest: generic nominal declarations and nested constructor arguments have type scopes
+ok 63 - generic nominal declarations and nested constructor arguments have type scopes
+  ---
+  duration_ms: 5.823852
+  type: 'test'
+  ...
+# Subtest: pure function types and named references have scopes
+ok 64 - pure function types and named references have scopes
+  ---
+  duration_ms: 2.685118
+  type: 'test'
+  ...
+# Subtest: F64 types, operations and fractional/exponent literals have scopes
+ok 65 - F64 types, operations and fractional/exponent literals have scopes
+  ---
+  duration_ms: 1.141973
+  type: 'test'
+  ...
+# Subtest: highlights module and function declarations, identity strings, and Core types
+ok 66 - highlights module and function declarations, identity strings, and Core types
+  ---
+  duration_ms: 43.015349
+  type: 'test'
+  ...
+# Subtest: highlights selected imports while preserving ordinary import function calls
+ok 67 - highlights selected imports while preserving ordinary import function calls
+  ---
+  duration_ms: 7.651436
+  type: 'test'
+  ...
+# Subtest: highlights bindings, contracts, conditionals, booleans, and result
+ok 68 - highlights bindings, contracts, conditionals, booleans, and result
+  ---
+  duration_ms: 16.443573
+  type: 'test'
+  ...
+# Subtest: highlights record declarations, constructor labels and field selectors
+ok 69 - highlights record declarations, constructor labels and field selectors
+  ---
+  duration_ms: 3.639529
+  type: 'test'
+  ...
+# Subtest: highlights variant declarations, payload types, qualified cases and contextual match
+ok 70 - highlights variant declarations, payload types, qualified cases and contextual match
+  ---
+  duration_ms: 29.630732
+  type: 'test'
+  ...
+# Subtest: highlights nested list element types and intrinsic operations
+ok 71 - highlights nested list element types and intrinsic operations
+  ---
+  duration_ms: 29.804797
+  type: 'test'
+  ...
+# Subtest: recursive variant payloads use existing nominal and list scopes
+ok 72 - recursive variant payloads use existing nominal and list scopes
+  ---
+  duration_ms: 13.725725
+  type: 'test'
+  ...
+# Subtest: text and byte operations and JSON escapes retain their proper scopes
+ok 73 - text and byte operations and JSON escapes retain their proper scopes
+  ---
+  duration_ms: 10.154192
+  type: 'test'
+  ...
+# Subtest: highlights action clauses without reserving ordinary actions names
+ok 74 - highlights action clauses without reserving ordinary actions names
+  ---
+  duration_ms: 13.164156
+  type: 'test'
+  ...
+# Subtest: recognizes fold/in only in the unambiguous counted-fold prefix
+ok 75 - recognizes fold/in only in the unambiguous counted-fold prefix
+  ---
+  duration_ms: 9.545504
+  type: 'test'
+  ...
+# Subtest: highlights typed-state while prefixes without reserving ordinary calls
+ok 76 - highlights typed-state while prefixes without reserving ordinary calls
+  ---
+  duration_ms: 0.691562
+  type: 'test'
+  ...
+# Subtest: comments consume the rest of a line but do not leak across CRLF
+ok 77 - comments consume the rest of a line but do not leak across CRLF
+  ---
+  duration_ms: 6.86713
+  type: 'test'
+  ...
+# Subtest: quoted identity contents do not become comments, keywords, or integers
+ok 78 - quoted identity contents do not become comments, keywords, or integers
+  ---
+  duration_ms: 1.077764
+  type: 'test'
+  ...
+# Subtest: highlights every Core operator without splitting multi-character operators
+ok 79 - highlights every Core operator without splitting multi-character operators
+  ---
+  duration_ms: 15.849353
+  type: 'test'
+  ...
+# Subtest: does not advertise unsupported block comments or illustrative keywords as Core
+ok 80 - does not advertise unsupported block comments or illustrative keywords as Core
+  ---
+  duration_ms: 0.898669
+  type: 'test'
+  ...
+# Subtest: registers .lobo highlighting, local navigation, and supported editor behavior
+ok 81 - registers .lobo highlighting, local navigation, and supported editor behavior
+  ---
+  duration_ms: 51.781598
+  type: 'test'
+  ...
+# Subtest: tokenizes executable core.lobo with declaration and contract scopes
+ok 82 - tokenizes executable core.lobo with declaration and contract scopes
+  ---
+  duration_ms: 14.541309
+  type: 'test'
+  ...
+# Subtest: tokenizes executable algorithms.lobo with declaration and contract scopes
+ok 83 - tokenizes executable algorithms.lobo with declaration and contract scopes
+  ---
+  duration_ms: 17.283141
+  type: 'test'
+  ...
+# Subtest: tokenizes executable iteration.lobo with declaration and contract scopes
+ok 84 - tokenizes executable iteration.lobo with declaration and contract scopes
+  ---
+  duration_ms: 22.573997
+  type: 'test'
+  ...
+# Subtest: tokenizes executable actions.lobo with declaration and contract scopes
+ok 85 - tokenizes executable actions.lobo with declaration and contract scopes
+  ---
+  duration_ms: 8.159444
+  type: 'test'
+  ...
+# Subtest: tokenizes executable records.lobo with declaration and contract scopes
+ok 86 - tokenizes executable records.lobo with declaration and contract scopes
+  ---
+  duration_ms: 40.16776
+  type: 'test'
+  ...
+# Subtest: tokenizes executable variants.lobo with declaration and contract scopes
+ok 87 - tokenizes executable variants.lobo with declaration and contract scopes
+  ---
+  duration_ms: 14.084174
+  type: 'test'
+  ...
+# Subtest: tokenizes executable collections.lobo with declaration and contract scopes
+ok 88 - tokenizes executable collections.lobo with declaration and contract scopes
+  ---
+  duration_ms: 24.857123
+  type: 'test'
+  ...
+# Subtest: tokenizes executable text.lobo with declaration and contract scopes
+ok 89 - tokenizes executable text.lobo with declaration and contract scopes
+  ---
+  duration_ms: 30.187202
+  type: 'test'
+  ...
+# Subtest: tokenizes executable parser.lobo with declaration and contract scopes
+ok 90 - tokenizes executable parser.lobo with declaration and contract scopes
+  ---
+  duration_ms: 91.39416
+  type: 'test'
+  ...
+# Subtest: tokenizes executable tree.lobo with declaration and contract scopes
+ok 91 - tokenizes executable tree.lobo with declaration and contract scopes
+  ---
+  duration_ms: 24.714937
+  type: 'test'
+  ...
+# Subtest: tokenizes executable state_iteration.lobo with declaration and contract scopes
+ok 92 - tokenizes executable state_iteration.lobo with declaration and contract scopes
+  ---
+  duration_ms: 9.799308
+  type: 'test'
+  ...
+# Subtest: tokenizes executable sequences.lobo with declaration and contract scopes
+ok 93 - tokenizes executable sequences.lobo with declaration and contract scopes
+  ---
+  duration_ms: 6.717681
+  type: 'test'
+  ...
+# Subtest: tokenizes executable modules/sequences.lobo with declaration and contract scopes
+ok 94 - tokenizes executable modules/sequences.lobo with declaration and contract scopes
+  ---
+  duration_ms: 5.67347
+  type: 'test'
+  ...
+# Subtest: tokenizes executable ast.lobo with declaration and contract scopes
+ok 95 - tokenizes executable ast.lobo with declaration and contract scopes
+  ---
+  duration_ms: 7.426286
+  type: 'test'
+  ...
+# Subtest: tokenizes executable generics.lobo with declaration and contract scopes
+ok 96 - tokenizes executable generics.lobo with declaration and contract scopes
+  ---
+  duration_ms: 4.756016
+  type: 'test'
+  ...
+# Subtest: tokenizes executable generic_data.lobo with declaration and contract scopes
+ok 97 - tokenizes executable generic_data.lobo with declaration and contract scopes
+  ---
+  duration_ms: 3.716133
+  type: 'test'
+  ...
+# Subtest: tokenizes executable operators.lobo with declaration and contract scopes
+ok 98 - tokenizes executable operators.lobo with declaration and contract scopes
+  ---
+  duration_ms: 6.001173
+  type: 'test'
+  ...
+# Subtest: conservatively highlights multiline contextual prefixes without reserving fold/in
+ok 99 - conservatively highlights multiline contextual prefixes without reserving fold/in
+  ---
+  duration_ms: 0.902396
+  type: 'test'
+  ...
+# Subtest: native ABI operations and opaque result types have distinct scopes
+ok 100 - native ABI operations and opaque result types have distinct scopes
+  ---
+  duration_ms: 1.041887
+  type: 'test'
+  ...
+# Subtest: native resources retain type scopes inside collections
+ok 101 - native resources retain type scopes inside collections
+  ---
+  duration_ms: 0.447436
+  type: 'test'
+  ...
+# Subtest: highlights try propagation while retaining ordinary try calls and identifiers
+ok 102 - highlights try propagation while retaining ordinary try calls and identifiers
+  ---
+  duration_ms: 0.457856
+  type: 'test'
+  ...
+# Subtest: SQLite native resources and operations use native highlighting
+ok 103 - SQLite native resources and operations use native highlighting
+  ---
+  duration_ms: 0.631931
+  type: 'test'
+  ...
+# Subtest: three-dot record update is one operator and standalone try retains its keyword scope
+ok 104 - three-dot record update is one operator and standalone try retains its keyword scope
+  ---
+  duration_ms: 0.367367
+  type: 'test'
+  ...
+# Subtest: callback action bounds highlight inline before the return arrow
+ok 105 - callback action bounds highlight inline before the return arrow
+  ---
+  duration_ms: 0.581376
+  type: 'test'
+  ...
+# Subtest: typed permission helpers use existing variant record and function scopes
+ok 106 - typed permission helpers use existing variant record and function scopes
+  ---
+  duration_ms: 1.050352
+  type: 'test'
+  ...
+# Subtest: automatic JSON helpers preserve original navigation and native diagnostics
+ok 107 - automatic JSON helpers preserve original navigation and native diagnostics
+  ---
+  duration_ms: 445.440134
+  type: 'test'
+  ...
+# Subtest: reserved helpers stay generated and compatibility export remains ordinary legacy source
+ok 108 - reserved helpers stay generated and compatibility export remains ordinary legacy source
+  ---
+  duration_ms: 213.177037
+  type: 'test'
+  ...
+# Subtest: extension version bumps retain a lockfile matching the installed development tools
+ok 109 - extension version bumps retain a lockfile matching the installed development tools
+  ---
+  duration_ms: 301.947054
+  type: 'test'
+  ...
+# Subtest: managed snapshots keep navigation in original source and native compiler diagnostics
+ok 110 - managed snapshots keep navigation in original source and native compiler diagnostics
+  ---
+  duration_ms: 99.902066
+  type: 'test'
+  ...
+# Subtest: identity sidecars reject non-JSON whitespace, duplicate escaped keys, unknown fields and schemas
+ok 111 - identity sidecars reject non-JSON whitespace, duplicate escaped keys, unknown fields and schemas
+  ---
+  duration_ms: 4.871732
+  type: 'test'
+  ...
+# Subtest: every migrated selected import navigates to its exact owning declaration
+ok 112 - every migrated selected import navigates to its exact owning declaration
+  ---
+  duration_ms: 572.242009
+  type: 'test'
+  ...
+# Subtest: native arguments and opaque types preserve ordinary definition navigation
+ok 113 - native arguments and opaque types preserve ordinary definition navigation
+  ---
+  duration_ms: 46.781306
+  type: 'test'
+  ...
+# Subtest: native operation errors use original compiler ranges
+ok 114 - native operation errors use original compiler ranges
+  ---
+  duration_ms: 85.187232
+  type: 'test'
+  ...
+# Subtest: native types also work in explicit source bundles
+ok 115 - native types also work in explicit source bundles
+  ---
+  duration_ms: 10.023227
+  type: 'test'
+  ...
+# Subtest: legacy Native variants keep ordinary constructor navigation
+ok 116 - legacy Native variants keep ordinary constructor navigation
+  ---
+  duration_ms: 1.135932
+  type: 'test'
+  ...
+# Subtest: SQLite result payloads and handles retain navigation through try
+ok 117 - SQLite result payloads and handles retain navigation through try
+  ---
+  duration_ms: 87.061776
+  type: 'test'
+  ...
+# Subtest: generic parameters have function scope and explicit calls preserve concrete field navigation
+ok 118 - generic parameters have function scope and explicit calls preserve concrete field navigation
+  ---
+  duration_ms: 29.489157
+  type: 'test'
+  ...
+# Subtest: generic records and variants substitute nested field and match payload types
+ok 119 - generic records and variants substitute nested field and match payload types
+  ---
+  duration_ms: 14.431855
+  type: 'test'
+  ...
+# Subtest: function references and calls through typed values preserve definition navigation
+ok 120 - function references and calls through typed values preserve definition navigation
+  ---
+  duration_ms: 10.032815
+  type: 'test'
+  ...
+# Subtest: F64 literals and operations preserve navigation through generic values and callback types
+ok 121 - F64 literals and operations preserve navigation through generic values and callback types
+  ---
+  duration_ms: 10.767558
+  type: 'test'
+  ...
+# Subtest: generic nominal annotations split adjacent closing angle and assignment
+ok 122 - generic nominal annotations split adjacent closing angle and assignment
+  ---
+  duration_ms: 0.548905
+  type: 'test'
+  ...
+# Subtest: recursive list payloads navigate to their nominal type and nested cases
+ok 123 - recursive list payloads navigate to their nominal type and nested cases
+  ---
+  duration_ms: 4.016414
+  type: 'test'
+  ...
+# Subtest: explicit import aliases have local definition targets without guessing dependency members
+ok 124 - explicit import aliases have local definition targets without guessing dependency members
+  ---
+  duration_ms: 0.776571
+  type: 'test'
+  ...
+# Subtest: while state scope includes condition and body but excludes initializer and following source
+ok 125 - while state scope includes condition and body but excludes initializer and following source
+  ---
+  duration_ms: 1.111447
+  type: 'test'
+  ...
+# Subtest: forward and recursive function calls navigate to the declaration
+ok 126 - forward and recursive function calls navigate to the declaration
+  ---
+  duration_ms: 3.028899
+  type: 'test'
+  ...
+# Subtest: parameters resolve in contracts and the body, but body locals stay out of contracts
+ok 127 - parameters resolve in contracts and the body, but body locals stay out of contracts
+  ---
+  duration_ms: 11.138511
+  type: 'test'
+  ...
+# Subtest: a local is visible after its initializer, not within it or before it
+ok 128 - a local is visible after its initializer, not within it or before it
+  ---
+  duration_ms: 0.656316
+  type: 'test'
+  ...
+# Subtest: sibling branches resolve their own same-name binding and do not leak
+ok 129 - sibling branches resolve their own same-name binding and do not leak
+  ---
+  duration_ms: 0.618997
+  type: 'test'
+  ...
+# Subtest: fold names are body-only and nested folds can read enclosing bindings
+ok 130 - fold names are body-only and nested folds can read enclosing bindings
+  ---
+  duration_ms: 6.042028
+  type: 'test'
+  ...
+# Subtest: fold, in, and id remain ordinary callable/local names outside contextual syntax
+ok 131 - fold, in, and id remain ordinary callable/local names outside contextual syntax
+  ---
+  duration_ms: 0.888931
+  type: 'test'
+  ...
+# Subtest: proposed actions terminology does not reserve a Core callable name
+ok 132 - proposed actions terminology does not reserve a Core callable name
+  ---
+  duration_ms: 0.544678
+  type: 'test'
+  ...
+# Subtest: record types, constructors, labels and selections navigate without name guessing
+ok 133 - record types, constructors, labels and selections navigate without name guessing
+  ---
+  duration_ms: 12.058149
+  type: 'test'
+  ...
+# Subtest: forward nested record types and record fold state preserve definition targets
+ok 134 - forward nested record types and record fold state preserve definition targets
+  ---
+  duration_ms: 0.45504
+  type: 'test'
+  ...
+# Subtest: record remains an ordinary callable name outside a declaration
+ok 135 - record remains an ordinary callable name outside a declaration
+  ---
+  duration_ms: 0.184645
+  type: 'test'
+  ...
+# Subtest: variant types, constructors, cases, payload fields and arm bindings navigate
+ok 136 - variant types, constructors, cases, payload fields and arm bindings navigate
+  ---
+  duration_ms: 1.184804
+  type: 'test'
+  ...
+# Subtest: nested matches and sibling payload bindings keep distinct scopes
+ok 137 - nested matches and sibling payload bindings keep distinct scopes
+  ---
+  duration_ms: 12.065342
+  type: 'test'
+  ...
+# Subtest: ordinary match and variant names remain callable; incomplete matches fail closed
+ok 138 - ordinary match and variant names remain callable; incomplete matches fail closed
+  ---
+  duration_ms: 0.53548
+  type: 'test'
+  ...
+# Subtest: nested List types and head/tail preserve nominal field navigation without intrinsic guesses
+ok 139 - nested List types and head/tail preserve nominal field navigation without intrinsic guesses
+  ---
+  duration_ms: 8.779393
+  type: 'test'
+  ...
+# Subtest: empty list type arguments navigate and unsupported list operations fail closed
+ok 140 - empty list type arguments navigate and unsupported list operations fail closed
+  ---
+  duration_ms: 0.361856
+  type: 'test'
+  ...
+# Subtest: text escapes and buffer intrinsics preserve scopes without string-content references
+ok 141 - text escapes and buffer intrinsics preserve scopes without string-content references
+  ---
+  duration_ms: 7.428179
+  type: 'test'
+  ...
+# Subtest: malformed JSON escapes and unpaired surrogates fail closed
+ok 142 - malformed JSON escapes and unpaired surrogates fail closed
+  ---
+  duration_ms: 0.534188
+  type: 'test'
+  ...
+# Subtest: action metadata is not a reference and does not break body navigation
+ok 143 - action metadata is not a reference and does not break body navigation
+  ---
+  duration_ms: 5.885487
+  type: 'test'
+  ...
+# Subtest: multiline/comment-separated fold prefixes navigate independently of lexical highlighting
+ok 144 - multiline/comment-separated fold prefixes navigate independently of lexical highlighting
+  ---
+  duration_ms: 0.32083
+  type: 'test'
+  ...
+# Subtest: comments, identity strings, keywords, types, and punctuation are not references
+ok 145 - comments, identity strings, keywords, types, and punctuation are not references
+  ---
+  duration_ms: 0.610762
+  type: 'test'
+  ...
+# Subtest: duplicate declarations and malformed/incomplete sources fail closed
+ok 146 - duplicate declarations and malformed/incomplete sources fail closed
+  ---
+  duration_ms: 0.530501
+  type: 'test'
+  ...
+# Subtest: ranges use UTF-16 offsets through emoji comments and CRLF
+ok 147 - ranges use UTF-16 offsets through emoji comments and CRLF
+  ---
+  duration_ms: 0.272859
+  type: 'test'
+  ...
+# Subtest: each lookup uses new unsaved text, not a stale definition index
+ok 148 - each lookup uses new unsaved text, not a stale definition index
+  ---
+  duration_ms: 11.692156
+  type: 'test'
+  ...
+# Subtest: Core comparison/equality chains fail closed while separate boolean operands resolve
+ok 149 - Core comparison/equality chains fail closed while separate boolean operands resolve
+  ---
+  duration_ms: 0.418431
+  type: 'test'
+  ...
+# Subtest: size, token, nesting and invalid-offset budgets return no result without crashing
+ok 150 - size, token, nesting and invalid-offset budgets return no result without crashing
+  ---
+  duration_ms: 20.677424
+  type: 'test'
+  ...
+# Subtest: resolves executable core.lobo parameters without changing compiler behavior
+ok 151 - resolves executable core.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 82.863511
+  type: 'test'
+  ...
+# Subtest: resolves executable algorithms.lobo parameters without changing compiler behavior
+ok 152 - resolves executable algorithms.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 7.507898
+  type: 'test'
+  ...
+# Subtest: resolves executable iteration.lobo parameters without changing compiler behavior
+ok 153 - resolves executable iteration.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 16.043776
+  type: 'test'
+  ...
+# Subtest: resolves executable actions.lobo parameters without changing compiler behavior
+ok 154 - resolves executable actions.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 6.660204
+  type: 'test'
+  ...
+# Subtest: resolves executable records.lobo parameters without changing compiler behavior
+ok 155 - resolves executable records.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 2.308253
+  type: 'test'
+  ...
+# Subtest: resolves executable variants.lobo parameters without changing compiler behavior
+ok 156 - resolves executable variants.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 4.422693
+  type: 'test'
+  ...
+# Subtest: resolves executable collections.lobo parameters without changing compiler behavior
+ok 157 - resolves executable collections.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 7.475918
+  type: 'test'
+  ...
+# Subtest: resolves executable text.lobo parameters without changing compiler behavior
+ok 158 - resolves executable text.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 26.502207
+  type: 'test'
+  ...
+# Subtest: resolves executable parser.lobo parameters without changing compiler behavior
+ok 159 - resolves executable parser.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 54.382177
+  type: 'test'
+  ...
+# Subtest: resolves executable tree.lobo parameters without changing compiler behavior
+ok 160 - resolves executable tree.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 22.376027
+  type: 'test'
+  ...
+# Subtest: resolves executable state_iteration.lobo parameters without changing compiler behavior
+ok 161 - resolves executable state_iteration.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 17.694821
+  type: 'test'
+  ...
+# Subtest: resolves executable sequences.lobo parameters without changing compiler behavior
+ok 162 - resolves executable sequences.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 14.908545
+  type: 'test'
+  ...
+# Subtest: resolves executable modules/sequences.lobo parameters without changing compiler behavior
+ok 163 - resolves executable modules/sequences.lobo parameters without changing compiler behavior
+  ---
+  duration_ms: 7.896524
+  type: 'test'
+  ...
+# Subtest: parser workload resolves composed functions and fields in its full source
+ok 164 - parser workload resolves composed functions and fields in its full source
+  ---
+  duration_ms: 59.809247
+  type: 'test'
+  ...
+# Subtest: tree workload resolves composed search functions and parent-index fields
+ok 165 - tree workload resolves composed search functions and parent-index fields
+  ---
+  duration_ms: 69.80842
+  type: 'test'
+  ...
+# Subtest: try yields generic and native success payloads for definition navigation
+ok 166 - try yields generic and native success payloads for definition navigation
+  ---
+  duration_ms: 1.246048
+  type: 'test'
+  ...
+# Subtest: operator symbols and binding targets navigate to exact named functions
+ok 167 - operator symbols and binding targets navigate to exact named functions
+  ---
+  duration_ms: 75.242142
+  type: 'test'
+  ...
+# Subtest: importing a binding target enables cross-file symbol navigation with type aliases
+ok 168 - importing a binding target enables cross-file symbol navigation with type aliases
+  ---
+  duration_ms: 16.451257
+  type: 'test'
+  ...
+# Subtest: invalid binding declarations do not produce a guessed definition
+ok 169 - invalid binding declarations do not produce a guessed definition
+  ---
+  duration_ms: 14.156059
+  type: 'test'
+  ...
+# Subtest: explicit source snapshots overlay unsaved text and invalidate on dependency versions and file events
+ok 170 - explicit source snapshots overlay unsaved text and invalidate on dependency versions and file events
+  ---
+  duration_ms: 96.710493
+  type: 'test'
+  ...
+# Subtest: trust, explicit membership, path containment and strict bounded UTF-8 reads are enforced
+ok 171 - trust, explicit membership, path containment and strict bounded UTF-8 reads are enforced
+  ---
+  duration_ms: 37.061615
+  type: 'test'
+  ...
+# Subtest: special-file sources fail without waiting for a FIFO writer
+ok 172 - special-file sources fail without waiting for a FIFO writer
+  ---
+  duration_ms: 45.699344
+  type: 'test'
+  ...
+# Subtest: Unicode validation does not require newer String methods in older supported extension hosts
+ok 173 - Unicode validation does not require newer String methods in older supported extension hosts
+  ---
+  duration_ms: 20.060811
+  type: 'test'
+  ...
+# Subtest: unrelated output/plaintext edits cannot trigger a diagnostic refresh loop, but listed plaintext dependencies invalidate
+ok 174 - unrelated output/plaintext edits cannot trigger a diagnostic refresh loop, but listed plaintext dependencies invalidate
+  ---
+  duration_ms: 32.029895
+  type: 'test'
+  ...
+# Subtest: managed sidecars overlay unsaved metadata, invalidate snapshots and reject duplicate or invalid bindings
+ok 175 - managed sidecars overlay unsaved metadata, invalidate snapshots and reject duplicate or invalid bindings
+  ---
+  duration_ms: 37.115215
+  type: 'test'
+  ...
+# Subtest: provider returns exact origin/target ranges in the current document
+ok 176 - provider returns exact origin/target ranges in the current document
+  ---
+  duration_ms: 14.772501
+  type: 'test'
+  ...
+# Subtest: provider honors cancellation before reading the document
+ok 177 - provider honors cancellation before reading the document
+  ---
+  duration_ms: 0.461793
+  type: 'test'
+  ...
+# Subtest: provider returns no result on punctuation or canceled completion
+ok 178 - provider returns no result on punctuation or canceled completion
+  ---
+  duration_ms: 1.02741
+  type: 'test'
+  ...
+# Subtest: provider uses bundle target URI/ranges and rejects stale dependency snapshots
+ok 179 - provider uses bundle target URI/ranges and rejects stale dependency snapshots
+  ---
+  duration_ms: 18.633655
+  type: 'test'
+  ...
+# Subtest: record update bases, generic fields and standalone try statements retain local navigation
+ok 180 - record update bases, generic fields and standalone try statements retain local navigation
+  ---
+  duration_ms: 71.058896
+  type: 'test'
+  ...
+# Subtest: unknown or repeated update fields and misplaced spreads do not produce navigation
+ok 181 - unknown or repeated update fields and misplaced spreads do not produce navigation
+  ---
+  duration_ms: 65.123847
+  type: 'test'
+  ...
+# Subtest: parenthesized standalone try keeps navigation and compound discarded expressions are rejected
+ok 182 - parenthesized standalone try keeps navigation and compound discarded expressions are rejected
+  ---
+  duration_ms: 12.838357
+  type: 'test'
+  ...
+1..182
+# tests 182
+# suites 0
+# pass 182
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2420.977964

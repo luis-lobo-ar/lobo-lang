@@ -1,0 +1,11 @@
+--- good
++++ false-checked
+@@ -793,7 +793,7 @@
+                 problem = draft.check().err();
+             }
+         }
+-        let mut receipt = json!({"format":"lobo-author/0.1","status":if problem.is_none(){"ok"}else{"invalid_candidate"},"checked":problem.is_none(),"requested_base":snapshot.base,"base":draft.base,"root":paths[0],"sources":paths[1..],"tests":tests,"environment":environment()?,"originals_modified":false,"draft":output,"diff":{"before":before,"after":paths[0],"before_sha256":digest(snapshot.inputs[0].source.text.as_bytes()),"after_sha256":digest(edit.text.as_bytes())},"diagnostic":problem.as_ref().and_then(|p|p.get("diagnostic")),"execution_evidence":null});
++        let mut receipt = json!({"format":"lobo-author/0.1","status":if problem.is_none(){"ok"}else{"invalid_candidate"},"checked":true,"requested_base":snapshot.base,"base":draft.base,"root":paths[0],"sources":paths[1..],"tests":tests,"environment":environment()?,"originals_modified":false,"draft":output,"diff":{"before":before,"after":paths[0],"before_sha256":digest(snapshot.inputs[0].source.text.as_bytes()),"after_sha256":digest(edit.text.as_bytes())},"diagnostic":problem.as_ref().and_then(|p|p.get("diagnostic")),"execution_evidence":null});
+         receipt["receipt"] = json!(output.join("receipt.json"));
+         let encoded = serde_json::to_vec(&receipt).unwrap();
+         let tmp = output.join("receipt.pending");

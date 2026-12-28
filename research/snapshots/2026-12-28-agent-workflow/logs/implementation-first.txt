@@ -1,0 +1,58 @@
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.5
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling lobo-lang v1.11.3 (/home/luis/dev/lobo-ar/lobo-lang)
+warning: unused import: `PathBuf`
+ --> src/agent_workflow.rs:6:103
+  |
+6 | use std::{collections::{BTreeMap, BTreeSet}, fs::{self, OpenOptions}, io::{Read, Write}, path::{Path, PathBuf}};
+  |                                                                                                       ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `lobo-lang` (lib) generated 1 warning (run `cargo fix --lib -p lobo-lang` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.73s
+     Running tests/agent_workflow.rs (target/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)
+
+running 9 tests
+test context_budget_reports_omissions_and_keeps_required_root_facts ... ok
+test context_resolves_checked_relationships_contracts_and_ids_without_writes ... FAILED
+test context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged ... ok
+test author_requires_a_current_base_and_never_overwrites_an_existing_draft ... ok
+test request_shape_is_strict_and_invalid_patches_leave_no_output ... ok
+test context_revision_includes_exact_identity_bytes_and_is_portable_between_locations ... ok
+test failed_author_retains_the_draft_diagnostic_and_original_identity_bindings ... FAILED
+test author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids ... ok
+test author_explicit_rename_keeps_id_while_implicit_rename_fails ... ok
+
+failures:
+
+---- context_resolves_checked_relationships_contracts_and_ids_without_writes stdout ----
+
+thread 'context_resolves_checked_relationships_contracts_and_ids_without_writes' (311531) panicked at tests/agent_workflow.rs:36:5:
+assertion `left == right` failed
+  left: Null
+ right: "helper.double"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- failed_author_retains_the_draft_diagnostic_and_original_identity_bindings stdout ----
+
+thread 'failed_author_retains_the_draft_diagnostic_and_original_identity_bindings' (311533) panicked at tests/agent_workflow.rs:85:108:
+assertion `left == right` failed
+  left: Object {"base": String("lobo-revision/0.1:2579f12a3abf1a609a16484de1f4dbbf50ceb69819ef603ad78ba384b37b9084"), "checked": Bool(false), "diagnostic": Object {"code": String("compile.type.mismatch"), "message": String("types must match exactly"), "phase": String("check"), "range": Object {"end": Object {"byte": Number(59), "character": Number(59), "line": Number(0)}, "start": Object {"byte": Number(55), "character": Number(55), "line": Number(0)}}, "source": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/root/app.lobo"), "subject": String("app.main")}, "diff": Object {"after": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/root/app.lobo"), "after_sha256": String("d0eea09a28890705a817f6b18c55ebabc1cd8cf262d1acf294427703aedd7d33"), "before": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/original/app.lobo"), "before_sha256": String("b40cca96a6161a82a12f8ea348cc9979fa314f4565912be432d390696082de02")}, "environment": Object {"checked_format": String("lobo-checked/1.0"), "compiler": String("1.11.3"), "language": String("core/1.11"), "protocol": String("lobo-agent/0.1"), "verification": String("static_only")}, "execution_evidence": Null, "format": String("lobo-author/0.1"), "originals_modified": Bool(false), "receipt": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/receipt.json"), "requested_base": String("lobo-revision/0.1:4ccec46257b6bdc860fedca79c45b1dcce98c02b1b6fbfbdfa98294ad5561ace"), "root": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/root/app.lobo"), "sources": Array [String("/tmp/lobo-workflow-311525-1798420455272734934/failed/sources/1/helper.lobo")], "status": String("invalid_candidate"), "tests": Null}
+ right: Object {"base": String("lobo-revision/0.1:2579f12a3abf1a609a16484de1f4dbbf50ceb69819ef603ad78ba384b37b9084"), "checked": Bool(false), "diagnostic": Object {"code": String("compile.type.mismatch"), "message": String("types must match exactly"), "phase": String("check"), "range": Object {"end": Object {"byte": Number(59), "character": Number(59), "line": Number(0)}, "start": Object {"byte": Number(55), "character": Number(55), "line": Number(0)}}, "source": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/root/app.lobo"), "subject": String("app.main")}, "diff": Object {"after": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/root/app.lobo"), "after_sha256": String("d0eea09a28890705a817f6b18c55ebabc1cd8cf262d1acf294427703aedd7d33"), "before": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/original/app.lobo"), "before_sha256": String("b40cca96a6161a82a12f8ea348cc9979fa314f4565912be432d390696082de02")}, "draft": String("/tmp/lobo-workflow-311525-1798420455272734934/failed"), "environment": Object {"checked_format": String("lobo-checked/1.0"), "compiler": String("1.11.3"), "language": String("core/1.11"), "protocol": String("lobo-agent/0.1"), "verification": String("static_only")}, "execution_evidence": Null, "format": String("lobo-author/0.1"), "originals_modified": Bool(false), "receipt": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/receipt.json"), "requested_base": String("lobo-revision/0.1:4ccec46257b6bdc860fedca79c45b1dcce98c02b1b6fbfbdfa98294ad5561ace"), "root": String("/tmp/lobo-workflow-311525-1798420455272734934/failed/root/app.lobo"), "sources": Array [String("/tmp/lobo-workflow-311525-1798420455272734934/failed/sources/1/helper.lobo")], "status": String("invalid_candidate"), "tests": Null}
+
+
+failures:
+    context_resolves_checked_relationships_contracts_and_ids_without_writes
+    failed_author_retains_the_draft_diagnostic_and_original_identity_bindings
+
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `--test agent_workflow`

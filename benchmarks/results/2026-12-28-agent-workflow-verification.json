@@ -1,0 +1,81 @@
+{
+  "format": "lobo-agent-workflow-verification/0.1",
+  "date": "2026-12-28",
+  "version": "1.11.3",
+  "core": "1.11",
+  "baseline_commit": "bb827cae66495666f4a45b10f1e4330d722c2e6e",
+  "producer": "Local unsigned Codex-assisted engineering run; account luis-lobo-ar",
+  "status": "pass",
+  "compiler_tests": 334,
+  "new_cli_tests": 22,
+  "editor_tests": 182,
+  "harness_tests": 93,
+  "research_tests": 15,
+  "conformance": {
+    "cases": 8,
+    "adapters": 2,
+    "details": {
+      "implementation_defects": 4,
+      "logs": "target/agent-workflow-evidence/conformance/run-91b_7zy3",
+      "model_defects": 9,
+      "models": 2,
+      "proof_defects": 3,
+      "proofs": 1,
+      "scope": "Abstract policy proof plus finite model/real CLI controls; no mechanical filesystem/compiler refinement proof",
+      "spec_challenge": true
+    },
+    "receipt": "research/snapshots/2026-12-28-agent-workflow/logs/conformance-final-head.json"
+  },
+  "native": {
+    "checked_equivalent_to_frozen": true,
+    "backends": [
+      "c",
+      "llvm"
+    ],
+    "result": 43,
+    "compiler_sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8"
+  },
+  "preservation": {
+    "status": "pass",
+    "baseline_commit": "bb827cae66495666f4a45b10f1e4330d722c2e6e",
+    "prior_entry_objects": 50,
+    "prior_pins": 195,
+    "old_protected_inputs_verified_at_baseline": 400,
+    "frozen_files": {
+      "benchmarks/private-evidence/matched-study-20261123/freeze/lobo": "8d9f84530b8d34a6a72597d25befc249a604430a6569656b4184721e1e444d9d",
+      "docs/agent-reference/1.11.2/concepts.json": "393f075c8bb9db80227461135fa30cfa282de86e39db3f379c841a75dac63f55",
+      ".agents/skills/lobo-development/SKILL.md": "804a12e43f79bef059243f88e474266890c785d02df034645cbab88da50a52b5",
+      ".agents/skills/lobo-development-v2/SKILL.md": "e7877b0ce0ab304eaf60fc9f6f9435b254519d43655a0a18c1d569d1bfc4a352",
+      ".agents/skills/lobo-development-v3/SKILL.md": "9b635ae596915aee28ff692884156eac85379d62c661b08c25c366ef0ec22b20"
+    },
+    "scope": "Old registered protected product bytes checked at baseline Git revision; evolving CLI is deliberately not claimed byte-identical to baseline."
+  },
+  "artifacts": {
+    "compiler": {
+      "path": "dist/lobo-1.11.3/lobo",
+      "bytes": 11387192,
+      "sha256": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8"
+    },
+    "extension": {
+      "path": "dist/lobo-syntax-1.11.3.vsix",
+      "bytes": 41960,
+      "sha256": "22f659d002dae9170c897404e36cfefc477f3859710681edd4830b784281283e"
+    }
+  },
+  "source_manifest": "research/snapshots/2026-12-28-agent-workflow/source-manifest.json",
+  "raw_archive": {
+    "path": "benchmarks/private-evidence/agent-workflow-20261228/raw-evidence.tar.gz",
+    "sha256": "7d3236f2a8874263e956916a661762519fb58ea336f6e1b502741e25293be41b",
+    "bytes": 235196,
+    "files": 506,
+    "verified_member_bytes": true,
+    "local_only": true,
+    "backup": false
+  },
+  "limits": [
+    "No agent trial or performance/token benefit measured",
+    "Finite abstract models and Lean policy proofs; no mechanical implementation refinement",
+    "No crash-durable in-place application or adversarial filesystem guarantee",
+    "Historical research pins unchanged; current product intentionally evolves"
+  ]
+}

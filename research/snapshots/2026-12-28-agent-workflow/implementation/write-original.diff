@@ -1,0 +1,10 @@
+--- good
++++ write-original
+@@ -718,6 +718,7 @@
+         .create(&output)
+         .map_err(|e| error("workflow.output_exists", e))?;
+     let result = (|| {
++fs::write(&snapshot.inputs[0].source.name, edit.text.as_bytes()).map_err(|e|error("workflow.output_write",e))?;
+         fs::create_dir(output.join("original")).map_err(|e| error("workflow.output_write", e))?;
+         let before = output.join("original").join(&snapshot.inputs[0].filename);
+         write_new(&before, snapshot.inputs[0].source.text.as_bytes())?;

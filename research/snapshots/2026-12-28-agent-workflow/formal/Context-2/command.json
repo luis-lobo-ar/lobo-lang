@@ -1,0 +1,26 @@
+{
+  "model": "Context",
+  "mode": 2,
+  "expected": "Budget",
+  "ok": true,
+  "command": [
+    "java",
+    "-XX:ActiveProcessorCount=1",
+    "-Xmx256m",
+    "-cp",
+    "/home/luis/.cache/nubing-verification/tla2tools-1.7.4.jar",
+    "tlc2.TLC",
+    "-workers",
+    "1",
+    "-seed",
+    "20261228",
+    "-config",
+    "run.cfg",
+    "-metadir",
+    "/tmp/lobo-workflow-tlc-5d92nbmp",
+    "Context"
+  ],
+  "exit_code": 12,
+  "stdout": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)\nWarning: Please run the Java VM which executes TLC with a throughput optimized garbage collector by passing the \"-XX:+UseParallelGC\" property.\n(Use the -nowarning option to disable this warning.)\nRunning breadth-first search Model-Checking with fp 4 and seed 20261228 with 1 worker on 1 cores with 247MB heap and 64MB offheap memory [pid: 470257] (Linux 6.8.0-155-generic amd64, Amazon.com Inc. 11.0.30 x86_64, MSBDiskFPSet, DiskStateQueue).\nParsing file /home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-evidence/conformance/run-91b_7zy3/formal/Context-2/Context.tla\nParsing file /tmp/Naturals.tla\nParsing file /tmp/TLC.tla\nParsing file /tmp/Sequences.tla\nParsing file /tmp/FiniteSets.tla\nSemantic processing of module Naturals\nSemantic processing of module Sequences\nSemantic processing of module FiniteSets\nSemantic processing of module TLC\nSemantic processing of module Context\nStarting... (2026-12-27 19:56:14)\nImplied-temporal checking--satisfiability problem has 1 branches.\nComputing initial states...\nComputed 2 initial states...\nComputed 4 initial states...\nFinished computing initial states: 6 distinct states generated at 2026-12-27 19:56:14.\nError: Invariant Budget is violated.\nError: The behavior up to this point is:\nState 1: <Initial predicate>\n/\\ root = FALSE\n/\\ facts = FALSE\n/\\ budget = 2\n/\\ status = \"pending\"\n/\\ phase = \"pending\"\n/\\ matches = TRUE\n/\\ bytes = 0\n\nState 2: <Resolve line 8, col 12 to line 15, col 42 of module Context>\n/\\ root = TRUE\n/\\ facts = TRUE\n/\\ budget = 2\n/\\ status = \"ok\"\n/\\ phase = \"done\"\n/\\ matches = TRUE\n/\\ bytes = 3\n\n10 states generated, 10 distinct states found, 5 states left on queue.\nThe depth of the complete state graph search is 2.\nThe average outdegree of the complete state graph is 1 (minimum is 1, the maximum 1 and the 95th percentile is 1).\nFinished in 00s at (2026-12-27 19:56:14)\n",
+  "stderr": ""
+}

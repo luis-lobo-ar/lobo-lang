@@ -1,0 +1,1 @@
+{"format":"lobo-edit/0.1","text":"module demo;\nuse math { double };\nfn main(n:I64)->I64 requires {n>=0 && n<=1000000} ensures {result==n+n+1} {increment(double(n))}\nfn increment(n:I64)->I64 {n+1}\n"}

@@ -1,0 +1,11 @@
+--- good
++++ overlap-original-namespace
+@@ -700,7 +700,7 @@
+             &metadata.with_extension("json.lock"),
+             &metadata.with_extension("json.tmp"),
+         ] {
+-            if output == *reserved {
++            if false && output == *reserved {
+                 return Err(error(
+                     "workflow.output_overlap",
+                     "output must not occupy an original source or identity namespace",

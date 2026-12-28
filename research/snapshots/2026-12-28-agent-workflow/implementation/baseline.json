@@ -1,0 +1,17 @@
+{
+  "kind": "baseline",
+  "test": null,
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--test",
+    "agent_workflow",
+    "--",
+    "--test-threads=2"
+  ],
+  "ok": true,
+  "exit_code": 0,
+  "stdout": "\nrunning 22 tests\ntest an_inline_id_retarget_is_not_accepted_as_a_valid_edit ... ok\ntest a_failed_draft_can_be_repaired_using_its_own_revision ... ok\ntest author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids ... ok\ntest author_explicit_rename_keeps_id_while_implicit_rename_fails ... ok\ntest author_requires_a_current_base_and_never_overwrites_an_existing_draft ... ok\ntest checked_record_types_contract_calls_and_inverse_callers_are_visible ... ok\ntest competing_authors_have_one_winner_and_preserve_the_completed_receipt ... ok\ntest context_binds_the_running_compiler_and_bounds_diagnostics_too ... ok\ntest context_budget_reports_omissions_and_keeps_required_root_facts ... ok\ntest context_resolves_checked_relationships_contracts_and_ids_without_writes ... ok\ntest context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged ... ok\ntest context_revision_includes_exact_identity_bytes_and_is_portable_between_locations ... ok\ntest declaration_and_dependency_digests_distinguish_implementation_from_unrelated_changes ... ok\ntest declared_test_links_are_revision_bound_and_never_claim_execution ... ok\ntest failed_author_retains_the_draft_diagnostic_and_original_identity_bindings ... ok\ntest module_inventory_names_the_entrypoints_and_source_binding_lookup_is_pure ... ok\ntest function_references_are_not_misreported_as_direct_calls_and_dynamic_targets_stay_unknown ... ok\ntest native_actions_and_operations_are_described_without_execution ... ok\ntest new_managed_source_can_be_initialized_by_author_and_frozen_sources_stay_read_only ... ok\ntest request_shape_is_strict_and_invalid_patches_leave_no_output ... ok\ntest output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot ... ok\ntest symlink_inputs_and_outputs_are_rejected_without_touching_the_target ... ok\n\ntest result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 30.59s\n\n",
+  "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.12s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\n"
+}

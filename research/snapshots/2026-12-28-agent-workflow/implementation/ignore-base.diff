@@ -1,0 +1,11 @@
+--- good
++++ ignore-base
+@@ -821,7 +821,7 @@
+     let o = options(args)?;
+     let result = (|| {
+         let snapshot = Snapshot::load(&o.paths, o.tests.as_deref())?;
+-        snapshot.guard(o.base.as_deref())?;
++        
+         match args[0].as_str() {
+             "context" => context(&snapshot, &o),
+             "author" => author(&snapshot, &o),

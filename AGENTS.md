@@ -1,5 +1,14 @@
 # Working on Lobo
 
+Decision0076 implements compiler/extension1.11.3, Core1.11 unchanged: bounded `lobo context` and
+revision-guarded `lobo author` creating new inspectable drafts with identity sync/static check.
+Read docs/agent-workflow.md and research/agent-workflow-2026-12-28.md. Preserve original inputs,
+stable IDs, frozen1.11.2 compiler, registered trials, tested skills/reference graph and every prior paper
+object/pin. New CLI source is intentionally outside the historical product freeze. No new model trials,
+syntax/provider changes, persistent store, automatic evidence reuse or in-place adoption are selected.
+Maintain tests/agent_workflow.rs and verification/agent-workflow with its strict Conformance contract;
+models/Lean are abstract policy checks, not Rust filesystem/compiler refinement. Stop at these two tools.
+
 Decision0075 is complete2026-12-27 UTC:36 fresh Blood/Lobo/Rust/Python assignments, same Luna/high
 120s/16commands/6checks. Primary Blood/Rust9/9, Lobo8/9, Python7/9; all24 development candidates pass.
 All37 usage records known; Blood/Lobo median paired tokens0.83894 on9 pairs; comprehension nearly equal.

@@ -1,0 +1,19 @@
+{
+  "kind": "write-original",
+  "test": "author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--test",
+    "agent_workflow",
+    "author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids",
+    "--",
+    "--test-threads=2",
+    "--exact"
+  ],
+  "ok": true,
+  "exit_code": 101,
+  "stdout": "\nrunning 1 test\ntest author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids ... FAILED\n\nfailures:\n\n---- author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids stdout ----\n\nthread 'author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids' (474165) panicked at tests/agent_workflow.rs:162:5:\nassertion `left == right` failed\n  left: [109, 111, 100, 117, 108, 101, 32, 97, 112, 112, 59, 32, 117, 115, 101, 32, 104, 101, 108, 112, 101, 114, 32, 123, 100, 111, 117, 98, 108, 101, 100, 125, 59, 32, 102, 110, 32, 109, 97, 105, 110, 40, 110, 58, 73, 54, 52, 41, 45, 62, 73, 54, 52, 32, 123, 97, 110, 115, 119, 101, 114, 40, 110, 41, 125, 32, 102, 110, 32, 97, 110, 115, 119, 101, 114, 40, 110, 58, 73, 54, 52, 41, 45, 62, 73, 54, 52, 32, 123, 100, 111, 117, 98, 108, 101, 100, 40, 110, 41, 43, 49, 125, 10]\n right: [109, 111, 100, 117, 108, 101, 32, 97, 112, 112, 59, 32, 117, 115, 101, 32, 104, 101, 108, 112, 101, 114, 32, 123, 32, 100, 111, 117, 98, 108, 101, 100, 32, 125, 59, 10, 102, 110, 32, 109, 97, 105, 110, 40, 110, 58, 73, 54, 52, 41, 45, 62, 73, 54, 52, 32, 114, 101, 113, 117, 105, 114, 101, 115, 32, 123, 110, 62, 61, 48, 125, 32, 101, 110, 115, 117, 114, 101, 115, 32, 123, 114, 101, 115, 117, 108, 116, 62, 61, 48, 125, 32, 123, 100, 111, 117, 98, 108, 101, 100, 40, 110, 41, 125, 10]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 2.22s\n\n",
+  "stderr": "   Compiling lobo-lang v1.11.3 (/tmp/lobo-workflow-mutants-gsgd1w77)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s\n     Running tests/agent_workflow.rs (/home/luis/dev/lobo-ar/lobo-lang/target/agent-workflow-mutant-build/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)\nerror: test failed, to rerun pass `--test agent_workflow`\n"
+}

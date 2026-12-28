@@ -80,7 +80,7 @@ standalone browser-host navigation is not implemented.
 From the Lobo repository root, after building the package:
 
 ```sh
-code --install-extension dist/lobo-syntax-1.11.2.vsix
+code --install-extension dist/lobo-syntax-1.11.3.vsix
 ```
 
 Or open VS Code's Extensions view, choose **Install from VSIX...** from the menu, and select that file.
@@ -267,3 +267,8 @@ missing-action squiggle on serve(...), then repair it. No new grammar token is i
 
 Compiler/extension 1.11.2 add typed OS and SQLite permission sets without changing Core 1.11.
 The maintained HTTP apps use named permission profiles. See [typed permissions](../../decisions/0062-typed-permissions.md).
+
+Compiler1.11.3 adds terminal-only semantic context and new-draft authoring commands; Core1.11 syntax,
+highlighting/navigation and diagnostics protocol stay unchanged. See
+[the tooling guide](../../docs/agent-workflow.md). The extension does not automatically run authoring or
+modify source/identities. Frozen1.11.2 packages and research fixtures remain historical artifacts.

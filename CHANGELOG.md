@@ -1,5 +1,18 @@
 # Lobo change ledger
 
+## 2026-12-28 — Semantic context and draft authoring (1.11.3)
+
+- Add bounded checked semantic queries with stable IDs, signatures/actions/contracts, calls/references,
+  types, explicit unknowns, declared unexecuted test links and exact revision/compiler content keys.
+- Add root edit, identity sync and check in one `lobo author` call. It writes a new draft directory,
+  preserves original sources and IDs, retains invalid candidates/receipts, and rejects stale bases,
+  occupied outputs and collisions with original metadata paths.
+- Keep Core1.11 and native generation unchanged; synchronize CLI docs, extension package1.11.3,
+  tests, abstract TLC/Lean policy checks, compiled fault controls and Conformance scenarios.
+- Preserve the frozen research compiler,50 prior paper objects/195pins and old registered inputs/results.
+  No new agent experiment or token/performance improvement is claimed. See
+  [implementation evidence](research/agent-workflow-2026-12-28.md) and decision0076.
+
 ## 2026-12-27 — Complete four-language Blood pilot
 
 Completed36 registered Luna/high attempts: Blood/Rust9/9, Lobo8/9, Python7/9; all24 development

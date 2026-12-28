@@ -1,0 +1,30 @@
+   Compiling lobo-lang v1.11.3 (/home/luis/dev/lobo-ar/lobo-lang)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.71s
+     Running tests/agent_workflow.rs (target/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)
+
+running 22 tests
+test context_resolves_checked_relationships_contracts_and_ids_without_writes ... ok
+test context_budget_reports_omissions_and_keeps_required_root_facts ... ok
+test failed_author_retains_the_draft_diagnostic_and_original_identity_bindings ... ok
+test function_references_are_not_misreported_as_direct_calls_and_dynamic_targets_stay_unknown ... ok
+test context_binds_the_running_compiler_and_bounds_diagnostics_too ... ok
+test checked_record_types_contract_calls_and_inverse_callers_are_visible ... ok
+test module_inventory_names_the_entrypoints_and_source_binding_lookup_is_pure ... ok
+test an_inline_id_retarget_is_not_accepted_as_a_valid_edit ... ok
+test author_edits_syncs_and_checks_a_new_compilable_draft_preserving_original_ids ... ok
+test competing_authors_have_one_winner_and_preserve_the_completed_receipt ... ok
+test context_rejects_stale_bytes_even_when_the_declaration_id_is_unchanged ... ok
+test native_actions_and_operations_are_described_without_execution ... ok
+test author_requires_a_current_base_and_never_overwrites_an_existing_draft ... ok
+test context_revision_includes_exact_identity_bytes_and_is_portable_between_locations ... ok
+test author_explicit_rename_keeps_id_while_implicit_rename_fails ... ok
+test declaration_and_dependency_digests_distinguish_implementation_from_unrelated_changes ... ok
+test a_failed_draft_can_be_repaired_using_its_own_revision ... ok
+test declared_test_links_are_revision_bound_and_never_claim_execution ... ok
+test symlink_inputs_and_outputs_are_rejected_without_touching_the_target ... ok
+test request_shape_is_strict_and_invalid_patches_leave_no_output ... ok
+test new_managed_source_can_be_initialized_by_author_and_frozen_sources_stay_read_only ... ok
+test output_cannot_occupy_an_originals_absent_identity_sidecar_or_lock_slot ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.52s
+

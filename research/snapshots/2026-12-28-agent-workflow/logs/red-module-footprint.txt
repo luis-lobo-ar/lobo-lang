@@ -1,0 +1,24 @@
+   Compiling lobo-lang v1.11.3 (/home/luis/dev/lobo-ar/lobo-lang)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running tests/agent_workflow.rs (target/debug/deps/agent_workflow-6d6d5a2a87a7cf4c)
+
+running 1 test
+test module_inventory_names_the_entrypoints_and_source_binding_lookup_is_pure ... FAILED
+
+failures:
+
+---- module_inventory_names_the_entrypoints_and_source_binding_lookup_is_pure stdout ----
+
+thread 'module_inventory_names_the_entrypoints_and_source_binding_lookup_is_pure' (464120) panicked at tests/agent_workflow.rs:635:5:
+assertion `left == right` failed
+  left: Number(0)
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    module_inventory_names_the_entrypoints_and_source_binding_lookup_is_pure
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 21 filtered out; finished in 1.11s
+
+error: test failed, to rerun pass `--test agent_workflow`
