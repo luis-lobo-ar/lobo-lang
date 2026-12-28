@@ -1,5 +1,14 @@
 # Lobo change ledger
 
+## 2026-12-28 — Validation procedure assessment
+
+- Record observed detection/interpretation benefits separately from unmeasured coding efficiency and
+  net procedure ROI. The contract-order fix changes none of the four actual comprehension scores;
+  the trace audit reveals incomplete skill isolation. Seeded faults establish coverage, not natural
+  production defects or efficiency gains. No new model calls or primary-score changes.
+- Preserve all52prior paper objects/203pins, append local-053 and
+  [the assessment](research/procedure-evaluation-2026-12-28.md).
+
 ## 2026-12-28 — Fresh context/author availability pilot
 
 - Register six fresh construction/comprehension/change task pairs before12 Luna/high attempts;

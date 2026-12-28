@@ -1,0 +1,49 @@
+{
+  "format": "lobo-procedure-evaluation/0.1",
+  "date": "2026-12-28",
+  "kind": "Post-study observational assessment, not a matched validation-procedure experiment",
+  "study_commit": "1c83bfeba2a30ccd6be0aa3527efa47f2a556812",
+  "new_model_calls": 0,
+  "question": "Did the added validation procedure improve anything?",
+  "conclusion": "Observed benefit to issue detection and interpretation; coding correctness, speed, cost and net procedure ROI remain unproven.",
+  "observed_natural_findings": [
+    {
+      "stage": "Pre-registration grader regression",
+      "finding": "Set-valued helper contract domains were incorrectly order-sensitive",
+      "benefit": "Accept equivalent valid answers and reject booleans as integers",
+      "actual_scored_answers_affected": 0,
+      "evidence": "All four observed comprehension answers used canonical domain ordering; repair did not change any observed score"
+    },
+    {
+      "stage": "Post-run actual command audit",
+      "finding": "Successful unrelated global taskvm skill reads in four attempts despite expected temporary-home isolation",
+      "benefit": "Correct the isolation claim and prevent a clean-command causal interpretation of lower token use",
+      "successful_exposed_attempts": [
+        0,
+        7,
+        8,
+        9
+      ],
+      "prevented_exposure_before_trials": false
+    }
+  ],
+  "validation_only_findings": [
+    "Four deliberately injected native boundary faults rejected",
+    "Real-process synthetic quota/command/timeout violations rejected",
+    "Finite model/Lean/Python policy mutants rejected; no naturally occurring admission bug demonstrated by formal checks",
+    "Contract schema, synthetic launcher and post-run type-audit adapter errors repaired; these were validation tooling defects, not production-language defects"
+  ],
+  "limits": [
+    "No randomized with/without-validation-procedure comparison",
+    "No measured incremental procedure time/token/billing cost or net ROI",
+    "Original scored experiment compared command availability, not validation procedures",
+    "Both command arms6/6, context used once and author never; correctness ceiling/sparse uptake",
+    "Global skill isolation detected only after all trials, so the procedure improved detection rather than prevention"
+  ],
+  "recommendation": [
+    "Retain TDD, independent native oracle calibration, actual process probes and command/output audits",
+    "Verify the real agent environment and skill access before a future scored run; synthetic agents do not validate Codex skill discovery",
+    "Use formal policy checks for important admission/identity/budget invariants; passing proofs do not validate omitted environment assumptions",
+    "Measure added procedure cost and escaped errors before claiming net development efficiency; stronger isolation/new trials require separate selection"
+  ]
+}

@@ -1,5 +1,11 @@
 # Working on Lobo
 
+Paper local-053 is a post-study procedure assessment, not another experiment. Read
+research/procedure-evaluation-2026-12-28.md: issue detection/interpretation helped; no matched evidence
+of added procedure ROI or coding efficiency. The grader-order repair changes zero actual scores; trace
+audit detects isolation failure after trials. Formal seeded faults are coverage, not naturally found bugs.
+Preserve all52earlier objects/203pins and stop: stronger isolation/new procedure trials remain proposals.
+
 Decision0077 is complete2026-12-28:12 fresh Luna/high matched context/author availability attempts,
 same120s/16commands/6shared compiler requests. Both arms6/6, all808native observations/36comprehension
 items pass. All12 scored usages known; median paired tools/control tokens0.89575 on6pairs, mixed.
