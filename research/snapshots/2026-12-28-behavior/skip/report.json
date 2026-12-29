@@ -1,0 +1,78 @@
+{
+  "artifacts": {
+    "Machine.cfg": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575",
+    "Machine.lean": "c0c45706a77bc103853cfe511efb23d1166dfc2d28e3122a88b9f485a684df12",
+    "Machine.tla": "b5a8e28d889e458891a81bc5d3087cc2d48fa4fd0e84128b147e7186ff3feb7f",
+    "actions.mmd": "af9a142c3d829f3db85f026d0cb5f86d081637a33de7642ea5e567eda4dac545",
+    "c.json": "4a4f90761cda83bad78a27c2811569bd229bd5283ca2a59cf175174ae0b2a843",
+    "context.json": "434e5e55df0bc4e7b7ad208f960ea6174754dc613071b4bcb91e68098aef9bb0",
+    "contracts.json": "9beacc4f7f63abe61859ec67f546c3314fac2f7d9999a07119ae3da0ebcee454",
+    "dependencies.mmd": "af9a142c3d829f3db85f026d0cb5f86d081637a33de7642ea5e567eda4dac545",
+    "explorer.html": "13b3d23923a6869e747ea5363e4cf204fd62a1fd632e23372bc2662a18a96938",
+    "failure.json": "9fbe488cbe23a18288a028b4c84e05452473716ed8e76f0d97775cc22cd8b23c",
+    "graph.json": "f3d609ff3bc1e545b4a675825d181aad4369f34021546d6a27854d75156619dc",
+    "input.lobo": "4fa1ad06206cd57fa093e15f091132de2456ee77c8ebe65af1d8d546f1f380f1",
+    "input.loboc": "61fc4c4661bbdb0a7dbbc8555587d750c16731a47a8834b75df2bae2c03413a8",
+    "lean.log": "729be9be4ca875f0a38c3670849c4a3a136d16658358d05b6c11c54f9001c676",
+    "llvm.json": "4a4f90761cda83bad78a27c2811569bd229bd5283ca2a59cf175174ae0b2a843",
+    "permissions.mmd": "af9a142c3d829f3db85f026d0cb5f86d081637a33de7642ea5e567eda4dac545",
+    "policy.json": "06e98e62c298c17431720e57c6791e2c44afe56e9b3dfee514fc04a900b6d7a9",
+    "portrait.dot": "fdbc7c1b6f914934dbe8f9fbd120395a477bbace65b7e7b8349a98a2e2e372d4",
+    "portrait.svg": "b9d768d30c6f1eb0bfe0a7172bfebfbc3b45546b14b3f654cbbe886978a2bd46",
+    "requirements.mmd": "5ec9e2387d4bbe36fcb5091625fd73f6f0f74ada14fc27ac7fc1398b566e953f",
+    "sequence.mmd": "92261f1cf80fd35cd8da7c1c296e1f7e3ff31044f1efe8b2fa940f763a9b8267",
+    "states.dot": "7c05451d458d62df5c08ad2386603a8caf984414e13e28db512b392aa7d88ac4",
+    "states.mmd": "4447a6ff535a64a9c7e46d561e0ac696554f54d84e0bfdc16248ec6a90bc7d14",
+    "states.svg": "781ff01fdb8bb999861fa992de3ccf20ec46eb2d408ffc7a4c2a407e8fba2f25",
+    "tlc.log": "0decf3d0db40e23dde1f7f12470016a717ab62c0cdfd771cbb8ffcbfb7a794d9",
+    "types.mmd": "6186026ae3b4f79370859d1994fd4a2c7b419827c87868e2076777e113c8c782",
+    "verification.mmd": "98b5a8c4f647d55764d6b76ef01a42d609109097f30f3ea10b945a098e9ec0ff"
+  },
+  "base": "43fd176445a9c05d6590d25ab91c4171a6cca1e164bf71ebecf5c9c144577743",
+  "command": "verify",
+  "contracts_sha256": "9beacc4f7f63abe61859ec67f546c3314fac2f7d9999a07119ae3da0ebcee454",
+  "inputs": {
+    "input.lobo": "4fa1ad06206cd57fa093e15f091132de2456ee77c8ebe65af1d8d546f1f380f1",
+    "policy.json": "06e98e62c298c17431720e57c6791e2c44afe56e9b3dfee514fc04a900b6d7a9"
+  },
+  "lean": "unproven",
+  "native": {
+    "c": 31,
+    "llvm": 31
+  },
+  "pairs": 30,
+  "reachable": 5,
+  "status": "violated",
+  "tlc": "violated",
+  "tools": {
+    "c_binary": "f2d62c8e1732034d3c82becb6a8687968960e087670ec09ed416576e059d774f",
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "lean": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+    "llvm_binary": "5da0af3a3845f251b595f4661faf2dd085cb4e7fe0d969c8a5b2bf1741cb5c06",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "tlc": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "violations": [
+    {
+      "event": "Ship",
+      "events": [
+        "Pay",
+        "Ship"
+      ],
+      "expected": "Shipped",
+      "rule": "paid_shipping",
+      "state": "Paid",
+      "target": "Delivered"
+    },
+    {
+      "events": null,
+      "rule": "reachability",
+      "state": "Shipped"
+    }
+  ]
+}

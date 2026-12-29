@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant Client
+    participant Machine
+    Client->>Machine: Pay (Pending)
+    Machine-->>Client: Paid
+    Client->>Machine: Ship (Paid)
+    Machine-->>Client: Shipped
+    Client->>Machine: Deliver (Shipped)
+    Machine-->>Client: Delivered

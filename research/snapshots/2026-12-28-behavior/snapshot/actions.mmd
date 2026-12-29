@@ -1,0 +1,49 @@
+flowchart LR
+    N0["lobo.os.from_error_code"]
+    N1["lobo.os.to_error_code"]
+    N2["lobo.os.restrict_capability"]
+    N3["native.authorize"]
+    N2 -->|actions| N3
+    N4["lobo.os.restrict_permissions"]
+    N4 -->|actions| N3
+    N5["lobo.os.monotonic_ms"]
+    N6["clock.read"]
+    N5 -->|actions| N6
+    N7["lobo.os.random_bytes"]
+    N8["random.read"]
+    N7 -->|actions| N8
+    N9["lobo.os.listen"]
+    N10["net.listen"]
+    N9 -->|actions| N10
+    N11["lobo.os.connect"]
+    N12["net.connect"]
+    N11 -->|actions| N12
+    N13["lobo.os.accept"]
+    N14["net.accept"]
+    N13 -->|actions| N14
+    N15["lobo.os.port"]
+    N16["net.inspect"]
+    N15 -->|actions| N16
+    N17["lobo.os.read"]
+    N18["net.read"]
+    N17 -->|actions| N18
+    N19["lobo.os.write"]
+    N20["net.write"]
+    N19 -->|actions| N20
+    N21["lobo.os.shutdown_write"]
+    N21 -->|actions| N20
+    N22["lobo.os.close_listener"]
+    N23["net.close"]
+    N22 -->|actions| N23
+    N24["lobo.os.close_stream"]
+    N24 -->|actions| N23
+    N25["lobo.permissions.none"]
+    N26["lobo.permissions.one"]
+    N27["lobo.permissions.allow"]
+    N28["lobo.permissions.abi_mask"]
+    N29["lobo.permissions.restrict"]
+    N29 -->|actions| N3
+    N30["native.snapshot.main"]
+    N30 -->|actions| N6
+    N30 -->|actions| N3
+    N30 -->|actions| N8

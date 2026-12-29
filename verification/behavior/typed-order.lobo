@@ -1,0 +1,49 @@
+module typed_orders;
+
+use orders { Order, Event, initial, step };
+
+variant PendingPhase { Unpaid }
+variant PaidPhase { PaymentReceived }
+record OrderAt<T> { state: Order, phase: T }
+
+fn create() -> OrderAt<PendingPhase>
+ensures { result.state == Order::Pending }
+{
+  OrderAt { state: orders.initial(), phase: PendingPhase::Unpaid }
+}
+
+fn pay(order: OrderAt<PendingPhase>) -> OrderAt<PaidPhase>
+requires { order.state == Order::Pending }
+ensures { result.state == Order::Paid }
+{
+  OrderAt {
+    state: orders.step(order.state, Event::Pay),
+    phase: PaidPhase::PaymentReceived
+  }
+}
+
+fn ship(order: OrderAt<PaidPhase>) -> Order
+requires { order.state == Order::Paid }
+ensures { result == Order::Shipped }
+{
+  orders.step(order.state, Event::Ship)
+}
+
+fn main() -> Order {
+  ship(pay(create()))
+}
+
+identities {
+  module: "shop.typed",
+  orders.Order: "shop.order",
+  orders.Event: "shop.event",
+  orders.initial: "shop.initial",
+  orders.step: "shop.step",
+  PendingPhase: "shop.typed.pending",
+  PaidPhase: "shop.typed.paid",
+  OrderAt: "shop.typed.at",
+  create: "shop.typed.create",
+  pay: "shop.typed.pay",
+  ship: "shop.typed.ship",
+  main: "shop.typed.main"
+}

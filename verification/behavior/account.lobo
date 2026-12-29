@@ -1,0 +1,23 @@
+module accounts;
+
+fn withdraw(balance: I64, amount: I64) -> I64
+requires { balance >= 0 && amount >= 0 && amount <= balance }
+ensures { result >= 0 && result + amount == balance }
+{
+  balance - amount
+}
+
+fn deposit(balance: I64, amount: I64) -> I64
+requires {
+  balance >= 0 && amount > 0 && balance <= 9223372036854775807 - amount
+}
+ensures { result > balance && result - amount == balance }
+{
+  balance + amount
+}
+
+identities {
+  module: "bank.accounts",
+  withdraw: "bank.withdraw",
+  deposit: "bank.deposit"
+}

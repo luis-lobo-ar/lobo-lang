@@ -1,0 +1,58 @@
+{
+  "artifacts": {
+    "Contracts.lean": "b6ac692b2e9c85b7f1dfb7e79ec715348107f92c4bc5db7f3f8d13ae4989a362",
+    "actions.mmd": "0a7825da8130656c086fe2d6447a3cab8bb85242b3a87ade9854a94319bdd0e0",
+    "c.json": "893fee0dc08b1a0e969344b439775ded52ca75c87d6246afa64e6b7922d90579",
+    "context.json": "20c0a9af6bd8824f11035e57fd8c0acf7c51b8ec83dd3e7503226b431a7a1f48",
+    "contracts.json": "d9a2f90f9259dd5e50c57d92cabbd23405fc616cef9ca90e557b931ce94ef4de",
+    "dependencies.mmd": "0a7825da8130656c086fe2d6447a3cab8bb85242b3a87ade9854a94319bdd0e0",
+    "input.lobo": "96d049baa33c6d755f70a5d5adf337342ca4dd358530e077b8cdbf2720cce164",
+    "input.loboc": "c63c94b71585099215278d8d315a2cb2ba5d01d80b8efc47da2b073376a7055b",
+    "lean.log": "ee13b8ae1ba43d4d797a0fea978b9a8dcc81be41c567c43cb0aeaf6c5e5fff58",
+    "llvm.json": "893fee0dc08b1a0e969344b439775ded52ca75c87d6246afa64e6b7922d90579",
+    "permissions.mmd": "0a7825da8130656c086fe2d6447a3cab8bb85242b3a87ade9854a94319bdd0e0",
+    "policy.json": "55c671d0605e67df4687b0e0cea1e49809fe4e10eb84040aae69bda340db9290",
+    "verification.mmd": "2edf78e7b714f9f59232b48bb9e57bcd63ca768d96fc210faefde733f64f8f47"
+  },
+  "base": "9420aef0f14c93920b7f96372fc3bb0cae302a6f8408f8f7022f323904a147f6",
+  "command": "prove",
+  "contracts_sha256": "d9a2f90f9259dd5e50c57d92cabbd23405fc616cef9ca90e557b931ce94ef4de",
+  "inputs": {
+    "input.lobo": "96d049baa33c6d755f70a5d5adf337342ca4dd358530e077b8cdbf2720cce164",
+    "policy.json": "55c671d0605e67df4687b0e0cea1e49809fe4e10eb84040aae69bda340db9290"
+  },
+  "lean": "proved",
+  "native": {
+    "c": 2,
+    "llvm": 2
+  },
+  "obligations": {
+    "bank.deposit": {
+      "body_range": "proved",
+      "post_range": "proved",
+      "postcondition": "proved",
+      "pre_range": "proved",
+      "witness": "proved"
+    },
+    "bank.withdraw": {
+      "body_range": "proved",
+      "post_range": "proved",
+      "postcondition": "proved",
+      "pre_range": "proved",
+      "witness": "proved"
+    }
+  },
+  "status": "passed",
+  "tools": {
+    "c_binary": "eabcb6ad5647588a3a2f174d927a310372cae2dcbbc0054e2b251f7cabc5e737",
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "lean": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+    "llvm_binary": "4e17594de321433cd19bc8e4b34ceffbeecd65086fc841c8783fed3a4be743c7",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  }
+}

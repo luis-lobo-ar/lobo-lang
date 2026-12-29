@@ -1,0 +1,292 @@
+{
+  "lobo.os.accept": {
+    "actions": [
+      "net.accept"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "accept",
+    "native": [
+      "lobo.native.accept"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.close_listener": {
+    "actions": [
+      "net.close"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "close_listener",
+    "native": [
+      "lobo.native.close_listener"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.close_stream": {
+    "actions": [
+      "net.close"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "close_stream",
+    "native": [
+      "lobo.native.close_stream"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.connect": {
+    "actions": [
+      "net.connect"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "connect",
+    "native": [
+      "lobo.native.connect"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.from_error_code": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "from_error_code",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.listen": {
+    "actions": [
+      "net.listen"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "listen",
+    "native": [
+      "lobo.native.listen"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.monotonic_ms": {
+    "actions": [
+      "clock.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "monotonic_ms",
+    "native": [
+      "lobo.native.monotonic_ms"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.port": {
+    "actions": [
+      "net.inspect"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "port",
+    "native": [
+      "lobo.native.port"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.random_bytes": {
+    "actions": [
+      "random.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "random_bytes",
+    "native": [
+      "lobo.native.random_bytes"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.read": {
+    "actions": [
+      "net.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "read",
+    "native": [
+      "lobo.native.read"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.restrict_capability": {
+    "actions": [
+      "native.authorize"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "restrict_mask",
+    "native": [
+      "lobo.native.restrict_capability"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.restrict_permissions": {
+    "actions": [
+      "native.authorize"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code",
+      "lobo.permissions.restrict"
+    ],
+    "name": "restrict_capability",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.shutdown_write": {
+    "actions": [
+      "net.write"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "shutdown_write",
+    "native": [
+      "lobo.native.shutdown_write"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.to_error_code": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "to_error_code",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.os.write": {
+    "actions": [
+      "net.write"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.from_error_code"
+    ],
+    "name": "write",
+    "native": [
+      "lobo.native.write"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.abi_mask": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "abi_mask",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.allow": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "allow",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.none": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "none",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.one": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.permissions.allow",
+      "lobo.permissions.none"
+    ],
+    "name": "one",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.restrict": {
+    "actions": [
+      "native.authorize"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.permissions.abi_mask"
+    ],
+    "name": "restrict",
+    "native": [
+      "lobo.native.restrict_capability"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "native.snapshot.main": {
+    "actions": [
+      "clock.read",
+      "native.authorize",
+      "random.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.os.monotonic_ms",
+      "lobo.os.random_bytes",
+      "lobo.os.restrict_permissions",
+      "lobo.permissions.allow",
+      "lobo.permissions.one"
+    ],
+    "name": "main",
+    "native": [
+      "lobo.native.capability"
+    ],
+    "permission_mentions": [
+      "ClockRead",
+      "RandomRead"
+    ],
+    "references": []
+  }
+}

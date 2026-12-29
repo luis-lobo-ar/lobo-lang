@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lobo · State explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vh 5vw;color:#143444;background:#f8fafc;max-width:1250px;font:16px/1.55 system-ui,sans-serif}
+header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #ccdbe3}header b,small{letter-spacing:.11em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:20px 0 10px;letter-spacing:-.04em}p{margin:8px 0;color:#476575}
+svg{display:block;width:100%;height:auto;margin:auto;max-height:315px}
+.portrait{display:none}
+@media(max-width:720px){.portrait{display:block}.states{display:none}svg{max-height:365px}section{padding:14px}th,td{padding:7px 4px;font-size:13px}}
+.node.active path,.node.active polygon{fill:#124f58;stroke:#124f58}.node.active text{fill:white}
+button{background:white;color:#154954;font-weight:600;border:1px solid #b6cfd5;padding:9px 14px;border-radius:7px;cursor:pointer;font-size:14px}
+button:hover,button:focus-visible{outline:2px solid #079383}button.move{background:#115761;color:white}
+section{background:white;padding:22px;border:1px solid #d6e2e8;border-radius:12px;margin:14px 0}
+#events{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}#trace{overflow-wrap:anywhere}#message{min-height:1.5em}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th,td{padding:9px 8px;border-top:1px solid #d6e2e8}th,small{color:#476575}strong{font-size:24px}
+.bad{color:#a72717;background:#fff0ec}details{overflow:auto}summary{cursor:pointer;font-weight:650;padding-bottom:10px}
+</style>
+<header><b>LOBO &nbsp; / &nbsp; State explorer</b><code id="identity"></code></header>
+<h1>Follow a transition</h1>
+<p>Choose an event to step through the checked model. Filled buttons change the current state.</p>
+<div class="states"><svg width="699pt" height="213pt"
+ viewBox="0.00 0.00 699.00 213.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="states-graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 188.2)">
+<title>Machine</title>
+<polygon fill="#f8fafc" stroke="transparent" points="-25.2,25.2 -25.2,-188.2 673.8,-188.2 673.8,25.2 -25.2,25.2"/>
+<!-- __init -->
+<g id="states-node1" class="node">
+<title>__init</title>
+<ellipse fill="#e1f4fa" stroke="#235569" cx="1.8" cy="-50" rx="1.8" ry="1.8"/>
+</g>
+<!-- Pending -->
+<g id="states-node2" class="node">
+<title>Pending</title>
+<path fill="#e1f4fa" stroke="#235569" d="M99.6,-68C99.6,-68 52.6,-68 52.6,-68 46.6,-68 40.6,-62 40.6,-56 40.6,-56 40.6,-44 40.6,-44 40.6,-38 46.6,-32 52.6,-32 52.6,-32 99.6,-32 99.6,-32 105.6,-32 111.6,-38 111.6,-44 111.6,-44 111.6,-56 111.6,-56 111.6,-62 105.6,-68 99.6,-68"/>
+<text text-anchor="middle" x="76.1" y="-46.3" font-family="sans-serif" font-size="14.00">Pending</text>
+</g>
+<!-- __init&#45;&gt;Pending -->
+<g id="states-edge1" class="edge">
+<title>__init&#45;&gt;Pending</title>
+<path fill="none" stroke="#235569" d="M3.61,-50C6.62,-50 17.63,-50 30.13,-50"/>
+<polygon fill="#235569" stroke="#235569" points="30.35,-53.5 40.35,-50 30.35,-46.5 30.35,-53.5"/>
+</g>
+<!-- Paid -->
+<g id="states-node3" class="node">
+<title>Paid</title>
+<path fill="#e1f4fa" stroke="#235569" d="M259.1,-116C259.1,-116 229.1,-116 229.1,-116 223.1,-116 217.1,-110 217.1,-104 217.1,-104 217.1,-92 217.1,-92 217.1,-86 223.1,-80 229.1,-80 229.1,-80 259.1,-80 259.1,-80 265.1,-80 271.1,-86 271.1,-92 271.1,-92 271.1,-104 271.1,-104 271.1,-110 265.1,-116 259.1,-116"/>
+<text text-anchor="middle" x="244.1" y="-94.3" font-family="sans-serif" font-size="14.00">Paid</text>
+</g>
+<!-- Pending&#45;&gt;Paid -->
+<g id="states-edge2" class="edge">
+<title>Pending&#45;&gt;Paid</title>
+<path fill="none" stroke="#235569" d="M111.9,-60.06C139.84,-68.14 178.94,-79.45 207.17,-87.61"/>
+<polygon fill="#235569" stroke="#235569" points="206.47,-91.05 217.04,-90.47 208.41,-84.33 206.47,-91.05"/>
+<text text-anchor="middle" x="155.6" y="-82.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Pay </text>
+</g>
+<!-- Cancelled -->
+<g id="states-node4" class="node">
+<title>Cancelled</title>
+<path fill="#daf5e3" stroke="#235569" d="M272.6,-40C272.6,-40 215.6,-40 215.6,-40 209.6,-40 203.6,-34 203.6,-28 203.6,-28 203.6,-16 203.6,-16 203.6,-10 209.6,-4 215.6,-4 215.6,-4 272.6,-4 272.6,-4 278.6,-4 284.6,-10 284.6,-16 284.6,-16 284.6,-28 284.6,-28 284.6,-34 278.6,-40 272.6,-40"/>
+<path fill="none" stroke="#235569" d="M276.6,-44C276.6,-44 211.6,-44 211.6,-44 205.6,-44 199.6,-38 199.6,-32 199.6,-32 199.6,-12 199.6,-12 199.6,-6 205.6,0 211.6,0 211.6,0 276.6,0 276.6,0 282.6,0 288.6,-6 288.6,-12 288.6,-12 288.6,-32 288.6,-32 288.6,-38 282.6,-44 276.6,-44"/>
+<text text-anchor="middle" x="244.1" y="-18.3" font-family="sans-serif" font-size="14.00">Cancelled</text>
+</g>
+<!-- Pending&#45;&gt;Cancelled -->
+<g id="states-edge3" class="edge">
+<title>Pending&#45;&gt;Cancelled</title>
+<path fill="none" stroke="#235569" d="M111.85,-33.49C117.67,-31.3 123.72,-29.34 129.6,-28 148.84,-23.6 170.37,-21.72 189.47,-21.07"/>
+<polygon fill="#235569" stroke="#235569" points="189.59,-24.57 199.5,-20.83 189.42,-17.57 189.59,-24.57"/>
+<text text-anchor="middle" x="155.6" y="-31.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Cancel </text>
+</g>
+<!-- Shipped -->
+<g id="states-node5" class="node">
+<title>Shipped</title>
+<path fill="#e1f4fa" stroke="#235569" d="M448.1,-159C448.1,-159 402.1,-159 402.1,-159 396.1,-159 390.1,-153 390.1,-147 390.1,-147 390.1,-135 390.1,-135 390.1,-129 396.1,-123 402.1,-123 402.1,-123 448.1,-123 448.1,-123 454.1,-123 460.1,-129 460.1,-135 460.1,-135 460.1,-147 460.1,-147 460.1,-153 454.1,-159 448.1,-159"/>
+<text text-anchor="middle" x="425.1" y="-137.3" font-family="sans-serif" font-size="14.00">Shipped</text>
+</g>
+<!-- Paid&#45;&gt;Shipped -->
+<g id="states-edge4" class="edge">
+<title>Paid&#45;&gt;Shipped</title>
+<path fill="none" stroke="#235569" d="M271.13,-104.25C299.72,-111.12 346.12,-122.27 380.33,-130.49"/>
+<polygon fill="#235569" stroke="#235569" points="379.54,-133.89 390.08,-132.83 381.17,-127.09 379.54,-133.89"/>
+<text text-anchor="middle" x="334.6" y="-128.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Ship </text>
+</g>
+<!-- Refunded -->
+<g id="states-node6" class="node">
+<title>Refunded</title>
+<path fill="#daf5e3" stroke="#235569" d="M453.6,-83C453.6,-83 396.6,-83 396.6,-83 390.6,-83 384.6,-77 384.6,-71 384.6,-71 384.6,-59 384.6,-59 384.6,-53 390.6,-47 396.6,-47 396.6,-47 453.6,-47 453.6,-47 459.6,-47 465.6,-53 465.6,-59 465.6,-59 465.6,-71 465.6,-71 465.6,-77 459.6,-83 453.6,-83"/>
+<path fill="none" stroke="#235569" d="M457.6,-87C457.6,-87 392.6,-87 392.6,-87 386.6,-87 380.6,-81 380.6,-75 380.6,-75 380.6,-55 380.6,-55 380.6,-49 386.6,-43 392.6,-43 392.6,-43 457.6,-43 457.6,-43 463.6,-43 469.6,-49 469.6,-55 469.6,-55 469.6,-75 469.6,-75 469.6,-81 463.6,-87 457.6,-87"/>
+<text text-anchor="middle" x="425.1" y="-61.3" font-family="sans-serif" font-size="14.00">Refunded</text>
+</g>
+<!-- Paid&#45;&gt;Refunded -->
+<g id="states-edge5" class="edge">
+<title>Paid&#45;&gt;Refunded</title>
+<path fill="none" stroke="#235569" d="M271.31,-83.99C281.96,-78.96 294.57,-73.85 306.6,-71 327,-66.17 349.92,-64.25 370.07,-63.68"/>
+<polygon fill="#235569" stroke="#235569" points="370.39,-67.18 380.32,-63.5 370.26,-60.18 370.39,-67.18"/>
+<text text-anchor="middle" x="334.6" y="-74.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Refund </text>
+</g>
+<!-- Delivered -->
+<g id="states-node7" class="node">
+<title>Delivered</title>
+<path fill="#daf5e3" stroke="#235569" d="M632.6,-159C632.6,-159 576.6,-159 576.6,-159 570.6,-159 564.6,-153 564.6,-147 564.6,-147 564.6,-135 564.6,-135 564.6,-129 570.6,-123 576.6,-123 576.6,-123 632.6,-123 632.6,-123 638.6,-123 644.6,-129 644.6,-135 644.6,-135 644.6,-147 644.6,-147 644.6,-153 638.6,-159 632.6,-159"/>
+<path fill="none" stroke="#235569" d="M636.6,-163C636.6,-163 572.6,-163 572.6,-163 566.6,-163 560.6,-157 560.6,-151 560.6,-151 560.6,-131 560.6,-131 560.6,-125 566.6,-119 572.6,-119 572.6,-119 636.6,-119 636.6,-119 642.6,-119 648.6,-125 648.6,-131 648.6,-131 648.6,-151 648.6,-151 648.6,-157 642.6,-163 636.6,-163"/>
+<text text-anchor="middle" x="604.6" y="-137.3" font-family="sans-serif" font-size="14.00">Delivered</text>
+</g>
+<!-- Shipped&#45;&gt;Delivered -->
+<g id="states-edge6" class="edge">
+<title>Shipped&#45;&gt;Delivered</title>
+<path fill="none" stroke="#235569" d="M460.32,-141C485.83,-141 521.14,-141 550.32,-141"/>
+<polygon fill="#235569" stroke="#235569" points="550.36,-144.5 560.36,-141 550.36,-137.5 550.36,-144.5"/>
+<text text-anchor="middle" x="515.1" y="-144.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Deliver </text>
+</g>
+</g>
+</svg>
+</div><div class="portrait"><svg width="305pt" height="412pt"
+ viewBox="0.00 0.00 304.90 412.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="portrait-graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 386.8)">
+<title>Machine</title>
+<polygon fill="#f8fafc" stroke="transparent" points="-25.2,25.2 -25.2,-386.8 279.7,-386.8 279.7,25.2 -25.2,25.2"/>
+<!-- __init -->
+<g id="portrait-node1" class="node">
+<title>__init</title>
+<ellipse fill="#e1f4fa" stroke="#235569" cx="156" cy="-359.8" rx="1.8" ry="1.8"/>
+</g>
+<!-- Pending -->
+<g id="portrait-node2" class="node">
+<title>Pending</title>
+<path fill="#e1f4fa" stroke="#235569" d="M179.5,-321C179.5,-321 132.5,-321 132.5,-321 126.5,-321 120.5,-315 120.5,-309 120.5,-309 120.5,-297 120.5,-297 120.5,-291 126.5,-285 132.5,-285 132.5,-285 179.5,-285 179.5,-285 185.5,-285 191.5,-291 191.5,-297 191.5,-297 191.5,-309 191.5,-309 191.5,-315 185.5,-321 179.5,-321"/>
+<text text-anchor="middle" x="156" y="-299.3" font-family="sans-serif" font-size="14.00">Pending</text>
+</g>
+<!-- __init&#45;&gt;Pending -->
+<g id="portrait-edge1" class="edge">
+<title>__init&#45;&gt;Pending</title>
+<path fill="none" stroke="#235569" d="M156,-357.85C156,-354.49 156,-342.73 156,-331.05"/>
+<polygon fill="#235569" stroke="#235569" points="159.5,-331.02 156,-321.02 152.5,-331.02 159.5,-331.02"/>
+</g>
+<!-- Paid -->
+<g id="portrait-node3" class="node">
+<title>Paid</title>
+<path fill="#e1f4fa" stroke="#235569" d="M117,-230C117,-230 87,-230 87,-230 81,-230 75,-224 75,-218 75,-218 75,-206 75,-206 75,-200 81,-194 87,-194 87,-194 117,-194 117,-194 123,-194 129,-200 129,-206 129,-206 129,-218 129,-218 129,-224 123,-230 117,-230"/>
+<text text-anchor="middle" x="102" y="-208.3" font-family="sans-serif" font-size="14.00">Paid</text>
+</g>
+<!-- Pending&#45;&gt;Paid -->
+<g id="portrait-edge2" class="edge">
+<title>Pending&#45;&gt;Paid</title>
+<path fill="none" stroke="#235569" d="M145.17,-284.97C141.58,-279.27 137.59,-272.88 134,-267 128.44,-257.89 122.45,-247.84 117.17,-238.91"/>
+<polygon fill="#235569" stroke="#235569" points="120.07,-236.93 111.97,-230.09 114.03,-240.49 120.07,-236.93"/>
+<text text-anchor="middle" x="149.5" y="-255.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Pay </text>
+</g>
+<!-- Cancelled -->
+<g id="portrait-node4" class="node">
+<title>Cancelled</title>
+<path fill="#daf5e3" stroke="#235569" d="M238.5,-230C238.5,-230 181.5,-230 181.5,-230 175.5,-230 169.5,-224 169.5,-218 169.5,-218 169.5,-206 169.5,-206 169.5,-200 175.5,-194 181.5,-194 181.5,-194 238.5,-194 238.5,-194 244.5,-194 250.5,-200 250.5,-206 250.5,-206 250.5,-218 250.5,-218 250.5,-224 244.5,-230 238.5,-230"/>
+<path fill="none" stroke="#235569" d="M242.5,-234C242.5,-234 177.5,-234 177.5,-234 171.5,-234 165.5,-228 165.5,-222 165.5,-222 165.5,-202 165.5,-202 165.5,-196 171.5,-190 177.5,-190 177.5,-190 242.5,-190 242.5,-190 248.5,-190 254.5,-196 254.5,-202 254.5,-202 254.5,-222 254.5,-222 254.5,-228 248.5,-234 242.5,-234"/>
+<text text-anchor="middle" x="210" y="-208.3" font-family="sans-serif" font-size="14.00">Cancelled</text>
+</g>
+<!-- Pending&#45;&gt;Cancelled -->
+<g id="portrait-edge3" class="edge">
+<title>Pending&#45;&gt;Cancelled</title>
+<path fill="none" stroke="#235569" d="M166.41,-284.84C173.6,-272.99 183.35,-256.92 191.81,-242.98"/>
+<polygon fill="#235569" stroke="#235569" points="194.95,-244.56 197.14,-234.19 188.96,-240.92 194.95,-244.56"/>
+<text text-anchor="middle" x="213" y="-255.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Cancel </text>
+</g>
+<!-- Shipped -->
+<g id="portrait-node5" class="node">
+<title>Shipped</title>
+<path fill="#e1f4fa" stroke="#235569" d="M67,-135C67,-135 21,-135 21,-135 15,-135 9,-129 9,-123 9,-123 9,-111 9,-111 9,-105 15,-99 21,-99 21,-99 67,-99 67,-99 73,-99 79,-105 79,-111 79,-111 79,-123 79,-123 79,-129 73,-135 67,-135"/>
+<text text-anchor="middle" x="44" y="-113.3" font-family="sans-serif" font-size="14.00">Shipped</text>
+</g>
+<!-- Paid&#45;&gt;Shipped -->
+<g id="portrait-edge4" class="edge">
+<title>Paid&#45;&gt;Shipped</title>
+<path fill="none" stroke="#235569" d="M91.36,-193.94C82.67,-180 70.24,-160.07 60.29,-144.12"/>
+<polygon fill="#235569" stroke="#235569" points="63.03,-141.9 54.77,-135.26 57.09,-145.6 63.03,-141.9"/>
+<text text-anchor="middle" x="95.5" y="-160.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Ship </text>
+</g>
+<!-- Refunded -->
+<g id="portrait-node6" class="node">
+<title>Refunded</title>
+<path fill="#daf5e3" stroke="#235569" d="M188.5,-135C188.5,-135 131.5,-135 131.5,-135 125.5,-135 119.5,-129 119.5,-123 119.5,-123 119.5,-111 119.5,-111 119.5,-105 125.5,-99 131.5,-99 131.5,-99 188.5,-99 188.5,-99 194.5,-99 200.5,-105 200.5,-111 200.5,-111 200.5,-123 200.5,-123 200.5,-129 194.5,-135 188.5,-135"/>
+<path fill="none" stroke="#235569" d="M192.5,-139C192.5,-139 127.5,-139 127.5,-139 121.5,-139 115.5,-133 115.5,-127 115.5,-127 115.5,-107 115.5,-107 115.5,-101 121.5,-95 127.5,-95 127.5,-95 192.5,-95 192.5,-95 198.5,-95 204.5,-101 204.5,-107 204.5,-107 204.5,-127 204.5,-127 204.5,-133 198.5,-139 192.5,-139"/>
+<text text-anchor="middle" x="160" y="-113.3" font-family="sans-serif" font-size="14.00">Refunded</text>
+</g>
+<!-- Paid&#45;&gt;Refunded -->
+<g id="portrait-edge5" class="edge">
+<title>Paid&#45;&gt;Refunded</title>
+<path fill="none" stroke="#235569" d="M112.64,-193.94C120.68,-181.05 131.91,-163.04 141.42,-147.79"/>
+<polygon fill="#235569" stroke="#235569" points="144.46,-149.53 146.78,-139.19 138.52,-145.83 144.46,-149.53"/>
+<text text-anchor="middle" x="163" y="-160.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Refund </text>
+</g>
+<!-- Delivered -->
+<g id="portrait-node7" class="node">
+<title>Delivered</title>
+<path fill="#daf5e3" stroke="#235569" d="M72,-40C72,-40 16,-40 16,-40 10,-40 4,-34 4,-28 4,-28 4,-16 4,-16 4,-10 10,-4 16,-4 16,-4 72,-4 72,-4 78,-4 84,-10 84,-16 84,-16 84,-28 84,-28 84,-34 78,-40 72,-40"/>
+<path fill="none" stroke="#235569" d="M76,-44C76,-44 12,-44 12,-44 6,-44 0,-38 0,-32 0,-32 0,-12 0,-12 0,-6 6,0 12,0 12,0 76,0 76,0 82,0 88,-6 88,-12 88,-12 88,-32 88,-32 88,-38 82,-44 76,-44"/>
+<text text-anchor="middle" x="44" y="-18.3" font-family="sans-serif" font-size="14.00">Delivered</text>
+</g>
+<!-- Shipped&#45;&gt;Delivered -->
+<g id="portrait-edge6" class="edge">
+<title>Shipped&#45;&gt;Delivered</title>
+<path fill="none" stroke="#235569" d="M44,-98.94C44,-86.54 44,-69.38 44,-54.51"/>
+<polygon fill="#235569" stroke="#235569" points="47.5,-54.19 44,-44.19 40.5,-54.19 47.5,-54.19"/>
+<text text-anchor="middle" x="71.5" y="-65.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Deliver </text>
+</g>
+</g>
+</svg>
+</div>
+<section>
+<div class="row"><div><small>Current state</small><br><strong id="state"></strong></div>
+<nav><button id="undo">Undo</button><button id="reset">Reset</button></nav></div>
+<div id="events"></div>
+<div aria-live="polite" id="message"></div>
+<p id="trace"></p>
+</section>
+<section><details open><summary>Expected and observed transitions</summary>
+<table><thead><tr><th>From</th><th>Event</th><th>Expected</th><th>Model</th><th>Rule</th></tr></thead><tbody id="rows"></tbody></table>
+</details></section>
+<p>This view simulates a finite model. See the verification report for native observations and proof results.</p>
+<script>
+const model={"format": "lobo.behavior.graph/1", "step": "shop.step", "initial": "shop.initial", "start": "Pending", "state_type": "shop.order", "event_type": "shop.event", "states": ["Pending", "Paid", "Shipped", "Delivered", "Cancelled", "Refunded"], "events": ["Pay", "Cancel", "Ship", "Refund", "Deliver"], "terminal": ["Delivered", "Cancelled", "Refunded"], "actions": [], "permissions": [], "edges": [{"state": "Pending", "event": "Pay", "target": "Paid", "rule": "payment", "expected": "Paid"}, {"state": "Pending", "event": "Cancel", "target": "Cancelled", "rule": "cancellation", "expected": "Cancelled"}, {"state": "Pending", "event": "Ship", "target": "Pending", "rule": "unchanged", "expected": "Pending"}, {"state": "Pending", "event": "Refund", "target": "Pending", "rule": "unchanged", "expected": "Pending"}, {"state": "Pending", "event": "Deliver", "target": "Pending", "rule": "unchanged", "expected": "Pending"}, {"state": "Paid", "event": "Pay", "target": "Paid", "rule": "unchanged", "expected": "Paid"}, {"state": "Paid", "event": "Cancel", "target": "Paid", "rule": "unchanged", "expected": "Paid"}, {"state": "Paid", "event": "Ship", "target": "Shipped", "rule": "paid_shipping", "expected": "Shipped"}, {"state": "Paid", "event": "Refund", "target": "Refunded", "rule": "paid_refund", "expected": "Refunded"}, {"state": "Paid", "event": "Deliver", "target": "Paid", "rule": "unchanged", "expected": "Paid"}, {"state": "Shipped", "event": "Pay", "target": "Shipped", "rule": "unchanged", "expected": "Shipped"}, {"state": "Shipped", "event": "Cancel", "target": "Shipped", "rule": "unchanged", "expected": "Shipped"}, {"state": "Shipped", "event": "Ship", "target": "Shipped", "rule": "unchanged", "expected": "Shipped"}, {"state": "Shipped", "event": "Refund", "target": "Shipped", "rule": "unchanged", "expected": "Shipped"}, {"state": "Shipped", "event": "Deliver", "target": "Delivered", "rule": "delivery", "expected": "Delivered"}, {"state": "Delivered", "event": "Pay", "target": "Delivered", "rule": "terminal", "expected": "Delivered"}, {"state": "Delivered", "event": "Cancel", "target": "Delivered", "rule": "terminal", "expected": "Delivered"}, {"state": "Delivered", "event": "Ship", "target": "Delivered", "rule": "terminal", "expected": "Delivered"}, {"state": "Delivered", "event": "Refund", "target": "Delivered", "rule": "terminal", "expected": "Delivered"}, {"state": "Delivered", "event": "Deliver", "target": "Delivered", "rule": "terminal", "expected": "Delivered"}, {"state": "Cancelled", "event": "Pay", "target": "Cancelled", "rule": "terminal", "expected": "Cancelled"}, {"state": "Cancelled", "event": "Cancel", "target": "Cancelled", "rule": "terminal", "expected": "Cancelled"}, {"state": "Cancelled", "event": "Ship", "target": "Cancelled", "rule": "terminal", "expected": "Cancelled"}, {"state": "Cancelled", "event": "Refund", "target": "Cancelled", "rule": "terminal", "expected": "Cancelled"}, {"state": "Cancelled", "event": "Deliver", "target": "Cancelled", "rule": "terminal", "expected": "Cancelled"}, {"state": "Refunded", "event": "Pay", "target": "Refunded", "rule": "terminal", "expected": "Refunded"}, {"state": "Refunded", "event": "Cancel", "target": "Refunded", "rule": "terminal", "expected": "Refunded"}, {"state": "Refunded", "event": "Ship", "target": "Refunded", "rule": "terminal", "expected": "Refunded"}, {"state": "Refunded", "event": "Refund", "target": "Refunded", "rule": "terminal", "expected": "Refunded"}, {"state": "Refunded", "event": "Deliver", "target": "Refunded", "rule": "terminal", "expected": "Refunded"}], "paths": {"Pending": [], "Paid": ["Pay"], "Cancelled": ["Cancel"], "Shipped": ["Pay", "Ship"], "Refunded": ["Pay", "Refund"], "Delivered": ["Pay", "Ship", "Deliver"]}};
+const byId=id=>document.getElementById(id);
+let history=[];
+byId('identity').textContent=model.step;
+function render(){
+  const last=history.at(-1);
+  const state=last?last.target:model.start;
+  byId('state').textContent=state;
+  byId('undo').disabled=!last;
+  byId('events').replaceChildren();
+  for(const item of model.edges.filter(r=>r.state===state)){
+    const btn=document.createElement('button');
+    btn.textContent=item.event;
+    btn.className=item.target!==state?'move':'';
+    btn.onclick=()=>{history.push(item);render()};
+    byId('events').append(btn);
+  }
+  document.querySelectorAll('.node').forEach(el=>el.classList.toggle('active',el.querySelector('title').textContent===state));
+  const msg=byId('message');
+  msg.className=last&&last.expected!==state?'bad':'';
+  msg.textContent=last?last.rule+' · '+last.event+' → '+state+(last.expected!==state?' (expected '+last.expected+')':''):'Initial state';
+  byId('trace').textContent=[model.start,...history.map(e=>e.event+' → '+e.target)].join('  ·  ');
+}
+byId('undo').onclick=()=>{history.pop();render()};
+byId('reset').onclick=()=>{history=[];render()};
+for(const item of model.edges){
+  const tr=byId('rows').insertRow();
+  if(item.target!==item.expected) tr.className='bad';
+  for(const key of ['state','event','expected','target','rule'])tr.insertCell().textContent=item[key];
+}
+render();
+</script>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lobo · State explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vh 5vw;color:#143444;background:#f8fafc;max-width:1250px;font:16px/1.55 system-ui,sans-serif}
+header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #ccdbe3}header b,small{letter-spacing:.11em;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:20px 0 10px;letter-spacing:-.04em}p{margin:8px 0;color:#476575}
+svg{display:block;width:100%;height:auto;margin:auto;max-height:315px}
+.portrait{display:none}
+@media(max-width:720px){.portrait{display:block}.states{display:none}svg{max-height:365px}section{padding:14px}th,td{padding:7px 4px;font-size:13px}}
+.node.active path,.node.active polygon{fill:#124f58;stroke:#124f58}.node.active text{fill:white}
+button{background:white;color:#154954;font-weight:600;border:1px solid #b6cfd5;padding:9px 14px;border-radius:7px;cursor:pointer;font-size:14px}
+button:hover,button:focus-visible{outline:2px solid #079383}button.move{background:#115761;color:white}
+section{background:white;padding:22px;border:1px solid #d6e2e8;border-radius:12px;margin:14px 0}
+#events{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}#trace{overflow-wrap:anywhere}#message{min-height:1.5em}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th,td{padding:9px 8px;border-top:1px solid #d6e2e8}th,small{color:#476575}strong{font-size:24px}
+.bad{color:#a72717;background:#fff0ec}details{overflow:auto}summary{cursor:pointer;font-weight:650;padding-bottom:10px}
+</style>
+<header><b>LOBO &nbsp; / &nbsp; State explorer</b><code id="identity"></code></header>
+<h1>Follow a transition</h1>
+<p>Choose an event to step through the checked model. Filled buttons change the current state.</p>
+<!--DIAGRAM-->
+<section>
+<div class="row"><div><small>Current state</small><br><strong id="state"></strong></div>
+<nav><button id="undo">Undo</button><button id="reset">Reset</button></nav></div>
+<div id="events"></div>
+<div aria-live="polite" id="message"></div>
+<p id="trace"></p>
+</section>
+<section><details open><summary>Expected and observed transitions</summary>
+<table><thead><tr><th>From</th><th>Event</th><th>Expected</th><th>Model</th><th>Rule</th></tr></thead><tbody id="rows"></tbody></table>
+</details></section>
+<p>This view simulates a finite model. See the verification report for native observations and proof results.</p>
+<script>
+const model=/*GRAPH*/;
+const byId=id=>document.getElementById(id);
+let history=[];
+byId('identity').textContent=model.step;
+function render(){
+  const last=history.at(-1);
+  const state=last?last.target:model.start;
+  byId('state').textContent=state;
+  byId('undo').disabled=!last;
+  byId('events').replaceChildren();
+  for(const item of model.edges.filter(r=>r.state===state)){
+    const btn=document.createElement('button');
+    btn.textContent=item.event;
+    btn.className=item.target!==state?'move':'';
+    btn.onclick=()=>{history.push(item);render()};
+    byId('events').append(btn);
+  }
+  document.querySelectorAll('.node').forEach(el=>el.classList.toggle('active',el.querySelector('title').textContent===state));
+  const msg=byId('message');
+  msg.className=last&&last.expected!==state?'bad':'';
+  msg.textContent=last?last.rule+' · '+last.event+' → '+state+(last.expected!==state?' (expected '+last.expected+')':''):'Initial state';
+  byId('trace').textContent=[model.start,...history.map(e=>e.event+' → '+e.target)].join('  ·  ');
+}
+byId('undo').onclick=()=>{history.pop();render()};
+byId('reset').onclick=()=>{history=[];render()};
+for(const item of model.edges){
+  const tr=byId('rows').insertRow();
+  if(item.target!==item.expected) tr.className='bad';
+  for(const key of ['state','event','expected','target','rule'])tr.insertCell().textContent=item[key];
+}
+render();
+</script>
+</html>

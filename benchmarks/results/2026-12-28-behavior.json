@@ -1,0 +1,465 @@
+{
+  "format": "lobo.behavior.preview/1",
+  "date": "2026-12-28",
+  "timezone": "America/Chicago",
+  "baseline": "8fbe73fede1c952bdbaf47eb6d074a606e3c4f9d",
+  "compiler": "1.11.3",
+  "core": "1.11",
+  "participant_calls": 0,
+  "protected_hashes_unchanged": 264,
+  "earlier_paper_pins_unchanged": 205,
+  "checks": {
+    "cargo test --locked": 334,
+    "npm --prefix editors/vscode test": 182,
+    "python3 -B -m unittest discover -s research": 15,
+    "python3 -B -m unittest discover -s verification/behavior -v": 28,
+    "verification/behavior/demo.sh target/behavior-evidence/demo": 7,
+    "Chrome viewport widths": [
+      390,
+      1200
+    ],
+    "VS Code task command lines": 2,
+    "native reference examples": 8,
+    "skill validation": "passed",
+    "Ruff": "passed"
+  },
+  "preliminary": [
+    "missing .loboc suffix",
+    "missing native dependency closure",
+    "9 missing-command errors",
+    "8/9 before replacing funext by induction",
+    "9/9 after",
+    "11/12 before policy pin",
+    "unknown prove command",
+    "18/18",
+    "missing explorer, inspection and bundle support",
+    "21/21",
+    "missing signature pin and verification diagram",
+    "24/24",
+    "mobile minimum height failed, fixed by portrait rendering",
+    "24/24 final",
+    "three phase-typed tests failed before wrapper, then 3/3 and 4/4 including runtime guard",
+    "first cargo run interrupted with status 143, rerun from scratch",
+    "plain Text argument failed, corrected runner to UTF-8 hex"
+  ],
+  "environment": {
+    "Python": "3.12.3",
+    "Node": "22.19.0",
+    "Playwright": "1.64.1",
+    "Chrome": "159.0.8154.112",
+    "TLC": "2.19",
+    "Lean": "4.19.0",
+    "Graphviz": "2.43.0",
+    "Clang": "18.1.3",
+    "Java": "21.0.13.1"
+  },
+  "summary": {
+    "order": "3 theorems, 30 pairs, 31 distinct TLC states, 31 observations per backend",
+    "account": "10 obligations proved, 2 native witnesses per backend",
+    "skip": "paid_shipping violated, native replay Pay then Ship reaches Delivered",
+    "cycle": "trace agreement proved, temporal completion violated",
+    "overflow": "body_range unproven, native intermediate overflow reproduced"
+  },
+  "boundary": "Finite machines and selected pure I64 expressions. No compiler or runtime proof, no measured agent improvement.",
+  "local_logs": {
+    "all.log": "5c108115598dfc0b52f410f4149c425f83b1d4771473a51730e42bcff6f1f346",
+    "browser.log": "3ee42f5f74075d663dacfffb8af88f3270aad2067b2b47b883aea2ee1a4c0545",
+    "browser2.log": "3ee42f5f74075d663dacfffb8af88f3270aad2067b2b47b883aea2ee1a4c0545",
+    "bundle-red.log": "ea6891f8bf2ac225160d26dfae0b44c8b50ec854e0594e97b09b4773a850bbd6",
+    "cargo.log": "7c772ba445bbdacbceb87601e2f9f9ab5472c56faa55d3c57f1a4247fca4baf4",
+    "cargo2.log": "ab552b263d6209d7cbc53b6038b9726dd176055afe4cf1184ba7487c48695a79",
+    "cleanup.log": "7c439e742cbd099a52999593193b90fec4afa47a105ba43c1054db724e2c07bb",
+    "contract-red.log": "4b82ebd1315d96ac4b0a4e3fb27c4bdd0940bbe660d8a0df4b492070cac24ab7",
+    "demo.log": "ef76f182341f97d21ac0f6050e66a84faef7068a9633c6353390c3e774951fff",
+    "editor.log": "40bdbd649217e8254219d1fa73ec216104b2d16a1599f187fe5212786d04c79a",
+    "evidence-red.log": "346b8a96f607477165981bf0524c66ce49726165cdc14b856689b4c773fb4daa",
+    "final.log": "088159272a71424c4038a730cf7ceaa7931207d080376573b58d4135e0057db9",
+    "forged.log": "49c86f0398e474e18d3e6a652cf8b494e9cff302bd439a147f57a960b0b11362",
+    "mobile-red.log": "bce3929eeccea326d55231132539f67a69f41b3f9738bfa6d8779810328eaec3",
+    "overflow-control.log": "52e3c81dd9785efdcf800a818715078f7512dbd26bc75d6d4d44efd0dbe84315",
+    "pin-red.log": "106ecce55392e7b1a7a2e7fe3a375f5f8726c5a2678a2ce39b96c94c5d1836ac",
+    "red.log": "df81e2262441f01ea27daaab7dc418b680227011e31c5290a21d5a0ce5b66d07",
+    "research.log": "aa17d948c15d58020473ce93f3ab700789c97a3a9c3e50372416525de52ce74b",
+    "skills.log": "dd914d39ec29954301938e251c3c4abe27a80a5d17386f80721373b1ce07a9ae",
+    "skills2.log": "010d717f8dfded4c6ba1545f7d463e0be09241711300521af66f5cf4bf3d17a7",
+    "try1.log": "b575058291aa2575221c62b7ffe6da6c56743ce035514b80b8f246d81cb1ec21",
+    "try2.log": "109620223bed784c5e522dac5bd69b162a40801103824eafc1157260a8657ffb",
+    "try3.log": "92b6e7e112ebdaa5d1f459b03e867f3307a52cd185b7f335aabc91e1dd3a57ef",
+    "try4.log": "2a9e8c0d2d0f7be3711418a153332772dd6e3620f23ab91e47edee7f56bc0860",
+    "try5.log": "6b2a134e74930ccb83b0c96ef54ee515250ae316574e6f9f2a0dc90a852d20dc",
+    "try6.log": "e09069fae086ea3b787e9bfe6d26135249839a0b6b45949975b98a7e6f181b2f",
+    "typestate-red.log": "2cbbd41859661187cdb3c33327cc5c5414503b50eae11c77231b5337b4e1a340",
+    "typestate1.log": "97ecfb0deab21e073bbd59020b9ffa13dfc608d11d47ac17b6e57c53cada97d8",
+    "unpaid.log": "2d210628050d8c7d8a901785ed29d88c1ea723f9d6659cbe055d895d64274d42",
+    "view-red.log": "164d4f1e4c04f60cc1e77d9efa457b7c6ad0c128d0c21dea46e611c71a6038bb",
+    "vscode-tasks.log": "5794b8c35e73c9b25907fe253e30afb6754b276c9aa124326f14209f4e52a8f1"
+  },
+  "inputs": [
+    {
+      "path": "verification/behavior/README.md",
+      "sha256": "34e9e8dbf518834db5d2ed63d0df9d41824affab07d70da15d955e3eaef27aa5"
+    },
+    {
+      "path": "verification/behavior/account.lobo",
+      "sha256": "96d049baa33c6d755f70a5d5adf337342ca4dd358530e077b8cdbf2720cce164"
+    },
+    {
+      "path": "verification/behavior/account.policy.json",
+      "sha256": "55c671d0605e67df4687b0e0cea1e49809fe4e10eb84040aae69bda340db9290"
+    },
+    {
+      "path": "verification/behavior/contracts.py",
+      "sha256": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e"
+    },
+    {
+      "path": "verification/behavior/demo.sh",
+      "sha256": "ef60aedf4cb956cdb6c4afe121290e85d8983ffcf6470320931d5b6c7f3275c7"
+    },
+    {
+      "path": "verification/behavior/explorer.html.in",
+      "sha256": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09"
+    },
+    {
+      "path": "verification/behavior/generate.py",
+      "sha256": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4"
+    },
+    {
+      "path": "verification/behavior/lobo-verify",
+      "sha256": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63"
+    },
+    {
+      "path": "verification/behavior/machine.py",
+      "sha256": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3"
+    },
+    {
+      "path": "verification/behavior/order.lobo",
+      "sha256": "cade4776242e6326cf235ee9f676eeef5d54249eb676ab724e59c1e1fecb4259"
+    },
+    {
+      "path": "verification/behavior/order.policy.json",
+      "sha256": "06e98e62c298c17431720e57c6791e2c44afe56e9b3dfee514fc04a900b6d7a9"
+    },
+    {
+      "path": "verification/behavior/test-explorer.cjs",
+      "sha256": "ea6d0b20822e1ff547e3c2398a0300329f91e2087291e6c5be4935b17a84ab72"
+    },
+    {
+      "path": "verification/behavior/test_behavior.py",
+      "sha256": "d253b7ed62458fa37506badc4fc398405305bd42f5ae21deb124de94dea5b169"
+    },
+    {
+      "path": "verification/behavior/test_typestate.py",
+      "sha256": "6093be8bd1291ecc884a3170db0a468f6864e9b8d692981ffcec17fa078ec80c"
+    },
+    {
+      "path": "verification/behavior/typed-order.lobo",
+      "sha256": "0ac58a24255f4860434181b0bb7eb6587db12c9e033a051e7d396140628aaefc"
+    },
+    {
+      "path": "verification/behavior/views.py",
+      "sha256": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+    },
+    {
+      "path": ".vscode/tasks.json",
+      "sha256": "e24ef451e72350bc2de771e6b8f3d13b2e9f8e375e8f2d9bd026a99b4fefe29f"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "research/snapshots/2026-12-28-behavior/account/Contracts.lean",
+      "sha256": "b6ac692b2e9c85b7f1dfb7e79ec715348107f92c4bc5db7f3f8d13ae4989a362"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/account/c.json",
+      "sha256": "893fee0dc08b1a0e969344b439775ded52ca75c87d6246afa64e6b7922d90579"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/account/lean.log",
+      "sha256": "ee13b8ae1ba43d4d797a0fea978b9a8dcc81be41c567c43cb0aeaf6c5e5fff58"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/account/llvm.json",
+      "sha256": "893fee0dc08b1a0e969344b439775ded52ca75c87d6246afa64e6b7922d90579"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/account/report.json",
+      "sha256": "3f485c8a72f4163f643b6ec5d68b5cc6b97b31f6f28454dc3bd10af006f04386"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/account/verification.mmd",
+      "sha256": "2edf78e7b714f9f59232b48bb9e57bcd63ca768d96fc210faefde733f64f8f47"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/all.log",
+      "sha256": "5c108115598dfc0b52f410f4149c425f83b1d4771473a51730e42bcff6f1f346"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/browser2.log",
+      "sha256": "3ee42f5f74075d663dacfffb8af88f3270aad2067b2b47b883aea2ee1a4c0545"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/Machine.cfg",
+      "sha256": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/Machine.lean",
+      "sha256": "55239cfad7f7651bf7963e9bbd994a1cbffafec3d703c795d92343b1fbef9aa4"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/Machine.tla",
+      "sha256": "367c32b11d15cdfc2d9dc7e3d3a5754224e31cf1e7c98a7331c6acf667f0ae61"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/c.json",
+      "sha256": "d634674581ac9420f90750a9c65f2395249bd90bdbdfeb92545cbac1416c87c5"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/input.lobo",
+      "sha256": "15459baeeb0ccfa23d6cce9cc369a52fa8caff8865a1fe1bd349284f5a4ee7e7"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/lean.log",
+      "sha256": "322987a34d901f161c675318713b03d9f823e5c2ab5c5600e992acdf11a64c3a"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/llvm.json",
+      "sha256": "d634674581ac9420f90750a9c65f2395249bd90bdbdfeb92545cbac1416c87c5"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/policy.json",
+      "sha256": "19cc13f402e771ac215691da4ccc52a9003c40ce9656078a26cbc77f8c9f6850"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/report.json",
+      "sha256": "24dfbfb0fcce28631626a3d359810ce6e3bdeb1aeae6b98d2587cbaaf8c4bf24"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/tlc.log",
+      "sha256": "6935711e8687f50cd9ad4f4c21c95451bde65c9035caa64f54a2ce75ff39d2fe"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/cycle/verification.mmd",
+      "sha256": "c666b5fdd46dae95a2d557e95b9accf38e9adbd1f04ef2eddd3612ba6af853fb"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/final.log",
+      "sha256": "088159272a71424c4038a730cf7ceaa7931207d080376573b58d4135e0057db9"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/forged.log",
+      "sha256": "49c86f0398e474e18d3e6a652cf8b494e9cff302bd439a147f57a960b0b11362"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/Machine.cfg",
+      "sha256": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/Machine.lean",
+      "sha256": "e15b8dbb5159dd5a2fc156b7212954bb4cba1991a7b2a3c283d1c79b8b385935"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/Machine.tla",
+      "sha256": "9d95eef67587e95fe926847a62f017ea2af089b2997f10804c5a89275d0872ad"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/c.json",
+      "sha256": "26f0754c36faad75b397f953c8fd8a322a9b8a8a7fc39dc7845ff573b662c926"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/explorer.html",
+      "sha256": "c658b1f48700993dfedb07f38d932108e24418beb6ca6244049bb39017600a99"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/graph.json",
+      "sha256": "a8cb9e0de58cb0f303765da862bfe011e1b5a6d0387393d8d10b986af4334fce"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/lean.log",
+      "sha256": "322987a34d901f161c675318713b03d9f823e5c2ab5c5600e992acdf11a64c3a"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/llvm.json",
+      "sha256": "26f0754c36faad75b397f953c8fd8a322a9b8a8a7fc39dc7845ff573b662c926"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/report.json",
+      "sha256": "582fb36e14a54a5c11ba78aa250d07469902868fc3dc9b4ac77d491e4942a7eb"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/requirements.mmd",
+      "sha256": "7c4a88f5deb4dd89a11bd6a8dbe4977cc99b8f5a0c3e54cfa8b5afc961fdfa2b"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/sequence.mmd",
+      "sha256": "2d7250246d4023c9432f5368e57f813482064391e3bd4aa91b6af80ef93470e3"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/states.mmd",
+      "sha256": "005a94918079e54cfbfcd81b86bebaaa95076855c98bfa2e75a435e8d66a90e3"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/states.svg",
+      "sha256": "c32234578b330f2cbc75114881a7851a5cde09b3f9bca6602bbafbd63218433b"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/tlc.log",
+      "sha256": "a6d8f98a800c8e10fbc2b49ae3502e3f415d3f8f7c78dd34e1d4f2ac8df37a43"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/types.mmd",
+      "sha256": "6186026ae3b4f79370859d1994fd4a2c7b419827c87868e2076777e113c8c782"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order/verification.mmd",
+      "sha256": "9d69736e14ebf63145f3011694fe11cfd303fd80912b7dc98d6c2f486560648f"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order-1200.png",
+      "sha256": "bddaec297e3bcca67c7737d32d419d1ab960ef4ca8e9c10f752a23277f1f1017"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/order-390.png",
+      "sha256": "73564cbe98862aa1d38c0063acef4f627e7b15118840cee2ec207c3a121a38fb"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/overflow/Contracts.lean",
+      "sha256": "2a17a8fe50c3ef2978da77a8fb7b6222fb4ab07cf0844c6f8a460d7598679b10"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/overflow/input.lobo",
+      "sha256": "639d102774a14b282a22fb6aa6fa82902f57dc04602af4578265c448cc060ea6"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/overflow/lean.log",
+      "sha256": "aa9c25fae15c32bde5bf54af9c3768b2c9d677d4b513088699b8e11cd70bf969"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/overflow/policy.json",
+      "sha256": "55c671d0605e67df4687b0e0cea1e49809fe4e10eb84040aae69bda340db9290"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/overflow/report.json",
+      "sha256": "3cbba455bd6a1415b3d923f1bc5b0e0dc07c425b4ea417377a4dac597b2f9c6c"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/overflow/verification.mmd",
+      "sha256": "b2b60bfeaa16a2dcffafe479b84e7a71d0b8e851abbedbf397246523a3a17d7e"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/overflow-control.log",
+      "sha256": "52e3c81dd9785efdcf800a818715078f7512dbd26bc75d6d4d44efd0dbe84315"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/replay/Machine.cfg",
+      "sha256": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/replay/Machine.lean",
+      "sha256": "c0c45706a77bc103853cfe511efb23d1166dfc2d28e3122a88b9f485a684df12"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/replay/Machine.tla",
+      "sha256": "b5a8e28d889e458891a81bc5d3087cc2d48fa4fd0e84128b147e7186ff3feb7f"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/replay/c.json",
+      "sha256": "9e20e727aa109f20bb0c5fa17d6ab8ec07329caffd1b3553ab9a2f20143a91e7"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/replay/failure.json",
+      "sha256": "9fbe488cbe23a18288a028b4c84e05452473716ed8e76f0d97775cc22cd8b23c"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/replay/llvm.json",
+      "sha256": "9e20e727aa109f20bb0c5fa17d6ab8ec07329caffd1b3553ab9a2f20143a91e7"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/replay/report.json",
+      "sha256": "91e7af123d44d12d4ab9196887eddaefd72f9b774f189ce61147f6c3f00f9108"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/replay/verification.mmd",
+      "sha256": "dcd0f4819f3b9600771ab5f51c8c50c7282d4edf223ace7bafad1b719d2e81de"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/Machine.cfg",
+      "sha256": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/Machine.lean",
+      "sha256": "c0c45706a77bc103853cfe511efb23d1166dfc2d28e3122a88b9f485a684df12"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/Machine.tla",
+      "sha256": "b5a8e28d889e458891a81bc5d3087cc2d48fa4fd0e84128b147e7186ff3feb7f"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/c.json",
+      "sha256": "4a4f90761cda83bad78a27c2811569bd229bd5283ca2a59cf175174ae0b2a843"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/failure.json",
+      "sha256": "9fbe488cbe23a18288a028b4c84e05452473716ed8e76f0d97775cc22cd8b23c"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/input.lobo",
+      "sha256": "4fa1ad06206cd57fa093e15f091132de2456ee77c8ebe65af1d8d546f1f380f1"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/lean.log",
+      "sha256": "729be9be4ca875f0a38c3670849c4a3a136d16658358d05b6c11c54f9001c676"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/llvm.json",
+      "sha256": "4a4f90761cda83bad78a27c2811569bd229bd5283ca2a59cf175174ae0b2a843"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/policy.json",
+      "sha256": "06e98e62c298c17431720e57c6791e2c44afe56e9b3dfee514fc04a900b6d7a9"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/report.json",
+      "sha256": "ad2c87c0792e891f140e0b80c844731933be195f099dc4bf2fbce3a9ffd97bbe"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/tlc.log",
+      "sha256": "0decf3d0db40e23dde1f7f12470016a717ab62c0cdfd771cbb8ffcbfb7a794d9"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/skip/verification.mmd",
+      "sha256": "98b5a8c4f647d55764d6b76ef01a42d609109097f30f3ea10b945a098e9ec0ff"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/snapshot/actions.mmd",
+      "sha256": "134a4af5ee0c81b7ce7325fa9a10092b039a3360d4605d28c6c39d16baa86a81"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/snapshot/context.json",
+      "sha256": "339ff8466c67fbd12509e868cab388eb49a6ed14b08f01be9a077fb6775ffc28"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/snapshot/dependencies.mmd",
+      "sha256": "3ce6b050b86d49549a32141031d049c334af13e204a6e11a2171447c783edbb8"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/snapshot/permissions.mmd",
+      "sha256": "a7ab2aff8a4e8e5c06f0472788e499028d6d80600f409661b60c00719ebefa92"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/snapshot/report.json",
+      "sha256": "edea44482d962a945658ad6114567f400c41d7a90f9bef80742f0909d6a6dbc3"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/snapshot/verification.mmd",
+      "sha256": "d3c830605ff6fa9119a6ee6fa8a9d5e5ff53661ce3d5439e84cda4cb72f1a87d"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/unpaid.log",
+      "sha256": "2d210628050d8c7d8a901785ed29d88c1ea723f9d6659cbe055d895d64274d42"
+    },
+    {
+      "path": "research/snapshots/2026-12-28-behavior/vscode-tasks.log",
+      "sha256": "5794b8c35e73c9b25907fe253e30afb6754b276c9aa124326f14209f4e52a8f1"
+    }
+  ]
+}

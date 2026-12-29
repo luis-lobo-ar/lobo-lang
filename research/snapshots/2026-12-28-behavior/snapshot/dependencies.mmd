@@ -1,0 +1,71 @@
+flowchart LR
+    N0["lobo.os.from_error_code"]
+    N1["lobo.os.to_error_code"]
+    N2["lobo.os.restrict_capability"]
+    N2 -->|calls| N0
+    N3["lobo.native.restrict_capability"]
+    N2 -->|native| N3
+    N4["lobo.os.restrict_permissions"]
+    N4 -->|calls| N0
+    N5["lobo.permissions.restrict"]
+    N4 -->|calls| N5
+    N6["lobo.os.monotonic_ms"]
+    N6 -->|calls| N0
+    N7["lobo.native.monotonic_ms"]
+    N6 -->|native| N7
+    N8["lobo.os.random_bytes"]
+    N8 -->|calls| N0
+    N9["lobo.native.random_bytes"]
+    N8 -->|native| N9
+    N10["lobo.os.listen"]
+    N10 -->|calls| N0
+    N11["lobo.native.listen"]
+    N10 -->|native| N11
+    N12["lobo.os.connect"]
+    N12 -->|calls| N0
+    N13["lobo.native.connect"]
+    N12 -->|native| N13
+    N14["lobo.os.accept"]
+    N14 -->|calls| N0
+    N15["lobo.native.accept"]
+    N14 -->|native| N15
+    N16["lobo.os.port"]
+    N16 -->|calls| N0
+    N17["lobo.native.port"]
+    N16 -->|native| N17
+    N18["lobo.os.read"]
+    N18 -->|calls| N0
+    N19["lobo.native.read"]
+    N18 -->|native| N19
+    N20["lobo.os.write"]
+    N20 -->|calls| N0
+    N21["lobo.native.write"]
+    N20 -->|native| N21
+    N22["lobo.os.shutdown_write"]
+    N22 -->|calls| N0
+    N23["lobo.native.shutdown_write"]
+    N22 -->|native| N23
+    N24["lobo.os.close_listener"]
+    N24 -->|calls| N0
+    N25["lobo.native.close_listener"]
+    N24 -->|native| N25
+    N26["lobo.os.close_stream"]
+    N26 -->|calls| N0
+    N27["lobo.native.close_stream"]
+    N26 -->|native| N27
+    N28["lobo.permissions.none"]
+    N29["lobo.permissions.one"]
+    N30["lobo.permissions.allow"]
+    N29 -->|calls| N30
+    N29 -->|calls| N28
+    N31["lobo.permissions.abi_mask"]
+    N5 -->|calls| N31
+    N5 -->|native| N3
+    N32["native.snapshot.main"]
+    N32 -->|calls| N6
+    N32 -->|calls| N8
+    N32 -->|calls| N4
+    N32 -->|calls| N30
+    N32 -->|calls| N29
+    N33["lobo.native.capability"]
+    N32 -->|native| N33

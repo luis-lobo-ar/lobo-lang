@@ -1,5 +1,14 @@
 # Lobo change ledger
 
+## 2026-12-28 — Behavioral verification preview
+
+- Introduce [lobo-verify](verification/behavior/README.md) on the experimental branch. External Lean 4
+  and TLC check selected contracts and finite order behavior. Generate diagrams, native comparisons,
+  pinned obligation checks, shortest witnesses and replay. Add VS Code tasks and an offline explorer.
+- [Decision 0078](decisions/0078-behavioral-verification.md) and [evidence](research/behavioral-verification-2026-12-28.md)
+  retain negative controls, including a legal but nonterminating cycle. No language, editor runtime,
+  native ABI or evaluation input change. No new agent study.
+
 ## 2026-12-28 — Validation procedure assessment
 
 - Record observed detection/interpretation benefits separately from unmeasured coding efficiency and

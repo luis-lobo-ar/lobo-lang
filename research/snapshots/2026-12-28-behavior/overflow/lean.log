@@ -1,0 +1,19 @@
+'Contracts.f0_witness' does not depend on any axioms
+Contracts.lean:5:36: warning: unused variable `bounds`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Contracts.f0_pre_range' does not depend on any axioms
+'Contracts.f0_body_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contracts.f0_post_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Contracts.lean:11:40: warning: unused variable `bounds`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+'Contracts.f0_postcondition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contracts.f1_witness' does not depend on any axioms
+'Contracts.f1_pre_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Contracts.lean:17:594: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  1 ≤ a ≤ 9223372036854775807
+where
+ a := x1
+'Contracts.f1_body_range' depends on axioms: [sorryAx]
+'Contracts.f1_post_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Contracts.f1_postcondition' depends on axioms: [propext, Classical.choice, Quot.sound]

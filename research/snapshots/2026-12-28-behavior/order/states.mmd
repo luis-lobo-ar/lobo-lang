@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Paid: Pay
+    Pending --> Cancelled: Cancel
+    Paid --> Shipped: Ship
+    Paid --> Refunded: Refund
+    Shipped --> Delivered: Deliver
+    Delivered --> [*]
+    Cancelled --> [*]
+    Refunded --> [*]

@@ -1,0 +1,20 @@
+[
+  {
+    "event": null,
+    "model": "Pending",
+    "observed": "Pending",
+    "state": null
+  },
+  {
+    "event": "Pay",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Pending"
+  },
+  {
+    "event": "Ship",
+    "model": "Delivered",
+    "observed": "Delivered",
+    "state": "Paid"
+  }
+]

@@ -1,0 +1,6 @@
+flowchart LR
+    R0["payment"] --> E0["Pending + Pay → Paid"]
+    R1["cancellation"] --> E1["Pending + Cancel → Cancelled"]
+    R7["paid_shipping"] --> E7["Paid + Ship → Shipped"]
+    R8["paid_refund"] --> E8["Paid + Refund → Refunded"]
+    R14["delivery"] --> E14["Shipped + Deliver → Delivered"]

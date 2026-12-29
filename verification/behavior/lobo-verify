@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Experimental sidecar for a frozen Lobo compiler. See README.md for the proof boundary."""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+import contracts
+import views
+from generate import emit
+from machine import Machine, require
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+CACHE = Path.home() / ".cache"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write(path, data):
+    path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+
+def unique(rows):
+    obj = dict(rows)
+    require(len(obj) == len(rows), "duplicate JSON key")
+    return obj
+
+
+def run(args, out, log=None):
+    result = subprocess.run(
+        args, check=False, cwd=out, capture_output=True, text=True, timeout=60
+    )
+    text = result.stdout + result.stderr
+    if log:
+        (out / log).write_text(text)
+    else:
+        require(result.returncode == 0, f"{args[0]} failed: {text[:1000]}")
+    return result.returncode, text
+
+
+def lean_tool(report):
+    pins = json.loads((HERE.parent / "agent-workflow/toolchain.json").read_text())
+    lean = Path(
+        os.environ.get(
+            "LOBO_LEAN", CACHE / "lobo-workflow-verification/lean-4.19.0-linux/bin/lean"
+        )
+    ).resolve()
+    require(digest(lean) == pins["lean"]["binary_sha256"], "Lean binary pin mismatch")
+    report["tools"]["lean"] = digest(lean)
+    return lean
+
+
+def formal(out, report):
+    lean = lean_tool(report)
+    pins = json.loads((HERE.parent / "agent-workflow/toolchain.json").read_text())
+    jar = Path(
+        os.environ.get(
+            "LOBO_TLA2TOOLS", CACHE / "nubing-verification/tla2tools-1.7.4.jar"
+        )
+    ).resolve()
+    require(digest(jar) == pins["tlc"]["sha256"], "TLC jar pin mismatch")
+    report["tools"]["tlc"] = digest(jar)
+    code, text = run([lean, "Machine.lean"], out, "lean.log")
+    if code == 0:
+        audit = re.findall(
+            r"'Machine\.(\w+)' does not depend on any axioms$", text, re.MULTILINE
+        )
+        require(
+            audit == ["start_ok", "step_ok", "all_traces"] and "sorry" not in text,
+            "incomplete Lean axiom audit",
+        )
+        report["lean"] = "proved"
+    else:
+        require("tactic 'rfl' failed" in text, "unexpected Lean failure, see lean.log")
+        report["lean"] = "unproven"
+    with tempfile.TemporaryDirectory() as scratch:
+        code, text = run(
+            [
+                "java",
+                "-XX:ActiveProcessorCount=1",
+                "-Xmx256m",
+                "-cp",
+                jar,
+                "tlc2.TLC",
+                "-workers",
+                "1",
+                "-seed",
+                "20261228",
+                "-config",
+                "Machine.cfg",
+                "-metadir",
+                scratch,
+                "Machine",
+            ],
+            out,
+            "tlc.log",
+        )
+    if code == 0:
+        require(
+            "No error has been found." in text and "0 states left on queue" in text,
+            "incomplete TLC exploration",
+        )
+        report["tlc"] = "exhausted"
+    else:
+        require(
+            "State 1:" in text
+            and (
+                "Temporal properties were violated" in text
+                or re.search("Invariant (Conforms|TerminalStable) is violated", text)
+            ),
+            "unexpected TLC failure, see tlc.log",
+        )
+        report["tlc"] = "violated"
+
+
+def native(m, lobo, out, report, trace=None):
+    report["native"] = {}
+    for backend in ("c", "llvm"):
+        with tempfile.TemporaryDirectory() as scratch:
+            binary = Path(scratch) / "machine"
+            run(
+                [lobo, "compile", "input.lobo", "--backend", backend, "-o", binary], out
+            )
+            report["tools"][backend + "_binary"] = digest(binary)
+            rows = []
+
+            def observe(s=None, e=None, *, binary=binary, backend=backend, rows=rows):
+                args = [binary, "--entry", m.policy["initial" if s is None else "step"]]
+                if s is not None:
+                    args.extend(
+                        [
+                            "--arg",
+                            f"Variant:{m.state_id}:Case:{s}",
+                            "--arg",
+                            f"Variant:{m.event_id}:Case:{e}",
+                        ]
+                    )
+                r = json.loads(run(args, out)[1])
+                value = r["value"]
+                require(
+                    r["status"] == "ok"
+                    and r["kind"] == "value"
+                    and value["type"] == "Variant"
+                    and value["value"]["id"] == m.state_id
+                    and value["value"]["payload"] is None,
+                    "bad native response",
+                )
+                actual = value["value"]["case"]
+                expected = m.start if s is None else m.table[s, e]
+                rows.append(
+                    {"state": s, "event": e, "observed": actual, "model": expected}
+                )
+                if actual != expected:
+                    write(out / (backend + ".json"), rows)
+                    raise ValueError("native/model mismatch on " + str(rows[-1]))
+                return actual
+
+            state = observe()
+            if trace is None:
+                for s, e in m.table:
+                    observe(s, e)
+            else:
+                for e in trace:
+                    state = observe(state, e)
+                report["observed"] = [row["observed"] for row in rows]
+            write(out / (backend + ".json"), rows)
+            report["native"][backend] = len(rows)
+
+
+def execute(opts, out, report):
+    lobo = Path(
+        os.environ.get("LOBO_COMPILER", ROOT / "dist/lobo-1.11.3/lobo")
+    ).resolve()
+    inspection = opts.command == "inspect"
+    require(bool(opts.policy) != inspection, "policy required except for inspect")
+    require(
+        not opts.source_files or inspection, "extra sources only supported by inspect"
+    )
+    require(
+        not opts.trace or opts.command == "replay", "--trace only supported by replay"
+    )
+    require(not opts.policy_sha256 or not inspection, "inspect has no policy")
+    inputs = {} if inspection else {"policy.json": opts.policy}
+    sources = []
+    for i, src in enumerate([opts.source, *opts.source_files]):
+        name = "input.lobo" if not i else f"source{i}.lobo"
+        inputs[name] = src
+        if i:
+            sources.extend(["--source", name])
+        ids = src.with_suffix(".lobo.ids.json")
+        if ids.exists():
+            inputs[name + ".ids.json"] = ids
+    for name, path in inputs.items():
+        (out / name).write_bytes(path.read_bytes())
+    report["inputs"] = {name: digest(out / name) for name in inputs}
+    report["tools"] = {
+        name: digest(HERE / name)
+        for name in (
+            "lobo-verify",
+            "machine.py",
+            "generate.py",
+            "contracts.py",
+            "views.py",
+            "explorer.html.in",
+        )
+    }
+    report["tools"]["compiler"] = digest(lobo)
+    base = hashlib.sha256(
+        json.dumps([report["inputs"], report["tools"]], sort_keys=True).encode()
+    ).hexdigest()
+    report["base"] = base
+    if opts.policy_sha256 is not None:
+        require(
+            opts.policy_sha256 == report["inputs"]["policy.json"],
+            "policy hash mismatch",
+        )
+    run(
+        [
+            lobo,
+            "compile",
+            "input.lobo",
+            *sources,
+            "--emit",
+            "checked",
+            "-o",
+            "input.loboc",
+        ],
+        out,
+    )
+    checked = json.loads((out / "input.loboc").read_text())
+    require(
+        checked["format"] == "lobo-checked/1.0" and checked["language"] == "core/1.11",
+        "unsupported checked representation",
+    )
+    write(out / "context.json", views.context(checked["program"], out))
+    descriptors = {
+        f["id"]: {
+            k: f[k] for k in ("parameters", "output", "actions", "requires", "ensures")
+        }
+        for f in checked["program"]["functions"]
+    }
+    write(out / "contracts.json", descriptors)
+    report["contracts_sha256"] = digest(out / "contracts.json")
+    if opts.contracts_sha256 is not None:
+        require(
+            report["contracts_sha256"] == opts.contracts_sha256,
+            "contract hash mismatch",
+        )
+    if inspection:
+        return "inspected"
+    p = json.loads((out / "policy.json").read_text(), object_pairs_hook=unique)
+    if opts.command == "prove":
+        return contracts.prove(
+            checked["program"],
+            p,
+            out,
+            report,
+            lean_tool(report),
+            run,
+            write,
+            lobo,
+            digest,
+        )
+    m = Machine.build(checked["program"], p)
+    write(out / "graph.json", m.graph())
+    emit(m, out)
+    if shutil.which("dot"):
+        run(["dot", "-Tsvg", "states.dot", "-o", "states.svg"], out)
+        (out / "portrait.dot").write_text(
+            (out / "states.dot").read_text().replace("rankdir=LR", "rankdir=TB")
+        )
+        run(["dot", "-Tsvg", "portrait.dot", "-o", "portrait.svg"], out)
+    views.explorer(m, out, HERE / "explorer.html.in")
+    if opts.command == "emit":
+        return "emitted"
+    failures = sorted(
+        m.violations(),
+        key=lambda v: len(v["events"]) if v["events"] is not None else 1000,
+    )
+    report.update(violations=failures, reachable=len(m.paths()), pairs=len(m.table))
+    witness = next((v for v in failures if v["events"] is not None), None)
+    if witness:
+        write(out / "failure.json", dict(base=base, **witness))
+    if opts.command == "replay":
+        require(opts.trace, "replay requires --trace")
+        saved = json.loads(opts.trace.read_text(), object_pairs_hook=unique)
+        require(
+            saved.pop("base") == base
+            and saved in failures
+            and saved["events"] is not None,
+            "stale or invalid trace",
+        )
+        native(m, lobo, out, report, saved["events"])
+        return "reproduced"
+    if opts.command == "verify":
+        native(m, lobo, out, report)
+        formal(out, report)
+        if report["tlc"] == "violated" or report["lean"] == "unproven":
+            return (
+                "violated"
+                if failures or report["tlc"] == "violated"
+                else "inconclusive"
+            )
+    if failures:
+        return "violated"
+    return "passed" if opts.command == "verify" else "explored"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "command", choices=["emit", "explore", "verify", "replay", "prove", "inspect"]
+    )
+    parser.add_argument("source", type=Path)
+    parser.add_argument("policy", type=Path, nargs="?")
+    parser.add_argument(
+        "--source", dest="source_files", type=Path, action="append", default=[]
+    )
+    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--policy-sha256")
+    parser.add_argument("--contracts-sha256")
+    parser.add_argument("--trace", type=Path)
+    opts = parser.parse_args()
+    out = opts.out.absolute()
+    report = {"command": opts.command, "status": "inconclusive"}
+    created = False
+    try:
+        out.mkdir(parents=True)
+        created = True
+        report["status"] = execute(opts, out, report)
+    except (OSError, KeyError, ValueError, TypeError, subprocess.TimeoutExpired) as exc:
+        report["error"] = str(exc)
+    if created:
+        if "base" in report:
+            views.evidence(report, out)
+        report["artifacts"] = {
+            f.name: digest(f) for f in sorted(out.iterdir()) if f.is_file()
+        }
+        write(out / "report.json", report)
+    print(json.dumps(report, sort_keys=True))
+    return {"inconclusive": 2, "violated": 1, "unproven": 1, "reproduced": 1}.get(
+        report["status"], 0
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())

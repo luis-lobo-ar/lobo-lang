@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lobo: verify order machine",
+      "type": "process",
+      "command": "${workspaceFolder}/verification/behavior/lobo-verify",
+      "args": [
+        "verify", "verification/behavior/order.lobo", "verification/behavior/order.policy.json",
+        "--policy-sha256", "06e98e62c298c17431720e57c6791e2c44afe56e9b3dfee514fc04a900b6d7a9",
+        "--out", "${input:evidence}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Lobo: prove account contracts",
+      "type": "process",
+      "command": "${workspaceFolder}/verification/behavior/lobo-verify",
+      "args": [
+        "prove", "verification/behavior/account.lobo", "verification/behavior/account.policy.json",
+        "--contracts-sha256", "d9a2f90f9259dd5e50c57d92cabbd23405fc616cef9ca90e557b931ce94ef4de",
+        "--policy-sha256", "55c671d0605e67df4687b0e0cea1e49809fe4e10eb84040aae69bda340db9290",
+        "--out", "${input:evidence}"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {"id":"evidence", "type":"promptString", "description":"New output directory", "default":"target/verification-1"}
+  ]
+}

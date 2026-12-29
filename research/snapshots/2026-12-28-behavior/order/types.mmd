@@ -1,0 +1,7 @@
+flowchart LR
+    initial --> State
+    State --> step
+    Event --> step
+    step --> State
+    State["State · Pending, Paid, Shipped, Delivered, Cancelled, Refunded"]
+    Event["Event · Pay, Cancel, Ship, Refund, Deliver"]

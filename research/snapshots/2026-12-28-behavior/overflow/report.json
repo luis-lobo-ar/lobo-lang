@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "Contracts.lean": "2a17a8fe50c3ef2978da77a8fb7b6222fb4ab07cf0844c6f8a460d7598679b10",
+    "actions.mmd": "0a7825da8130656c086fe2d6447a3cab8bb85242b3a87ade9854a94319bdd0e0",
+    "context.json": "20c0a9af6bd8824f11035e57fd8c0acf7c51b8ec83dd3e7503226b431a7a1f48",
+    "contracts.json": "d9a2f90f9259dd5e50c57d92cabbd23405fc616cef9ca90e557b931ce94ef4de",
+    "dependencies.mmd": "0a7825da8130656c086fe2d6447a3cab8bb85242b3a87ade9854a94319bdd0e0",
+    "input.lobo": "639d102774a14b282a22fb6aa6fa82902f57dc04602af4578265c448cc060ea6",
+    "input.loboc": "ae8bae256ccb7915607b73c1b028a20a9e5d2af075304d58b69f9b9d89ff20f0",
+    "lean.log": "aa9c25fae15c32bde5bf54af9c3768b2c9d677d4b513088699b8e11cd70bf969",
+    "permissions.mmd": "0a7825da8130656c086fe2d6447a3cab8bb85242b3a87ade9854a94319bdd0e0",
+    "policy.json": "55c671d0605e67df4687b0e0cea1e49809fe4e10eb84040aae69bda340db9290",
+    "verification.mmd": "b2b60bfeaa16a2dcffafe479b84e7a71d0b8e851abbedbf397246523a3a17d7e"
+  },
+  "base": "10bb0131250d191d90882c0aa10a240a77f8ea4eacadcc33354b3b2a39ce7715",
+  "command": "prove",
+  "contracts_sha256": "d9a2f90f9259dd5e50c57d92cabbd23405fc616cef9ca90e557b931ce94ef4de",
+  "inputs": {
+    "input.lobo": "639d102774a14b282a22fb6aa6fa82902f57dc04602af4578265c448cc060ea6",
+    "policy.json": "55c671d0605e67df4687b0e0cea1e49809fe4e10eb84040aae69bda340db9290"
+  },
+  "lean": "unproven",
+  "obligations": {
+    "bank.deposit": {
+      "body_range": "unproven",
+      "post_range": "proved",
+      "postcondition": "proved",
+      "pre_range": "proved",
+      "witness": "proved"
+    },
+    "bank.withdraw": {
+      "body_range": "proved",
+      "post_range": "proved",
+      "postcondition": "proved",
+      "pre_range": "proved",
+      "witness": "proved"
+    }
+  },
+  "status": "unproven",
+  "tools": {
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "lean": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  }
+}

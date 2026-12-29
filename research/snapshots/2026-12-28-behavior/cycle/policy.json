@@ -1,0 +1,14 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "shop.initial",
+  "step": "shop.step",
+  "start": "Pending",
+  "terminal": ["Delivered", "Cancelled"],
+  "transitions": {
+    "payment": ["Pending", "Pay", "Paid"],
+    "cancellation": ["Pending", "Cancel", "Cancelled"],
+    "paid_shipping": ["Paid", "Ship", "Shipped"],
+    "paid_refund": ["Paid", "Refund", "Pending"],
+    "delivery": ["Shipped", "Deliver", "Delivered"]
+  }
+}

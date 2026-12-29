@@ -1959,6 +1959,37 @@
         "That synthetic/policy validation proves the real agent environment isolated; that expectation failed",
         "Authorization for more comparisons or product/skill/process implementation"
       ]
+    },
+    {
+      "id": "local-054",
+      "date": "2026-12-28",
+      "title": "External verification from checked Lobo programs",
+      "evidence_kind": "Implementation, negative controls and native observations on public examples",
+      "status": "Experimental sidecar on Core 1.11, no agent trials",
+      "files": [
+        {
+          "path": "research/behavioral-verification-2026-12-28.md",
+          "sha256": "d440342fea83c7385d9a56dae107c3731cd6abbb04b48f9731b44713108e3bc2"
+        },
+        {
+          "path": "benchmarks/results/2026-12-28-behavior.json",
+          "sha256": "ff10c1c83375973666edc6fb1388d993ac68a90e46c1d8e5f7c7e8f9a77644fc"
+        },
+        {
+          "path": "decisions/0078-behavioral-verification.md",
+          "sha256": "40d0cd9ecec1ef21b03167f1618653d3370a501813f03446ef7909ceb0774a3f"
+        }
+      ],
+      "supports": [
+        "Finite trace agreement and temporal completion checked separately",
+        "Intermediate overflow left unproven and reproduced on both native backends",
+        "Standalone diagram exploration and revision-bound replay on the sample"
+      ],
+      "does_not_establish": [
+        "Verified translation or native compiler correctness",
+        "Behavior of arbitrary programs or real concurrent actors",
+        "Better agent productivity"
+      ]
     }
   ],
   "backend_recommendation": {

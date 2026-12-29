@@ -1,0 +1,188 @@
+[
+  {
+    "event": null,
+    "model": "Pending",
+    "observed": "Pending",
+    "state": null
+  },
+  {
+    "event": "Pay",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Pending"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Pending"
+  },
+  {
+    "event": "Ship",
+    "model": "Pending",
+    "observed": "Pending",
+    "state": "Pending"
+  },
+  {
+    "event": "Refund",
+    "model": "Pending",
+    "observed": "Pending",
+    "state": "Pending"
+  },
+  {
+    "event": "Deliver",
+    "model": "Pending",
+    "observed": "Pending",
+    "state": "Pending"
+  },
+  {
+    "event": "Pay",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Cancel",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Ship",
+    "model": "Delivered",
+    "observed": "Delivered",
+    "state": "Paid"
+  },
+  {
+    "event": "Refund",
+    "model": "Refunded",
+    "observed": "Refunded",
+    "state": "Paid"
+  },
+  {
+    "event": "Deliver",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Pay",
+    "model": "Shipped",
+    "observed": "Shipped",
+    "state": "Shipped"
+  },
+  {
+    "event": "Cancel",
+    "model": "Shipped",
+    "observed": "Shipped",
+    "state": "Shipped"
+  },
+  {
+    "event": "Ship",
+    "model": "Shipped",
+    "observed": "Shipped",
+    "state": "Shipped"
+  },
+  {
+    "event": "Refund",
+    "model": "Shipped",
+    "observed": "Shipped",
+    "state": "Shipped"
+  },
+  {
+    "event": "Deliver",
+    "model": "Delivered",
+    "observed": "Delivered",
+    "state": "Shipped"
+  },
+  {
+    "event": "Pay",
+    "model": "Delivered",
+    "observed": "Delivered",
+    "state": "Delivered"
+  },
+  {
+    "event": "Cancel",
+    "model": "Delivered",
+    "observed": "Delivered",
+    "state": "Delivered"
+  },
+  {
+    "event": "Ship",
+    "model": "Delivered",
+    "observed": "Delivered",
+    "state": "Delivered"
+  },
+  {
+    "event": "Refund",
+    "model": "Delivered",
+    "observed": "Delivered",
+    "state": "Delivered"
+  },
+  {
+    "event": "Deliver",
+    "model": "Delivered",
+    "observed": "Delivered",
+    "state": "Delivered"
+  },
+  {
+    "event": "Pay",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Ship",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Refund",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Deliver",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Pay",
+    "model": "Refunded",
+    "observed": "Refunded",
+    "state": "Refunded"
+  },
+  {
+    "event": "Cancel",
+    "model": "Refunded",
+    "observed": "Refunded",
+    "state": "Refunded"
+  },
+  {
+    "event": "Ship",
+    "model": "Refunded",
+    "observed": "Refunded",
+    "state": "Refunded"
+  },
+  {
+    "event": "Refund",
+    "model": "Refunded",
+    "observed": "Refunded",
+    "state": "Refunded"
+  },
+  {
+    "event": "Deliver",
+    "model": "Refunded",
+    "observed": "Refunded",
+    "state": "Refunded"
+  }
+]

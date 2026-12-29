@@ -1,5 +1,11 @@
 # Local evidence for the Lobo paper
 
+## External verification preview
+
+Paper local-054 adds the [behavior translation assessment](behavioral-verification-2026-12-28.md)
+and [engineering receipts](../benchmarks/results/2026-12-28-behavior.json). A trace proof and a failing
+temporal check coexist for a deliberately cyclic policy. Preserve all earlier entries and their limits.
+
 ## Context/author availability pilot
 
 Paper local-052 adds [the fresh pilot](context-author-study-2026-12-28.md) and

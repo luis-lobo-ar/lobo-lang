@@ -1,0 +1,25 @@
+module orders;
+
+variant Order { Pending, Paid, Shipped, Delivered, Cancelled }
+variant Event { Pay, Cancel, Ship, Refund, Deliver }
+
+fn initial() -> Order { Pending }
+
+// Unavailable events leave the order unchanged.
+fn step(order: Order, event: Event) -> Order {
+  match event {
+    Pay => if order == Order::Pending { Paid } else { order },
+    Cancel => if order == Order::Pending { Cancelled } else { order },
+    Ship => if order == Order::Paid { Shipped } else { order },
+    Refund => if order == Order::Paid { Pending } else { order },
+    Deliver => if order == Order::Shipped { Delivered } else { order }
+  }
+}
+
+identities {
+  module: "shop.orders",
+  Order: "shop.order",
+  Event: "shop.event",
+  initial: "shop.initial",
+  step: "shop.step"
+}

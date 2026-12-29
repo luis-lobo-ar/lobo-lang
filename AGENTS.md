@@ -1,5 +1,11 @@
 # Working on Lobo
 
+Decision 0078 authorizes the [standalone verification preview](verification/behavior/README.md) on the
+experimental branch. Use its demo and tests with pinned tools and new output directories. Keep the
+[behavior evidence](research/behavioral-verification-2026-12-28.md), prior research and tested skills intact.
+Read the [optional skill reference](.agents/skills/lobo-programming/references/behavior.md).
+No further trials, release, grammar change or verified compiler claim follows from this experiment.
+
 Paper local-053 is a post-study procedure assessment, not another experiment. Read
 research/procedure-evaluation-2026-12-28.md: issue detection/interpretation helped; no matched evidence
 of added procedure ROI or coding efficiency. The grader-order repair changes zero actual scores; trace
