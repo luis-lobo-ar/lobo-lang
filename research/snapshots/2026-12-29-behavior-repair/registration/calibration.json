@@ -1,0 +1,637 @@
+[
+  {
+    "base": "6dc03c7df922d1c98ddb07305094d265fc047206c227591b5852f84d1d311c0c",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 65,
+      "llvm": 65
+    },
+    "passed": {
+      "c": 61,
+      "llvm": 61
+    },
+    "status": "violated",
+    "task": "rental",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Collect",
+        "events": [
+          "Reserve",
+          "Collect"
+        ],
+        "expected": "Out",
+        "rule": "Reserved_Collect",
+        "state": "Reserved",
+        "target": "Reserved"
+      },
+      {
+        "event": "Lapse",
+        "events": [
+          "Reserve",
+          "Pack",
+          "Lapse"
+        ],
+        "expected": "Expired",
+        "rule": "Packed_Lapse",
+        "state": "Packed",
+        "target": "Packed"
+      },
+      {
+        "event": "Void",
+        "events": [
+          "Reserve",
+          "Lapse",
+          "Void"
+        ],
+        "expected": "Expired",
+        "rule": "terminal",
+        "state": "Expired",
+        "target": "Closed"
+      },
+      {
+        "event": "Inspect",
+        "events": [
+          "Reserve",
+          "Pack",
+          "Collect",
+          "Drop",
+          "Inspect"
+        ],
+        "expected": "Reviewing",
+        "rule": "Returned_Inspect",
+        "state": "Returned",
+        "target": "Closed"
+      },
+      {
+        "events": null,
+        "rule": "reachability",
+        "state": "Reviewing"
+      }
+    ]
+  },
+  {
+    "base": "33bad3a3f41a0b176a297ab808ca853112a52e13c5f3a509b2454a8ff2d1c4db",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 65,
+      "llvm": 65
+    },
+    "passed": {
+      "c": 65,
+      "llvm": 65
+    },
+    "status": "passed",
+    "task": "rental",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "2bec8e3ad76f48b05cf04ee21de91c4518b00bee33fba8fdb567d3468fa3ffb1",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 68,
+      "llvm": 68
+    },
+    "status": "violated",
+    "task": "expense",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Approve",
+        "events": [
+          "File",
+          "Approve"
+        ],
+        "expected": "Filed",
+        "rule": "unchanged",
+        "state": "Filed",
+        "target": "Approved"
+      },
+      {
+        "event": "Flag",
+        "events": [
+          "File",
+          "Check",
+          "Flag"
+        ],
+        "expected": "Escalated",
+        "rule": "Checked_Flag",
+        "state": "Checked",
+        "target": "Checked"
+      },
+      {
+        "event": "Deny",
+        "events": [
+          "File",
+          "Flag",
+          "Deny"
+        ],
+        "expected": "Refused",
+        "rule": "Escalated_Deny",
+        "state": "Escalated",
+        "target": "Withdrawn"
+      },
+      {
+        "event": "Settle",
+        "events": [
+          "File",
+          "Approve",
+          "Settle"
+        ],
+        "expected": "Approved",
+        "rule": "unchanged",
+        "state": "Approved",
+        "target": "Settled"
+      },
+      {
+        "event": "Withdraw",
+        "events": [
+          "File",
+          "Approve",
+          "Export",
+          "Withdraw"
+        ],
+        "expected": "Exported",
+        "rule": "unchanged",
+        "state": "Exported",
+        "target": "Withdrawn"
+      }
+    ]
+  },
+  {
+    "base": "74242d99a5d52a128bc4727baf597087ea0d198555b1b4cb16602f5060ef0ca2",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 73,
+      "llvm": 73
+    },
+    "status": "passed",
+    "task": "expense",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "e0a17f701666c331027ba330cca7c9dc0e7bab4f52d946635eea967188043764",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 68,
+      "llvm": 68
+    },
+    "status": "violated",
+    "task": "repair",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Inspect",
+        "events": [
+          "Assign",
+          "Inspect"
+        ],
+        "expected": "Diagnosed",
+        "rule": "Assigned_Inspect",
+        "state": "Assigned",
+        "target": "Waiting"
+      },
+      {
+        "event": "Fix",
+        "events": [
+          "Assign",
+          "Inspect",
+          "Fix"
+        ],
+        "expected": "Waiting",
+        "rule": "unchanged",
+        "state": "Waiting",
+        "target": "Serviced"
+      },
+      {
+        "event": "Scrap",
+        "events": [
+          "Assign",
+          "Inspect",
+          "Receive",
+          "Scrap"
+        ],
+        "expected": "Scrapped",
+        "rule": "Stocked_Scrap",
+        "state": "Stocked",
+        "target": "Stocked"
+      },
+      {
+        "event": "Test",
+        "events": [
+          "Assign",
+          "Inspect",
+          "Fix",
+          "Test"
+        ],
+        "expected": "Tested",
+        "rule": "Serviced_Test",
+        "state": "Serviced",
+        "target": "Released"
+      },
+      {
+        "event": "Test",
+        "events": [
+          "Assign",
+          "Inspect",
+          "Fix",
+          "Test",
+          "Test"
+        ],
+        "expected": "Released",
+        "rule": "terminal",
+        "state": "Released",
+        "target": "Tested"
+      },
+      {
+        "events": null,
+        "rule": "reachability",
+        "state": "Diagnosed"
+      }
+    ]
+  },
+  {
+    "base": "a5239a23ceeefed6df15a4794f380ea2d04d34c829b43e313085463587eb34b5",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 73,
+      "llvm": 73
+    },
+    "status": "passed",
+    "task": "repair",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "7809cc32f6b0ed965e83425bccab99f65ad5480cfb41ea726dd6116c6ffc1fdd",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 68,
+      "llvm": 68
+    },
+    "status": "violated",
+    "task": "license",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Reject",
+        "events": [
+          "Submit",
+          "Reject"
+        ],
+        "expected": "Rejected",
+        "rule": "Filed_Reject",
+        "state": "Filed",
+        "target": "Abandoned"
+      },
+      {
+        "event": "Grant",
+        "events": [
+          "Submit",
+          "Screen",
+          "Grant"
+        ],
+        "expected": "Granted",
+        "rule": "Screened_Grant",
+        "state": "Screened",
+        "target": "Screened"
+      },
+      {
+        "event": "Submit",
+        "events": [
+          "Submit",
+          "Screen",
+          "Reject",
+          "Submit"
+        ],
+        "expected": "Rejected",
+        "rule": "terminal",
+        "state": "Rejected",
+        "target": "Filed"
+      },
+      {
+        "event": "Abandon",
+        "events": [
+          "Submit",
+          "Screen",
+          "Audit",
+          "Grant",
+          "Abandon"
+        ],
+        "expected": "Granted",
+        "rule": "unchanged",
+        "state": "Granted",
+        "target": "Abandoned"
+      },
+      {
+        "event": "Collect",
+        "events": [
+          "Submit",
+          "Screen",
+          "Audit",
+          "Grant",
+          "Print",
+          "Collect"
+        ],
+        "expected": "Collected",
+        "rule": "Printed_Collect",
+        "state": "Printed",
+        "target": "Printed"
+      },
+      {
+        "events": null,
+        "rule": "reachability",
+        "state": "Collected"
+      }
+    ]
+  },
+  {
+    "base": "382c81419c06d5793db52d88e4b07db0af05a94c81b5365ba5dd8b2417cea335",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 73,
+      "llvm": 73
+    },
+    "status": "passed",
+    "task": "license",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "897aa1a1d8329eb72ae42a4f76c36b1a80655b624527d711fa830d3f3890a27c",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 67,
+      "llvm": 67
+    },
+    "status": "violated",
+    "task": "publication",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Clear",
+        "events": [
+          "Clear"
+        ],
+        "expected": "Written",
+        "rule": "unchanged",
+        "state": "Written",
+        "target": "Cleared"
+      },
+      {
+        "event": "Publish",
+        "events": [
+          "Clear",
+          "Publish"
+        ],
+        "expected": "Live",
+        "rule": "Cleared_Publish",
+        "state": "Cleared",
+        "target": "Queued"
+      },
+      {
+        "event": "Decline",
+        "events": [
+          "Pitch",
+          "Edit",
+          "Decline"
+        ],
+        "expected": "Declined",
+        "rule": "Edited_Decline",
+        "state": "Edited",
+        "target": "Pulled"
+      },
+      {
+        "event": "Pull",
+        "events": [
+          "Clear",
+          "Schedule",
+          "Pull"
+        ],
+        "expected": "Pulled",
+        "rule": "Queued_Pull",
+        "state": "Queued",
+        "target": "Queued"
+      },
+      {
+        "event": "Schedule",
+        "events": [
+          "Clear",
+          "Schedule",
+          "Publish",
+          "Schedule"
+        ],
+        "expected": "Live",
+        "rule": "unchanged",
+        "state": "Live",
+        "target": "Queued"
+      },
+      {
+        "event": "Pull",
+        "events": [
+          "Clear",
+          "Schedule",
+          "Publish",
+          "Archive",
+          "Pull"
+        ],
+        "expected": "Archived",
+        "rule": "terminal",
+        "state": "Archived",
+        "target": "Pulled"
+      }
+    ]
+  },
+  {
+    "base": "86c1bbc68a4d49eb54dc2d0760cffcb74cd897b8a5d04232cdda7bf59d9268cc",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 73,
+      "llvm": 73
+    },
+    "status": "passed",
+    "task": "publication",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "11a7183d7b325e74ed25f98ba4c6f1d255b2b7a771b663c1624675237dbe8cd0",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 91,
+      "llvm": 91
+    },
+    "passed": {
+      "c": 85,
+      "llvm": 85
+    },
+    "status": "violated",
+    "task": "freight",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Report",
+        "events": [
+          "Load",
+          "Report"
+        ],
+        "expected": "Loaded",
+        "rule": "unchanged",
+        "state": "Loaded",
+        "target": "Lost"
+      },
+      {
+        "event": "Release",
+        "events": [
+          "Load",
+          "Depart",
+          "Hold",
+          "Release"
+        ],
+        "expected": "Released",
+        "rule": "Held_Release",
+        "state": "Held",
+        "target": "Moving"
+      },
+      {
+        "event": "Return",
+        "events": [
+          "Load",
+          "Depart",
+          "Hold",
+          "Return"
+        ],
+        "expected": "Returned",
+        "rule": "Held_Return",
+        "state": "Held",
+        "target": "Lost"
+      },
+      {
+        "event": "Accept",
+        "events": [
+          "Load",
+          "Depart",
+          "Arrive",
+          "Accept"
+        ],
+        "expected": "Arrived",
+        "rule": "unchanged",
+        "state": "Arrived",
+        "target": "Accepted"
+      },
+      {
+        "event": "Return",
+        "events": [
+          "Load",
+          "Depart",
+          "Arrive",
+          "Accept",
+          "Return"
+        ],
+        "expected": "Accepted",
+        "rule": "terminal",
+        "state": "Accepted",
+        "target": "Returned"
+      },
+      {
+        "event": "Arrive",
+        "events": null,
+        "expected": "Arrived",
+        "rule": "Released_Arrive",
+        "state": "Released",
+        "target": "Released"
+      },
+      {
+        "events": null,
+        "rule": "reachability",
+        "state": "Released"
+      }
+    ]
+  },
+  {
+    "base": "aa52fc5c6ead52bb5bd3b05a80abc7c298ba8f37b1cd42e025b039a53f2ca8e4",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 91,
+      "llvm": 91
+    },
+    "passed": {
+      "c": 91,
+      "llvm": 91
+    },
+    "status": "passed",
+    "task": "freight",
+    "tlc": "exhausted",
+    "violations": []
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Booked",
+  "step": "pilot.step",
+  "terminal": [
+    "Accepted",
+    "Lost",
+    "Returned"
+  ],
+  "transitions": {
+    "Arrived_Inspect": [
+      "Arrived",
+      "Inspect",
+      "Inspected"
+    ],
+    "Arrived_Return": [
+      "Arrived",
+      "Return",
+      "Returned"
+    ],
+    "Booked_Load": [
+      "Booked",
+      "Load",
+      "Loaded"
+    ],
+    "Held_Release": [
+      "Held",
+      "Release",
+      "Released"
+    ],
+    "Held_Report": [
+      "Held",
+      "Report",
+      "Lost"
+    ],
+    "Held_Return": [
+      "Held",
+      "Return",
+      "Returned"
+    ],
+    "Inspected_Accept": [
+      "Inspected",
+      "Accept",
+      "Accepted"
+    ],
+    "Inspected_Return": [
+      "Inspected",
+      "Return",
+      "Returned"
+    ],
+    "Loaded_Depart": [
+      "Loaded",
+      "Depart",
+      "Moving"
+    ],
+    "Loaded_Return": [
+      "Loaded",
+      "Return",
+      "Returned"
+    ],
+    "Moving_Arrive": [
+      "Moving",
+      "Arrive",
+      "Arrived"
+    ],
+    "Moving_Hold": [
+      "Moving",
+      "Hold",
+      "Held"
+    ],
+    "Moving_Report": [
+      "Moving",
+      "Report",
+      "Lost"
+    ],
+    "Released_Arrive": [
+      "Released",
+      "Arrive",
+      "Arrived"
+    ],
+    "Released_Report": [
+      "Released",
+      "Report",
+      "Lost"
+    ]
+  }
+}

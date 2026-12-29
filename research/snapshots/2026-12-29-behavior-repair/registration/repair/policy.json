@@ -1,0 +1,72 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Logged",
+  "step": "pilot.step",
+  "terminal": [
+    "Released",
+    "Scrapped"
+  ],
+  "transitions": {
+    "Assigned_Inspect": [
+      "Assigned",
+      "Inspect",
+      "Diagnosed"
+    ],
+    "Diagnosed_Fix": [
+      "Diagnosed",
+      "Fix",
+      "Serviced"
+    ],
+    "Diagnosed_Order": [
+      "Diagnosed",
+      "Order",
+      "Waiting"
+    ],
+    "Diagnosed_Scrap": [
+      "Diagnosed",
+      "Scrap",
+      "Scrapped"
+    ],
+    "Logged_Assign": [
+      "Logged",
+      "Assign",
+      "Assigned"
+    ],
+    "Serviced_Scrap": [
+      "Serviced",
+      "Scrap",
+      "Scrapped"
+    ],
+    "Serviced_Test": [
+      "Serviced",
+      "Test",
+      "Tested"
+    ],
+    "Stocked_Fix": [
+      "Stocked",
+      "Fix",
+      "Serviced"
+    ],
+    "Stocked_Scrap": [
+      "Stocked",
+      "Scrap",
+      "Scrapped"
+    ],
+    "Tested_Release": [
+      "Tested",
+      "Release",
+      "Released"
+    ],
+    "Waiting_Receive": [
+      "Waiting",
+      "Receive",
+      "Stocked"
+    ],
+    "Waiting_Scrap": [
+      "Waiting",
+      "Scrap",
+      "Scrapped"
+    ]
+  }
+}

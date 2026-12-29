@@ -1,0 +1,17 @@
+module workflow;
+variant State { Draft, Filed, Checked, Escalated, Approved, Exported, Settled, Refused, Withdrawn }
+variant Event { File, Check, Flag, Approve, Deny, Export, Settle, Withdraw }
+fn initial() -> State { Draft }
+fn step(state: State, event: Event) -> State {
+  match event {
+    File => if state == State::Draft { Filed } else { state },
+    Check => if state == State::Filed { Checked } else { state },
+    Flag => if state == State::Filed { Escalated } else { state },
+    Approve => if state == State::Escalated { Approved } else { if state == State::Checked { Approved } else { if state == State::Filed { Approved } else { state } } },
+    Deny => if state == State::Escalated { Withdrawn } else { if state == State::Checked { Refused } else { state } },
+    Export => if state == State::Approved { Exported } else { state },
+    Settle => if state == State::Exported { Settled } else { if state == State::Approved { Settled } else { state } },
+    Withdraw => if state == State::Exported { Withdrawn } else { if state == State::Checked { Withdrawn } else { if state == State::Filed { Withdrawn } else { if state == State::Draft { Withdrawn } else { state } } } }
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

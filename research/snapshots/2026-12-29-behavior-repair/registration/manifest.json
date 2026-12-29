@@ -1,0 +1,136 @@
+{
+  "baseline": "84c5807864c09813aa618fa402c82b24a7b56b7f",
+  "cli": "601d7a778446c76f8d1df3521d5a72b4a302fd758785f07d533e6ae185230b40",
+  "commands": 16,
+  "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+  "format": "lobo.behavior.repair/1",
+  "hard_token_cap": null,
+  "inputs": {
+    "benchmarks/behavior-repair/study.py": "2749e3bfa554f8a446ee09686a64eed1b11bed1bb1c1c725c1501786f74b3b2e",
+    "benchmarks/behavior-repair/test_study.py": "b30f91539e4045454eb5081bde7698a97e96f397748b5aded26d757f1e51d95b",
+    "decisions/0080-behavior-repair.md": "0fc0e2db94c590e79b725c5b8170435109faad6c466852a3d0237cab408513af",
+    "research/snapshots/2026-12-29-behavior-repair/registration/calibration.json": "f53117299084fa2aeadba5b69872229e46fd3b172c1598125e18492dc3cbd160",
+    "research/snapshots/2026-12-29-behavior-repair/registration/check.py": "2e740ba7058afcc7e0b14568bcabf0eb361a4e90196ad2059a52d951c922d2d6",
+    "research/snapshots/2026-12-29-behavior-repair/registration/expense/control.txt": "046b74d226e8490646964f9ce35cffa607ed4199bb3bc40979ada41e8d64b963",
+    "research/snapshots/2026-12-29-behavior-repair/registration/expense/graph.txt": "9bb76de3e560ba842559581aed516b1f5c1ac61bf3d3cdd28ed81f83657b9081",
+    "research/snapshots/2026-12-29-behavior-repair/registration/expense/policy.json": "3c5f488b8fcddea45b3427dd6f99933b3892909e48cc72c2df042697672ea169",
+    "research/snapshots/2026-12-29-behavior-repair/registration/expense/reference.lobo": "e908d24ab84e6d7c4a4c74dfbb8b6e1d757d0df9e99af6fe43b7e6709644cd1c",
+    "research/snapshots/2026-12-29-behavior-repair/registration/expense/starter.lobo": "382681fbf5351ab0e18f6f19fe89eedd722ddb363dbb795379b18d1f287ff8f0",
+    "research/snapshots/2026-12-29-behavior-repair/registration/freight/control.txt": "1c0bb5e342b3ad88a0bed49fc377562257018da0384efb6fed7bf55157825b13",
+    "research/snapshots/2026-12-29-behavior-repair/registration/freight/graph.txt": "06171a1675a7d2a3bcb6e873bbb303cc80f8a416b87b7badc8fe3124ba0f366c",
+    "research/snapshots/2026-12-29-behavior-repair/registration/freight/policy.json": "7590043a8a348a36f22e4b57241ee1d302a4a57d62f35af3b7d0991b69e1b032",
+    "research/snapshots/2026-12-29-behavior-repair/registration/freight/reference.lobo": "a9f2f9280618b91a96bffc69e098149997c1cdbbea3360e9c39ad2425c695e1b",
+    "research/snapshots/2026-12-29-behavior-repair/registration/freight/starter.lobo": "1b211a394cd476839a77009d027393558bd6ff0989e4f1e7030236e5eccb20b4",
+    "research/snapshots/2026-12-29-behavior-repair/registration/license/control.txt": "f3cd10f1752a355904d438ee885422e4aca3963336ee7a4586d74d69e8170735",
+    "research/snapshots/2026-12-29-behavior-repair/registration/license/graph.txt": "073cf33528b2b9d4638ec4660d3dbc73d1b482948943ed6df65ff45b330f49ea",
+    "research/snapshots/2026-12-29-behavior-repair/registration/license/policy.json": "3db1fa1bc790d9e8b89585436d0714cf47937f887356048a7973f8b16f76bec0",
+    "research/snapshots/2026-12-29-behavior-repair/registration/license/reference.lobo": "c59eb4c502e1f5682f79d8bb09f9695b478b925d23b4a04957f6a903a74c0b0d",
+    "research/snapshots/2026-12-29-behavior-repair/registration/license/starter.lobo": "2bafa82179b98da72f1dca22d59876f88d0afb57c521300889862032ef6dbdb1",
+    "research/snapshots/2026-12-29-behavior-repair/registration/preflight.json": "738ea6499b34809f8edb4ce7d1c57e9dae925d3a7dbcf1aef3993c17d48601de",
+    "research/snapshots/2026-12-29-behavior-repair/registration/publication/control.txt": "fb928e6e048003817bd8c33dec22704d60b5648904c0ab9fb22a2667cf4425b7",
+    "research/snapshots/2026-12-29-behavior-repair/registration/publication/graph.txt": "572fa016a92dad3892cb2b4550b1397e2106ce9b3df9de32818125326ea53f19",
+    "research/snapshots/2026-12-29-behavior-repair/registration/publication/policy.json": "749944ede2ec81d41a4f8263edf2cfa32d314b305dee0bba9ce07c3ce054efef",
+    "research/snapshots/2026-12-29-behavior-repair/registration/publication/reference.lobo": "a582f1f4143eedbc91639ca1d71b72ec8488ffba653f853d9640ea08050d8f49",
+    "research/snapshots/2026-12-29-behavior-repair/registration/publication/starter.lobo": "d6b54a936c54c28a75fc80e318b9e9d9f1c60fc794cb338d28d464cdad9e4567",
+    "research/snapshots/2026-12-29-behavior-repair/registration/rental/control.txt": "a26ec6c34d8e7164e2ff2e1fbb5cbeaffff20c6c95c52b0201c867fac23614ab",
+    "research/snapshots/2026-12-29-behavior-repair/registration/rental/graph.txt": "e88f4eb785363538ef91dfa96398c06e9b11a747bc96c18e3241ec1200bd2709",
+    "research/snapshots/2026-12-29-behavior-repair/registration/rental/policy.json": "4919a2f512bbd407759e87314ca7f1e3bd1fa35e5cf2ad163caf17bd6741f95b",
+    "research/snapshots/2026-12-29-behavior-repair/registration/rental/reference.lobo": "d16c6758dcae5abb261daa02efcf9154c0c5d97ec764116f6feb1284cd35ddc6",
+    "research/snapshots/2026-12-29-behavior-repair/registration/rental/starter.lobo": "53b8482aa828ba61fcbbec0195f328e29f8ae5d338079fd3057714b7ffedfdd7",
+    "research/snapshots/2026-12-29-behavior-repair/registration/repair/control.txt": "f980b56589eda95bd9fdb10eed0fcd8cde0a93648ee84504f78763e6ffb95bbd",
+    "research/snapshots/2026-12-29-behavior-repair/registration/repair/graph.txt": "1eaa42a4a5ec59daaba020af5f01306d8fa56accac5d1d25cea620daa8688ec2",
+    "research/snapshots/2026-12-29-behavior-repair/registration/repair/policy.json": "524393f08e5fdd4159319c9c5b8bbbe44218242c7db8b332869fdac620f3ada7",
+    "research/snapshots/2026-12-29-behavior-repair/registration/repair/reference.lobo": "f2a5e3cbf13d8c857430e13f8ba245020380be06fc39c82b7ca06f5ffcb426b6",
+    "research/snapshots/2026-12-29-behavior-repair/registration/repair/starter.lobo": "7d6289319897433abd34c150add47586094a1addfdced8e920aee4aa8d2b73b5",
+    "verification/behavior/contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "verification/behavior/explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "verification/behavior/generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "verification/behavior/lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "verification/behavior/machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "verification/behavior/test_behavior.py": "d253b7ed62458fa37506badc4fc398405305bd42f5ae21deb124de94dea5b169",
+    "verification/behavior/test_typestate.py": "6093be8bd1291ecc884a3170db0a468f6864e9b8d692981ffcec17fa078ec80c",
+    "verification/behavior/views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "invocation": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--skip-git-repo-check",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "multi_agent_v2",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "memories",
+    "-m",
+    "gpt-5.6-luna",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-"
+  ],
+  "model": "gpt-5.6-luna",
+  "prior_protected": 264,
+  "reasoning": "high",
+  "schedule": [
+    {
+      "arm": "control",
+      "task": "rental"
+    },
+    {
+      "arm": "graph",
+      "task": "rental"
+    },
+    {
+      "arm": "graph",
+      "task": "expense"
+    },
+    {
+      "arm": "control",
+      "task": "expense"
+    },
+    {
+      "arm": "control",
+      "task": "repair"
+    },
+    {
+      "arm": "graph",
+      "task": "repair"
+    },
+    {
+      "arm": "graph",
+      "task": "license"
+    },
+    {
+      "arm": "control",
+      "task": "license"
+    },
+    {
+      "arm": "control",
+      "task": "publication"
+    },
+    {
+      "arm": "graph",
+      "task": "publication"
+    },
+    {
+      "arm": "graph",
+      "task": "freight"
+    },
+    {
+      "arm": "control",
+      "task": "freight"
+    }
+  ],
+  "seconds": 120,
+  "submissions": 6
+}

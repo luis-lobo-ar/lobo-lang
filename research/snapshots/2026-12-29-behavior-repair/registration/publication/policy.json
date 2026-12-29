@@ -1,0 +1,83 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Written",
+  "step": "pilot.step",
+  "terminal": [
+    "Archived",
+    "Declined",
+    "Pulled"
+  ],
+  "transitions": {
+    "Cleared_Publish": [
+      "Cleared",
+      "Publish",
+      "Live"
+    ],
+    "Cleared_Pull": [
+      "Cleared",
+      "Pull",
+      "Pulled"
+    ],
+    "Cleared_Schedule": [
+      "Cleared",
+      "Schedule",
+      "Queued"
+    ],
+    "Edited_Clear": [
+      "Edited",
+      "Clear",
+      "Cleared"
+    ],
+    "Edited_Decline": [
+      "Edited",
+      "Decline",
+      "Declined"
+    ],
+    "Edited_Pull": [
+      "Edited",
+      "Pull",
+      "Pulled"
+    ],
+    "Live_Archive": [
+      "Live",
+      "Archive",
+      "Archived"
+    ],
+    "Live_Pull": [
+      "Live",
+      "Pull",
+      "Pulled"
+    ],
+    "Pitched_Decline": [
+      "Pitched",
+      "Decline",
+      "Declined"
+    ],
+    "Pitched_Edit": [
+      "Pitched",
+      "Edit",
+      "Edited"
+    ],
+    "Pitched_Pull": [
+      "Pitched",
+      "Pull",
+      "Pulled"
+    ],
+    "Queued_Publish": [
+      "Queued",
+      "Publish",
+      "Live"
+    ],
+    "Queued_Pull": [
+      "Queued",
+      "Pull",
+      "Pulled"
+    ],
+    "Written_Pitch": [
+      "Written",
+      "Pitch",
+      "Pitched"
+    ]
+  }
+}

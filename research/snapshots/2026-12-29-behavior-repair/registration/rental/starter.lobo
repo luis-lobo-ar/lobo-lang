@@ -1,0 +1,17 @@
+module workflow;
+variant State { Available, Reserved, Packed, Out, Returned, Reviewing, Closed, Expired }
+variant Event { Reserve, Pack, Collect, Drop, Inspect, Clear, Lapse, Void }
+fn initial() -> State { Available }
+fn step(state: State, event: Event) -> State {
+  match state {
+    Available => if event == Event::Reserve { Reserved } else { state },
+    Reserved => if event == Event::Void { Closed } else { if event == Event::Lapse { Expired } else { if event == Event::Pack { Packed } else { state } } },
+    Packed => if event == Event::Void { Closed } else { if event == Event::Collect { Out } else { state } },
+    Out => if event == Event::Drop { Returned } else { state },
+    Returned => if event == Event::Inspect { Closed } else { state },
+    Reviewing => if event == Event::Clear { Closed } else { state },
+    Closed => state,
+    Expired => if event == Event::Void { Closed } else { state }
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

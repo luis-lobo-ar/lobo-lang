@@ -1,0 +1,83 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Proposed",
+  "step": "pilot.step",
+  "terminal": [
+    "Collected",
+    "Rejected",
+    "Abandoned"
+  ],
+  "transitions": {
+    "Audited_Abandon": [
+      "Audited",
+      "Abandon",
+      "Abandoned"
+    ],
+    "Audited_Grant": [
+      "Audited",
+      "Grant",
+      "Granted"
+    ],
+    "Audited_Reject": [
+      "Audited",
+      "Reject",
+      "Rejected"
+    ],
+    "Filed_Abandon": [
+      "Filed",
+      "Abandon",
+      "Abandoned"
+    ],
+    "Filed_Reject": [
+      "Filed",
+      "Reject",
+      "Rejected"
+    ],
+    "Filed_Screen": [
+      "Filed",
+      "Screen",
+      "Screened"
+    ],
+    "Granted_Print": [
+      "Granted",
+      "Print",
+      "Printed"
+    ],
+    "Printed_Collect": [
+      "Printed",
+      "Collect",
+      "Collected"
+    ],
+    "Proposed_Abandon": [
+      "Proposed",
+      "Abandon",
+      "Abandoned"
+    ],
+    "Proposed_Submit": [
+      "Proposed",
+      "Submit",
+      "Filed"
+    ],
+    "Screened_Abandon": [
+      "Screened",
+      "Abandon",
+      "Abandoned"
+    ],
+    "Screened_Audit": [
+      "Screened",
+      "Audit",
+      "Audited"
+    ],
+    "Screened_Grant": [
+      "Screened",
+      "Grant",
+      "Granted"
+    ],
+    "Screened_Reject": [
+      "Screened",
+      "Reject",
+      "Rejected"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+module workflow;
+variant State { Written, Pitched, Edited, Cleared, Queued, Live, Archived, Declined, Pulled }
+variant Event { Pitch, Edit, Clear, Schedule, Publish, Archive, Decline, Pull }
+fn initial() -> State { Written }
+fn step(state: State, event: Event) -> State {
+  match state {
+    Written => if event == Event::Pitch { Pitched } else { state },
+    Pitched => if event == Event::Pull { Pulled } else { if event == Event::Decline { Declined } else { if event == Event::Edit { Edited } else { state } } },
+    Edited => if event == Event::Pull { Pulled } else { if event == Event::Decline { Declined } else { if event == Event::Clear { Cleared } else { state } } },
+    Cleared => if event == Event::Pull { Pulled } else { if event == Event::Publish { Live } else { if event == Event::Schedule { Queued } else { state } } },
+    Queued => if event == Event::Pull { Pulled } else { if event == Event::Publish { Live } else { state } },
+    Live => if event == Event::Pull { Pulled } else { if event == Event::Archive { Archived } else { state } },
+    Archived => state,
+    Declined => state,
+    Pulled => state
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

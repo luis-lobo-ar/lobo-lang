@@ -1,0 +1,78 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Draft",
+  "step": "pilot.step",
+  "terminal": [
+    "Settled",
+    "Refused",
+    "Withdrawn"
+  ],
+  "transitions": {
+    "Approved_Export": [
+      "Approved",
+      "Export",
+      "Exported"
+    ],
+    "Checked_Approve": [
+      "Checked",
+      "Approve",
+      "Approved"
+    ],
+    "Checked_Deny": [
+      "Checked",
+      "Deny",
+      "Refused"
+    ],
+    "Checked_Flag": [
+      "Checked",
+      "Flag",
+      "Escalated"
+    ],
+    "Checked_Withdraw": [
+      "Checked",
+      "Withdraw",
+      "Withdrawn"
+    ],
+    "Draft_File": [
+      "Draft",
+      "File",
+      "Filed"
+    ],
+    "Draft_Withdraw": [
+      "Draft",
+      "Withdraw",
+      "Withdrawn"
+    ],
+    "Escalated_Approve": [
+      "Escalated",
+      "Approve",
+      "Approved"
+    ],
+    "Escalated_Deny": [
+      "Escalated",
+      "Deny",
+      "Refused"
+    ],
+    "Exported_Settle": [
+      "Exported",
+      "Settle",
+      "Settled"
+    ],
+    "Filed_Check": [
+      "Filed",
+      "Check",
+      "Checked"
+    ],
+    "Filed_Flag": [
+      "Filed",
+      "Flag",
+      "Escalated"
+    ],
+    "Filed_Withdraw": [
+      "Filed",
+      "Withdraw",
+      "Withdrawn"
+    ]
+  }
+}

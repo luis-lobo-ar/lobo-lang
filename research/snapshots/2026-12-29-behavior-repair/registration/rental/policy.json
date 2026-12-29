@@ -1,0 +1,67 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Available",
+  "step": "pilot.step",
+  "terminal": [
+    "Closed",
+    "Expired"
+  ],
+  "transitions": {
+    "Available_Reserve": [
+      "Available",
+      "Reserve",
+      "Reserved"
+    ],
+    "Out_Drop": [
+      "Out",
+      "Drop",
+      "Returned"
+    ],
+    "Packed_Collect": [
+      "Packed",
+      "Collect",
+      "Out"
+    ],
+    "Packed_Lapse": [
+      "Packed",
+      "Lapse",
+      "Expired"
+    ],
+    "Packed_Void": [
+      "Packed",
+      "Void",
+      "Closed"
+    ],
+    "Reserved_Collect": [
+      "Reserved",
+      "Collect",
+      "Out"
+    ],
+    "Reserved_Lapse": [
+      "Reserved",
+      "Lapse",
+      "Expired"
+    ],
+    "Reserved_Pack": [
+      "Reserved",
+      "Pack",
+      "Packed"
+    ],
+    "Reserved_Void": [
+      "Reserved",
+      "Void",
+      "Closed"
+    ],
+    "Returned_Inspect": [
+      "Returned",
+      "Inspect",
+      "Reviewing"
+    ],
+    "Reviewing_Clear": [
+      "Reviewing",
+      "Clear",
+      "Closed"
+    ]
+  }
+}
