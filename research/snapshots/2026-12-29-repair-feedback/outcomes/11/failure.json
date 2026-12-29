@@ -1,0 +1,15 @@
+{
+  "base": "e2b6daa268e24d92ade33e0a60013f8c872ed2ce99bdd8452a2b7d5f60178ecf",
+  "event": "Contest",
+  "events": [
+    "Issue",
+    "Confirm",
+    "Settle",
+    "Credit",
+    "Contest"
+  ],
+  "expected": "Credited",
+  "rule": "terminal",
+  "state": "Credited",
+  "target": "Disputed"
+}

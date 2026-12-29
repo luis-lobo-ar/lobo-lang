@@ -1,0 +1,135 @@
+{
+  "artifacts": {
+    "Machine.cfg": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575",
+    "Machine.lean": "c5eca17328578683314bc0e882ba8aa39b16f50b6ef7fc2db3a3923ec53b3418",
+    "Machine.tla": "780c97b77d236b0ce1c0b4218b9436819206616c4ddb87ff6e16e157c62e2f04",
+    "actions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "c.json": "a0567bf68e1218310d889d58dcab12cddeaa4cfa9afce74930ca038a44f9773e",
+    "context.json": "c24ec67e51f3349b4d757168579ef6ea0c12d2b376af6b2dba18e398c70a6854",
+    "contracts.json": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+    "dependencies.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "explorer.html": "19513d6c4ecd230d9534b77214c37714ad4af6cf30257ac596db675989a12ad6",
+    "failure.json": "e0bb0aa5de50857e4ae2207b8cdebd5bfa5be232d65e53b03a0338a8259cc8fc",
+    "graph.json": "760609e381e424a05dca19a3f97d6bc6431a6ae2ee70fcd9a0622059a952bf07",
+    "input.lobo": "e2718c880d51d79778ff10b203dc77d3e8f28878e4e4ef696323d61ffbb59655",
+    "input.loboc": "e4879da990d796de27c4d4a4c4689c451f89f8ad2320cedd80b27a15a24133a8",
+    "llvm.json": "a0567bf68e1218310d889d58dcab12cddeaa4cfa9afce74930ca038a44f9773e",
+    "permissions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "policy.json": "28c2c718a8646b1e0ee0a68a91f96b482469f5de70c532df0d449c57b106bf6f",
+    "portrait.dot": "57fa41cbbc58cf454d8d50a78df51d2b30d057282ca9d4b6e9cb241c14cda3c8",
+    "portrait.svg": "2b067caf7b71ffad35609276220103c69c0b4ce3e2be371e8b0a998a99d3c605",
+    "requirements.mmd": "cbe6b1d25ec807fce5a9053e90adac504552dff3367c01107b6219b3d936441b",
+    "sequence.mmd": "e8915ba471d50cfc0c51f84f1a635831acbfc43d5ce14136d3bddb7ce2bb458c",
+    "states.dot": "374a60c9d744e84653a33610d84c82dcdaa5107ffbf55baf8b138fe33d2d229e",
+    "states.mmd": "87d4c5021b3ef44a7c13d1b01648764609bb1ca81e9bd3ea90f9b543b6626179",
+    "states.svg": "14030d2038e9f279d31d10cd70f102bf40af900d7e1468737c120bdc76d0fa34",
+    "types.mmd": "61446ca9175a14976f4a3f1de41fee055130436538f6cc71af899900022c501b",
+    "verification.mmd": "0dd18b58368c78dbd3630d0bbc58c220af05607bf24d66a9057fe3d749d3e4b1"
+  },
+  "base": "d8408907e7a6ba6a60a8afaafd1b41d887d23095c9ea45ef26b27da887747f62",
+  "command": "replay",
+  "contracts_sha256": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+  "inputs": {
+    "input.lobo": "e2718c880d51d79778ff10b203dc77d3e8f28878e4e4ef696323d61ffbb59655",
+    "policy.json": "28c2c718a8646b1e0ee0a68a91f96b482469f5de70c532df0d449c57b106bf6f"
+  },
+  "native": {
+    "c": 2,
+    "llvm": 2
+  },
+  "observed": [
+    "Inquiry",
+    "Cancelled"
+  ],
+  "pairs": 90,
+  "reachable": 9,
+  "status": "reproduced",
+  "tools": {
+    "c_binary": "0d1cf7c697d8177192167d6a312e321c77f4bc79af68b2451fe82216c73d8e7a",
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "llvm_binary": "9a06322a35113d6f34af644b712245c8e333a5bee1a32638dd1b1ef666541635",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "violations": [
+    {
+      "event": "Cancel",
+      "events": [
+        "Cancel"
+      ],
+      "expected": "Inquiry",
+      "rule": "unchanged",
+      "state": "Inquiry",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Book",
+      "events": [
+        "Quote",
+        "Book"
+      ],
+      "expected": "Booked",
+      "rule": "Quoted_Book",
+      "state": "Quoted",
+      "target": "Quoted"
+    },
+    {
+      "event": "Decline",
+      "events": [
+        "Quote",
+        "Taste",
+        "Decline"
+      ],
+      "expected": "Declined",
+      "rule": "Tasted_Decline",
+      "state": "Tasted",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Cook",
+      "events": [
+        "Quote",
+        "Taste",
+        "Book",
+        "Finalize",
+        "Cook"
+      ],
+      "expected": "Cooking",
+      "rule": "Finalized_Cook",
+      "state": "Finalized",
+      "target": "Served"
+    },
+    {
+      "event": "Cancel",
+      "events": [
+        "Quote",
+        "Taste",
+        "Book",
+        "Finalize",
+        "Cook",
+        "Cancel"
+      ],
+      "expected": "Served",
+      "rule": "unchanged",
+      "state": "Served",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Cancel",
+      "events": null,
+      "expected": "Cancelled",
+      "rule": "Cooking_Cancel",
+      "state": "Cooking",
+      "target": "Cooking"
+    },
+    {
+      "events": null,
+      "rule": "reachability",
+      "state": "Cooking"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "base": "933282c7fb48eaf0c47b51c27a41e21e41b0776183d52d0749c87125b35b0d46",
+  "event": "Credit",
+  "events": [
+    "Issue",
+    "Confirm",
+    "Settle",
+    "Credit"
+  ],
+  "expected": "Credited",
+  "rule": "Settled_Credit",
+  "state": "Settled",
+  "target": "Settled"
+}

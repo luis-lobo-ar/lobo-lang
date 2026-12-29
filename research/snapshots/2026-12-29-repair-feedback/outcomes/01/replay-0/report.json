@@ -1,0 +1,86 @@
+{
+  "artifacts": {
+    "Machine.cfg": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575",
+    "Machine.lean": "ee15285e2dccb0f82ee2127cf020931842ab0e626e3445a2defc83b0a0b0781a",
+    "Machine.tla": "980db23c6d8d1787af297c1038317897c61a9a9f2ef9c0df734d6c93517db4c6",
+    "actions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "c.json": "1186dccae5a37c0d0f2bdb99398fcdc70ff7a00d7cde7c7ca4707709d4f4b5f6",
+    "context.json": "c24ec67e51f3349b4d757168579ef6ea0c12d2b376af6b2dba18e398c70a6854",
+    "contracts.json": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+    "dependencies.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "explorer.html": "8c9aea75b023ffc97ddb46e0e65aefd58db7db192e4235400bb60033860f20ac",
+    "failure.json": "6df7faa81fb620c4bc2c050d039955955bfb21d22621c110064bd45b42e67416",
+    "graph.json": "b953adbac0ab96ea81742b7f6b2744884df71ad77c12ebf689864573f311ee4a",
+    "input.lobo": "5287b37612e8507b2d047c8e81dc2c169c36029b9220040e8a6a5bf0c78a06b9",
+    "input.loboc": "09aeca4d2f8fae26fb5ee8976ba6ff4573a909519c8d482498ff2a53538050bd",
+    "llvm.json": "1186dccae5a37c0d0f2bdb99398fcdc70ff7a00d7cde7c7ca4707709d4f4b5f6",
+    "permissions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "policy.json": "1fca06de789201603d91e98b82f9e163e88512e8a9521bd021b9dce32335a7f3",
+    "portrait.dot": "8e515e15fbabb59101652cc21890f1f3a3ffa1e5daf4483669743a184439e287",
+    "portrait.svg": "107ed5adafdf39b91cd3cf54574da04e804e3d11beae0bb3f696b0a0a66a0f1a",
+    "requirements.mmd": "43805962ac708cff78d9c1208e3a916a8d167a4ef557f738e49e954ce556ebcb",
+    "sequence.mmd": "a5982f06a6e6dff62df5d62d39131dc33067de74be9f76464b0f6d8a8e72896f",
+    "states.dot": "81dae352fdc6b08c7bec2c4bb65cb4f5a4ae98f2e8a7054ed0b7a860cf36f089",
+    "states.mmd": "b62f850c13a3f98e19de4ba71c6673840495d326e9a0954d768b706e5b2a7b4b",
+    "states.svg": "e50b1bf7c43986ade98a4d29a5f36723d8e31046bd7810f91326e333d9f10171",
+    "types.mmd": "a162892fd05d961d6296d9c1ead8c054eefdceec34f2e0f065fae7e67df24c16",
+    "verification.mmd": "b11440ce029372887c6566941ac5bc3b4884a3b4c6736f8dab2217b94b608394"
+  },
+  "base": "67e5a7ef0ed82d699b2c23841bc5ee05ced4f85e738249d7c138870f9499b232",
+  "command": "replay",
+  "contracts_sha256": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+  "inputs": {
+    "input.lobo": "5287b37612e8507b2d047c8e81dc2c169c36029b9220040e8a6a5bf0c78a06b9",
+    "policy.json": "1fca06de789201603d91e98b82f9e163e88512e8a9521bd021b9dce32335a7f3"
+  },
+  "native": {
+    "c": 4,
+    "llvm": 4
+  },
+  "observed": [
+    "Vacant",
+    "Allocated",
+    "Deposited",
+    "Deposited"
+  ],
+  "pairs": 64,
+  "reachable": 8,
+  "status": "reproduced",
+  "tools": {
+    "c_binary": "91b9fcc40ae1e1497f36138a6f00a2bdfb09227b08ed38f8eea737188fa1de45",
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "llvm_binary": "649657c3c6b5cd16e08845fe3c0de0111b3bc170681bba54dc4691b211c45d64",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "violations": [
+    {
+      "event": "Collect",
+      "events": [
+        "Allocate",
+        "Store",
+        "Collect"
+      ],
+      "expected": "Collected",
+      "rule": "Deposited_Collect",
+      "state": "Deposited",
+      "target": "Deposited"
+    },
+    {
+      "event": "Allocate",
+      "events": [
+        "Allocate",
+        "Revoke",
+        "Allocate"
+      ],
+      "expected": "Released",
+      "rule": "terminal",
+      "state": "Released",
+      "target": "Allocated"
+    }
+  ]
+}

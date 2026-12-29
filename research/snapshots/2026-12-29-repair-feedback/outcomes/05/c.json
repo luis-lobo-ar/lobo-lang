@@ -1,0 +1,440 @@
+[
+  {
+    "event": null,
+    "model": "Planned",
+    "observed": "Planned",
+    "state": null
+  },
+  {
+    "event": "Start",
+    "model": "Open",
+    "observed": "Open",
+    "state": "Planned"
+  },
+  {
+    "event": "Bid",
+    "model": "Planned",
+    "observed": "Planned",
+    "state": "Planned"
+  },
+  {
+    "event": "End",
+    "model": "Planned",
+    "observed": "Planned",
+    "state": "Planned"
+  },
+  {
+    "event": "Invoice",
+    "model": "Planned",
+    "observed": "Planned",
+    "state": "Planned"
+  },
+  {
+    "event": "Pay",
+    "model": "Planned",
+    "observed": "Planned",
+    "state": "Planned"
+  },
+  {
+    "event": "Handover",
+    "model": "Planned",
+    "observed": "Planned",
+    "state": "Planned"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Planned"
+  },
+  {
+    "event": "Default",
+    "model": "Planned",
+    "observed": "Planned",
+    "state": "Planned"
+  },
+  {
+    "event": "Start",
+    "model": "Open",
+    "observed": "Open",
+    "state": "Open"
+  },
+  {
+    "event": "Bid",
+    "model": "Bidding",
+    "observed": "Bidding",
+    "state": "Open"
+  },
+  {
+    "event": "End",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Open"
+  },
+  {
+    "event": "Invoice",
+    "model": "Open",
+    "observed": "Open",
+    "state": "Open"
+  },
+  {
+    "event": "Pay",
+    "model": "Open",
+    "observed": "Open",
+    "state": "Open"
+  },
+  {
+    "event": "Handover",
+    "model": "Open",
+    "observed": "Open",
+    "state": "Open"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Open"
+  },
+  {
+    "event": "Default",
+    "model": "Open",
+    "observed": "Open",
+    "state": "Open"
+  },
+  {
+    "event": "Start",
+    "model": "Bidding",
+    "observed": "Bidding",
+    "state": "Bidding"
+  },
+  {
+    "event": "Bid",
+    "model": "Bidding",
+    "observed": "Bidding",
+    "state": "Bidding"
+  },
+  {
+    "event": "End",
+    "model": "Awarded",
+    "observed": "Awarded",
+    "state": "Bidding"
+  },
+  {
+    "event": "Invoice",
+    "model": "Bidding",
+    "observed": "Bidding",
+    "state": "Bidding"
+  },
+  {
+    "event": "Pay",
+    "model": "Bidding",
+    "observed": "Bidding",
+    "state": "Bidding"
+  },
+  {
+    "event": "Handover",
+    "model": "Bidding",
+    "observed": "Bidding",
+    "state": "Bidding"
+  },
+  {
+    "event": "Cancel",
+    "model": "Bidding",
+    "observed": "Bidding",
+    "state": "Bidding"
+  },
+  {
+    "event": "Default",
+    "model": "Bidding",
+    "observed": "Bidding",
+    "state": "Bidding"
+  },
+  {
+    "event": "Start",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Unsold"
+  },
+  {
+    "event": "Bid",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Unsold"
+  },
+  {
+    "event": "End",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Unsold"
+  },
+  {
+    "event": "Invoice",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Unsold"
+  },
+  {
+    "event": "Pay",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Unsold"
+  },
+  {
+    "event": "Handover",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Unsold"
+  },
+  {
+    "event": "Cancel",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Unsold"
+  },
+  {
+    "event": "Default",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Unsold"
+  },
+  {
+    "event": "Start",
+    "model": "Awarded",
+    "observed": "Awarded",
+    "state": "Awarded"
+  },
+  {
+    "event": "Bid",
+    "model": "Awarded",
+    "observed": "Awarded",
+    "state": "Awarded"
+  },
+  {
+    "event": "End",
+    "model": "Awarded",
+    "observed": "Awarded",
+    "state": "Awarded"
+  },
+  {
+    "event": "Invoice",
+    "model": "Invoiced",
+    "observed": "Invoiced",
+    "state": "Awarded"
+  },
+  {
+    "event": "Pay",
+    "model": "Awarded",
+    "observed": "Awarded",
+    "state": "Awarded"
+  },
+  {
+    "event": "Handover",
+    "model": "Awarded",
+    "observed": "Awarded",
+    "state": "Awarded"
+  },
+  {
+    "event": "Cancel",
+    "model": "Awarded",
+    "observed": "Awarded",
+    "state": "Awarded"
+  },
+  {
+    "event": "Default",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Awarded"
+  },
+  {
+    "event": "Start",
+    "model": "Invoiced",
+    "observed": "Invoiced",
+    "state": "Invoiced"
+  },
+  {
+    "event": "Bid",
+    "model": "Invoiced",
+    "observed": "Invoiced",
+    "state": "Invoiced"
+  },
+  {
+    "event": "End",
+    "model": "Invoiced",
+    "observed": "Invoiced",
+    "state": "Invoiced"
+  },
+  {
+    "event": "Invoice",
+    "model": "Invoiced",
+    "observed": "Invoiced",
+    "state": "Invoiced"
+  },
+  {
+    "event": "Pay",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Invoiced"
+  },
+  {
+    "event": "Handover",
+    "model": "Invoiced",
+    "observed": "Invoiced",
+    "state": "Invoiced"
+  },
+  {
+    "event": "Cancel",
+    "model": "Invoiced",
+    "observed": "Invoiced",
+    "state": "Invoiced"
+  },
+  {
+    "event": "Default",
+    "model": "Unsold",
+    "observed": "Unsold",
+    "state": "Invoiced"
+  },
+  {
+    "event": "Start",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Bid",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "End",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Invoice",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Pay",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Handover",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "Paid"
+  },
+  {
+    "event": "Cancel",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Default",
+    "model": "Paid",
+    "observed": "Paid",
+    "state": "Paid"
+  },
+  {
+    "event": "Start",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "HandedOver"
+  },
+  {
+    "event": "Bid",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "HandedOver"
+  },
+  {
+    "event": "End",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "HandedOver"
+  },
+  {
+    "event": "Invoice",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "HandedOver"
+  },
+  {
+    "event": "Pay",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "HandedOver"
+  },
+  {
+    "event": "Handover",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "HandedOver"
+  },
+  {
+    "event": "Cancel",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "HandedOver"
+  },
+  {
+    "event": "Default",
+    "model": "HandedOver",
+    "observed": "HandedOver",
+    "state": "HandedOver"
+  },
+  {
+    "event": "Start",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Bid",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "End",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Invoice",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Pay",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Handover",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Default",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  }
+]

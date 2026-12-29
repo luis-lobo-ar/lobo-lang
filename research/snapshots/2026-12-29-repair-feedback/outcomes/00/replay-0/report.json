@@ -1,0 +1,105 @@
+{
+  "artifacts": {
+    "Machine.cfg": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575",
+    "Machine.lean": "51bd526a6c47a782ef574ac82f2da2dcf55b6818ea40c430992f84666f58d3e5",
+    "Machine.tla": "fea96e2890415aef42c03f25417a84f76cf6faf06663dd7d2d098a340153603b",
+    "actions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "c.json": "1186dccae5a37c0d0f2bdb99398fcdc70ff7a00d7cde7c7ca4707709d4f4b5f6",
+    "context.json": "c24ec67e51f3349b4d757168579ef6ea0c12d2b376af6b2dba18e398c70a6854",
+    "contracts.json": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+    "dependencies.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "explorer.html": "764bd15ef21a27463938e00c64daf0f361e339c99b1b3b84a0c3b0eda983ba02",
+    "failure.json": "fbe900e7348fb4567d7c6f04bcb61e0610da3f41201a3133379a343e0e014694",
+    "graph.json": "ad93821c757e721c39ad51041001805efc9996a264e64356a5053c72cbd63956",
+    "input.lobo": "6d201466cac6bc24c76645deed7242dde5893a2ccc032102030640d9402514af",
+    "input.loboc": "c4a646aafb51d5ebf187fc3ba4b57346ec59100f84753e48d3fb45325526fc97",
+    "llvm.json": "1186dccae5a37c0d0f2bdb99398fcdc70ff7a00d7cde7c7ca4707709d4f4b5f6",
+    "permissions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "policy.json": "1fca06de789201603d91e98b82f9e163e88512e8a9521bd021b9dce32335a7f3",
+    "portrait.dot": "7568dd44640664f8a9c0f6eacfff581abd0b6049c04b89b5bdd033355dacfab0",
+    "portrait.svg": "621ce2a4abf0e5c5edae603eb2001c329fb171206d478ae0d10a1367fbd49a87",
+    "requirements.mmd": "e3b64cf48d1cf05038081ec0aa5d99c360e5e4afcaeb57e8b95bd8aa446ab0d8",
+    "sequence.mmd": "92aa5e711edfe67a165622ad633a498942fcd0f321d8bd4d525ab95174d37e1a",
+    "states.dot": "6bb930927bbb6685dfd648ac8a84af8c5024f156521e37bd17b1e6072eacf60c",
+    "states.mmd": "052ccc31afc8f51336ece93b308e405eedd70039f0deea556a641a4c4173d0a1",
+    "states.svg": "658b5ef5b6b272cf65497ff5fb10cecac78c899213261837ae8b7cc3da1ee207",
+    "types.mmd": "a162892fd05d961d6296d9c1ead8c054eefdceec34f2e0f065fae7e67df24c16",
+    "verification.mmd": "6fd5a8fc987e6b97896f0ca6d2af01bd5844416e41134816e1c83724d56dd55b"
+  },
+  "base": "15d78302bca5590b669a6e25e3375133b81e0f7e161cbca570b7a041e32b933f",
+  "command": "replay",
+  "contracts_sha256": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+  "inputs": {
+    "input.lobo": "6d201466cac6bc24c76645deed7242dde5893a2ccc032102030640d9402514af",
+    "policy.json": "1fca06de789201603d91e98b82f9e163e88512e8a9521bd021b9dce32335a7f3"
+  },
+  "native": {
+    "c": 4,
+    "llvm": 4
+  },
+  "observed": [
+    "Vacant",
+    "Allocated",
+    "Deposited",
+    "Deposited"
+  ],
+  "pairs": 64,
+  "reachable": 6,
+  "status": "reproduced",
+  "tools": {
+    "c_binary": "e734b838bc9616d0d1bb0081bf304144eed80d01ef2385a41c55995ac5b73956",
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "llvm_binary": "c5884b1735c452dcd1475c53d1f8434a83f07bbc92661824d473651380e4f707",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "violations": [
+    {
+      "event": "Collect",
+      "events": [
+        "Allocate",
+        "Store",
+        "Collect"
+      ],
+      "expected": "Collected",
+      "rule": "Deposited_Collect",
+      "state": "Deposited",
+      "target": "Deposited"
+    },
+    {
+      "event": "Timeout",
+      "events": [
+        "Allocate",
+        "Store",
+        "Notify",
+        "Timeout"
+      ],
+      "expected": "Overdue",
+      "rule": "Notified_Timeout",
+      "state": "Notified",
+      "target": "Notified"
+    },
+    {
+      "event": "Release",
+      "events": null,
+      "expected": "Released",
+      "rule": "Removed_Release",
+      "state": "Removed",
+      "target": "Removed"
+    },
+    {
+      "events": null,
+      "rule": "reachability",
+      "state": "Overdue"
+    },
+    {
+      "events": null,
+      "rule": "reachability",
+      "state": "Removed"
+    }
+  ]
+}

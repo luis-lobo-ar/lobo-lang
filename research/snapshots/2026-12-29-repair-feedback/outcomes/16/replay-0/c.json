@@ -1,0 +1,44 @@
+[
+  {
+    "event": null,
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": null
+  },
+  {
+    "event": "Quote",
+    "model": "Quoted",
+    "observed": "Quoted",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Book",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Quoted"
+  },
+  {
+    "event": "Finalize",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Booked"
+  },
+  {
+    "event": "Cook",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Finalized"
+  },
+  {
+    "event": "Serve",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Cooking"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Served"
+  }
+]

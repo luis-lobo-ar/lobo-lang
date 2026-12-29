@@ -1,0 +1,78 @@
+{
+  "accepted": false,
+  "candidate": "6d201466cac6bc24c76645deed7242dde5893a2ccc032102030640d9402514af",
+  "checks": 1,
+  "commands": 2,
+  "exit": 0,
+  "grade": {
+    "base": "15d78302bca5590b669a6e25e3375133b81e0f7e161cbca570b7a041e32b933f",
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 65,
+      "llvm": 65
+    },
+    "passed": {
+      "c": 62,
+      "llvm": 62
+    },
+    "status": "violated",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Collect",
+        "events": [
+          "Allocate",
+          "Store",
+          "Collect"
+        ],
+        "expected": "Collected",
+        "rule": "Deposited_Collect",
+        "state": "Deposited",
+        "target": "Deposited"
+      },
+      {
+        "event": "Timeout",
+        "events": [
+          "Allocate",
+          "Store",
+          "Notify",
+          "Timeout"
+        ],
+        "expected": "Overdue",
+        "rule": "Notified_Timeout",
+        "state": "Notified",
+        "target": "Notified"
+      },
+      {
+        "event": "Release",
+        "events": null,
+        "expected": "Released",
+        "rule": "Removed_Release",
+        "state": "Removed",
+        "target": "Removed"
+      },
+      {
+        "events": null,
+        "rule": "reachability",
+        "state": "Overdue"
+      },
+      {
+        "events": null,
+        "rule": "reachability",
+        "state": "Removed"
+      }
+    ]
+  },
+  "intact": true,
+  "status": "completed",
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 38897,
+    "input_tokens": 41489,
+    "output_tokens": 1083,
+    "reasoning_output_tokens": 492
+  },
+  "wall_s": 25.732207512948662
+}

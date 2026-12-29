@@ -1,0 +1,548 @@
+[
+  {
+    "event": null,
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": null
+  },
+  {
+    "event": "Quote",
+    "model": "Quoted",
+    "observed": "Quoted",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Taste",
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Book",
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Finalize",
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Cook",
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Serve",
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Clear",
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Decline",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Cancel",
+    "model": "Inquiry",
+    "observed": "Inquiry",
+    "state": "Inquiry"
+  },
+  {
+    "event": "Quote",
+    "model": "Quoted",
+    "observed": "Quoted",
+    "state": "Quoted"
+  },
+  {
+    "event": "Taste",
+    "model": "Tasted",
+    "observed": "Tasted",
+    "state": "Quoted"
+  },
+  {
+    "event": "Book",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Quoted"
+  },
+  {
+    "event": "Finalize",
+    "model": "Quoted",
+    "observed": "Quoted",
+    "state": "Quoted"
+  },
+  {
+    "event": "Cook",
+    "model": "Quoted",
+    "observed": "Quoted",
+    "state": "Quoted"
+  },
+  {
+    "event": "Serve",
+    "model": "Quoted",
+    "observed": "Quoted",
+    "state": "Quoted"
+  },
+  {
+    "event": "Clear",
+    "model": "Quoted",
+    "observed": "Quoted",
+    "state": "Quoted"
+  },
+  {
+    "event": "Decline",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Quoted"
+  },
+  {
+    "event": "Cancel",
+    "model": "Quoted",
+    "observed": "Quoted",
+    "state": "Quoted"
+  },
+  {
+    "event": "Quote",
+    "model": "Tasted",
+    "observed": "Tasted",
+    "state": "Tasted"
+  },
+  {
+    "event": "Taste",
+    "model": "Tasted",
+    "observed": "Tasted",
+    "state": "Tasted"
+  },
+  {
+    "event": "Book",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Tasted"
+  },
+  {
+    "event": "Finalize",
+    "model": "Tasted",
+    "observed": "Tasted",
+    "state": "Tasted"
+  },
+  {
+    "event": "Cook",
+    "model": "Tasted",
+    "observed": "Tasted",
+    "state": "Tasted"
+  },
+  {
+    "event": "Serve",
+    "model": "Tasted",
+    "observed": "Tasted",
+    "state": "Tasted"
+  },
+  {
+    "event": "Clear",
+    "model": "Tasted",
+    "observed": "Tasted",
+    "state": "Tasted"
+  },
+  {
+    "event": "Decline",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Tasted"
+  },
+  {
+    "event": "Cancel",
+    "model": "Tasted",
+    "observed": "Tasted",
+    "state": "Tasted"
+  },
+  {
+    "event": "Quote",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Taste",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Book",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Finalize",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Booked"
+  },
+  {
+    "event": "Cook",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Serve",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Clear",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Decline",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Booked"
+  },
+  {
+    "event": "Quote",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Finalized"
+  },
+  {
+    "event": "Taste",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Finalized"
+  },
+  {
+    "event": "Book",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Finalized"
+  },
+  {
+    "event": "Finalize",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Finalized"
+  },
+  {
+    "event": "Cook",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Finalized"
+  },
+  {
+    "event": "Serve",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Finalized"
+  },
+  {
+    "event": "Clear",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Finalized"
+  },
+  {
+    "event": "Decline",
+    "model": "Finalized",
+    "observed": "Finalized",
+    "state": "Finalized"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Finalized"
+  },
+  {
+    "event": "Quote",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Cooking"
+  },
+  {
+    "event": "Taste",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Cooking"
+  },
+  {
+    "event": "Book",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Cooking"
+  },
+  {
+    "event": "Finalize",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Cooking"
+  },
+  {
+    "event": "Cook",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Cooking"
+  },
+  {
+    "event": "Serve",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Cooking"
+  },
+  {
+    "event": "Clear",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Cooking"
+  },
+  {
+    "event": "Decline",
+    "model": "Cooking",
+    "observed": "Cooking",
+    "state": "Cooking"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cooking"
+  },
+  {
+    "event": "Quote",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Served"
+  },
+  {
+    "event": "Taste",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Served"
+  },
+  {
+    "event": "Book",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Served"
+  },
+  {
+    "event": "Finalize",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Served"
+  },
+  {
+    "event": "Cook",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Served"
+  },
+  {
+    "event": "Serve",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Served"
+  },
+  {
+    "event": "Clear",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Served"
+  },
+  {
+    "event": "Decline",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Served"
+  },
+  {
+    "event": "Cancel",
+    "model": "Served",
+    "observed": "Served",
+    "state": "Served"
+  },
+  {
+    "event": "Quote",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Taste",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Book",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Finalize",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Cook",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Serve",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Clear",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Decline",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cleared",
+    "observed": "Cleared",
+    "state": "Cleared"
+  },
+  {
+    "event": "Quote",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Taste",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Book",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Finalize",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Cook",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Serve",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Clear",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Decline",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Cancel",
+    "model": "Declined",
+    "observed": "Declined",
+    "state": "Declined"
+  },
+  {
+    "event": "Quote",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Taste",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Book",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Finalize",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Cook",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Serve",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Clear",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Decline",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  },
+  {
+    "event": "Cancel",
+    "model": "Cancelled",
+    "observed": "Cancelled",
+    "state": "Cancelled"
+  }
+]

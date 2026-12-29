@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lobo research · When to show a failing trace</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:32px 18px 48px;max-width:1080px;color:#152d39;background:#f5f5f0;font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{max-width:730px}h1{font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:21px;letter-spacing:-.02em;margin:0}p{margin:8px 0 15px}
+small{font-size:12px;text-transform:uppercase;letter-spacing:.07em;font-weight:670}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 16px}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid #8a9699;border-radius:6px;padding:8px 12px}
+button[aria-pressed=true]{background:#193642;color:white}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(289px,100%),1fr));gap:12px}
+article{border:1px solid #d9dfdf;background:white;border-radius:12px;padding:18px;overflow-wrap:anywhere}
+article[data-arm=trace]{box-shadow:inset 0 4px #067261}
+strong{display:block;font-size:26px;margin:10px 0 0}
+.pass{color:#006052}.fail{color:#a43f18}.partial{color:#705413}
+.track{height:9px;background:#edf1f2;overflow:hidden;border-radius:7px;margin:6px 0}
+.fill{height:100%;background:#486982}article[data-arm=trace] .fill{background:#067261}
+hr{margin:15px 0;border:0;border-top:1px solid #dfe2e0}.muted{font-size:14px;color:#425661}
+.trace{padding:10px;margin:8px 0;border-left:3px solid #bd532e;background:#fcf1e9}
+.trace b{display:block;margin:5px 0}
+footer{font-size:14px;max-width:850px;color:#3f5661;margin-top:24px}
+</style>
+<header><small>Lobo research &nbsp; / &nbsp; 29 December 2026</small>
+<h1>When to show a failing trace</h1>
+<p>Each workflow started with the same broken program in three fresh sessions. Select a workflow to inspect the drafts, the feedback agents received and the verdict on the saved code.</p></header>
+<nav aria-label="Compare workflows"></nav><main aria-live="polite"></main>
+<footer>All modes received five native samples. Graph + trace also received current edges and the shortest failure at the start and after each valid check. Failure only received a trace on a failed submission. The bars compare reported input and output including cached tokens. Each view uses a common scale across its three modes. Checks and agent time exclude final grading.</footer>
+<script type="application/json" id="results">@@RESULTS@@</script>
+<script>
+const data=JSON.parse(document.getElementById('results').textContent)
+const tasks=[...new Set(data.map(d=>d.task))]
+const arms={control:'Samples only',graph:'Graph + trace',trace:'Failure only'}
+const nav=document.querySelector('nav'),main=document.querySelector('main')
+const num=n=>n==null?'Unknown':n.toLocaleString('en-US')
+function add(parent,tag,text='',css=''){
+ const el=document.createElement(tag)
+ el.className=css
+ el.textContent=text
+ parent.append(el)
+ return el
+}
+function detail(card,r){
+ for(const [i,d] of r.drafts.entries()){
+  add(card,'hr')
+  add(card,'small','Check '+(i+1))
+  if(d.errors==null){add(card,'div','No complete transition table');continue}
+  add(card,'div',(d.sample_passes==null?'No sample response':d.sample_passes+'/5 samples passed')+' · '+d.errors+' wrong '+(d.errors===1?'pair':'pairs'))
+  if(d.replay){
+   const w=d.replay.witness,box=add(card,'div','','trace')
+   add(box,'small',d.shown?'Trace returned':'Trace withheld')
+   add(box,'b',w.events.join(' → '))
+   add(box,'div','Reached '+w.target+', expected '+w.expected)
+  }
+ }
+ add(card,'hr')
+ add(card,'small','Final native checks')
+ if(!r.errors)add(card,'div','Incomplete observations')
+ else if(!r.errors.length)add(card,'div','All pairs matched on both backends.')
+ else for(const e of r.errors)add(card,'div',e.state+' + '+e.event+' → '+e.observed+' (expected '+e.expected+')','fail')
+}
+function select(task){
+ for(const btn of nav.children)btn.setAttribute('aria-pressed',btn.dataset.task===task)
+ main.replaceChildren()
+ const total=task==='All'
+ const groups=Object.keys(arms).map(a=>data.filter(r=>r.arm===a&&(total||r.task===task)))
+ const sum=(g,k)=>g.reduce((n,r)=>n+r[k],0)
+ const max=Math.max(1,...groups.map(g=>sum(g,'tokens')))
+ for(const g of groups){
+  const r=g[0],card=add(main,'article')
+  card.dataset.arm=r.arm
+  add(card,'h2',arms[r.arm])
+  const passed=g.filter(r=>r.accepted).length
+  add(card,'strong',total?passed+'/'+g.length+' passed':r.accepted?'Passed':r.status==='completed'?'Failed':r.status,passed===g.length?'pass':total?'partial':'fail')
+  const known=g.every(r=>r.tokens!=null)
+  const tokens=sum(g,'tokens')
+  add(card,'div',num(tokens)+(known?' tokens':' known tokens'))
+  add(add(card,'div','','track'),'div','','fill').style.width=100*tokens/max+'%'
+  const n=sum(g,'checks')
+  add(card,'div',sum(g,'commands')+' commands · '+n+(n===1?' check':' checks'),'muted')
+  if(total){
+   add(card,'hr')
+   add(card,'small','First checked draft')
+   add(card,'div',g.filter(r=>r.drafts[0]?.errors===0).length+' of '+g.length+' matched every pair')
+   add(card,'hr')
+   add(card,'small','After submission')
+   const affected=g.filter(r=>r.drafts.some(d=>d.shown))
+   const nTraces=g.flatMap(r=>r.drafts).filter(d=>d.shown).length
+   add(card,'div',nTraces+(nTraces===1?' trace':' traces')+' returned across '+affected.length+(affected.length===1?' workflow.':' workflows.'))
+  }else{
+   if(r.wall_s!=null)add(card,'div',r.wall_s.toFixed(1)+' seconds','muted')
+   detail(card,r)
+  }
+ }
+}
+for(const name of ['All',...tasks]){
+ const button=add(nav,'button',name[0].toUpperCase()+name.slice(1))
+ button.dataset.task=name
+ button.onclick=()=>select(name)
+}
+select('All')
+</script></html>

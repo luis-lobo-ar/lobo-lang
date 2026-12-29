@@ -1,0 +1,18 @@
+module workflow;
+variant State { Received, Proofing, Revised, Approved, Queued, Printing, Bound, Dispatched, Destroyed, Rejected }
+variant Event { Proof, Revise, Approve, Queue, Print, Bind, Dispatch, Destroy, Reject }
+fn initial() -> State { Received }
+fn step(state: State, event: Event) -> State {
+  match event {
+    Proof => if state == State::Received { Proofing } else { state },
+    Revise => if state == State::Proofing { Revised } else { state },
+    Approve => if state == State::Proofing { Approved } else { if state == State::Revised { Approved } else { state } },
+    Queue => if state == State::Approved { Queued } else { state },
+    Print => if state == State::Queued { Printing } else { state },
+    Bind => if state == State::Printing { Bound } else { state },
+    Dispatch => if state == State::Printing { Dispatched } else { if state == State::Bound { Dispatched } else { state } },
+    Destroy => if state == State::Queued { Destroyed } else { if state == State::Printing { Destroyed } else { if state == State::Bound { Destroyed } else { state } } },
+    Reject => if state == State::Received { Rejected } else { if state == State::Proofing { Rejected } else { if state == State::Revised { Rejected } else { state } } }
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

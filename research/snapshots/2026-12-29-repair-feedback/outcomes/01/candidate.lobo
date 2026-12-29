@@ -1,0 +1,17 @@
+module workflow;
+variant State { Vacant, Allocated, Deposited, Notified, Collected, Overdue, Removed, Released }
+variant Event { Allocate, Store, Notify, Collect, Timeout, Remove, Release, Revoke }
+fn initial() -> State { Vacant }
+fn step(state: State, event: Event) -> State {
+  match state {
+    Vacant => if event == Event::Allocate { Allocated } else { state },
+    Allocated => if event == Event::Revoke { Released } else { if event == Event::Store { Deposited } else { state } },
+    Deposited => if event == Event::Notify { Notified } else { if event == Event::Collect { Collected } else { state } },
+    Notified => if event == Event::Timeout { Overdue } else { if event == Event::Collect { Collected } else { state } },
+    Collected => if event == Event::Release { Released } else { state },
+    Overdue => if event == Event::Remove { Removed } else { state },
+    Removed => if event == Event::Release { Released } else { state },
+    Released => state
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

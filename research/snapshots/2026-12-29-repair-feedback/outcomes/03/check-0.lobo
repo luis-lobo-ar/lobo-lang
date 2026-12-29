@@ -1,0 +1,17 @@
+module workflow;
+variant State { Planned, Open, Bidding, Unsold, Awarded, Invoiced, Paid, HandedOver, Cancelled }
+variant Event { Start, Bid, End, Invoice, Pay, Handover, Cancel, Default }
+fn initial() -> State { Planned }
+fn step(state: State, event: Event) -> State {
+  match event {
+    Start => if state == State::Planned { Open } else { state },
+    Bid => if state == State::Open { Bidding } else { state },
+    End => if state == State::Open { Unsold } else { if state == State::Bidding { Awarded } else { state } },
+    Invoice => if state == State::Awarded { Invoiced } else { state },
+    Pay => if state == State::Invoiced { Paid } else { state },
+    Handover => if state == State::Paid { HandedOver } else { state },
+    Cancel => if state == State::Planned { Cancelled } else { if state == State::Open { Cancelled } else { state } },
+    Default => if state == State::Awarded { Unsold } else { if state == State::Invoiced { Unsold } else { state } }
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

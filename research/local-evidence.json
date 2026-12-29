@@ -2057,6 +2057,44 @@
         "General gains on HTTP, SQLite or open-ended programming",
         "Billing differences, production reliability or statistical superiority"
       ]
+    },
+    {
+      "id": "local-057",
+      "date": "2026-12-29",
+      "title": "When to deliver a failing trace during Lobo repair",
+      "evidence_kind": "Six matched triples with calibrated faults, native tables, external verification and trace audits",
+      "status": "Exploratory first attempts on frozen Lobo 1.11.3",
+      "files": [
+        {
+          "path": "research/repair-feedback-2026-12-29.md",
+          "sha256": "1fc6650d35f691c1e1ad41a74c88a799c6ed92174e4bbcc3a769aeb9befe1b83"
+        },
+        {
+          "path": "benchmarks/results/2026-12-29-repair-feedback.json",
+          "sha256": "6c43f4ab67ae41eb8b3064f5eb893434264a95daf6d165ee91c0d2390c814a56"
+        },
+        {
+          "path": "benchmarks/results/2026-12-29-repair-feedback-verification.json",
+          "sha256": "d9aaeeb5fde089035f13a5eb72c796c1d3dd2a6416a1d8ef66701f4835fafc7d"
+        },
+        {
+          "path": "decisions/0081-repair-feedback.md",
+          "sha256": "462e60ef645c5f3b610473fcf24052b56df0d3cc07adfc69640b1573b1a15eec"
+        }
+      ],
+      "supports": [
+        "control accepted 4/6",
+        "graph accepted 6/6",
+        "trace accepted 6/6",
+        "Median trace/control reported token ratio 1.01028",
+        "Median trace/graph reported token ratio 0.66579",
+        "Median graph/control reported token ratio 1.69172"
+      ],
+      "does_not_establish": [
+        "Separate effects of the graph and trace",
+        "General gains on HTTP, SQLite or open-ended programming",
+        "Billing differences, production reliability or statistical superiority"
+      ]
     }
   ],
   "backend_recommendation": {

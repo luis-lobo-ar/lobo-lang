@@ -1,0 +1,32 @@
+[
+  {
+    "event": null,
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": null
+  },
+  {
+    "event": "Issue",
+    "model": "Issued",
+    "observed": "Issued",
+    "state": "Prepared"
+  },
+  {
+    "event": "Confirm",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Issued"
+  },
+  {
+    "event": "Deposit",
+    "model": "Partial",
+    "observed": "Partial",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Void",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Partial"
+  }
+]

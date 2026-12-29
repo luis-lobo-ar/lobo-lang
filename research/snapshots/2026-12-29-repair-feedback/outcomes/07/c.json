@@ -1,0 +1,440 @@
+[
+  {
+    "event": null,
+    "model": "Applied",
+    "observed": "Applied",
+    "state": null
+  },
+  {
+    "event": "Queue",
+    "model": "Waitlisted",
+    "observed": "Waitlisted",
+    "state": "Applied"
+  },
+  {
+    "event": "Offer",
+    "model": "Offered",
+    "observed": "Offered",
+    "state": "Applied"
+  },
+  {
+    "event": "Accept",
+    "model": "Applied",
+    "observed": "Applied",
+    "state": "Applied"
+  },
+  {
+    "event": "Attend",
+    "model": "Applied",
+    "observed": "Applied",
+    "state": "Applied"
+  },
+  {
+    "event": "Finish",
+    "model": "Applied",
+    "observed": "Applied",
+    "state": "Applied"
+  },
+  {
+    "event": "Drop",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Applied"
+  },
+  {
+    "event": "Reject",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Applied"
+  },
+  {
+    "event": "Expire",
+    "model": "Applied",
+    "observed": "Applied",
+    "state": "Applied"
+  },
+  {
+    "event": "Queue",
+    "model": "Waitlisted",
+    "observed": "Waitlisted",
+    "state": "Waitlisted"
+  },
+  {
+    "event": "Offer",
+    "model": "Offered",
+    "observed": "Offered",
+    "state": "Waitlisted"
+  },
+  {
+    "event": "Accept",
+    "model": "Waitlisted",
+    "observed": "Waitlisted",
+    "state": "Waitlisted"
+  },
+  {
+    "event": "Attend",
+    "model": "Waitlisted",
+    "observed": "Waitlisted",
+    "state": "Waitlisted"
+  },
+  {
+    "event": "Finish",
+    "model": "Waitlisted",
+    "observed": "Waitlisted",
+    "state": "Waitlisted"
+  },
+  {
+    "event": "Drop",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Waitlisted"
+  },
+  {
+    "event": "Reject",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Waitlisted"
+  },
+  {
+    "event": "Expire",
+    "model": "Waitlisted",
+    "observed": "Waitlisted",
+    "state": "Waitlisted"
+  },
+  {
+    "event": "Queue",
+    "model": "Offered",
+    "observed": "Offered",
+    "state": "Offered"
+  },
+  {
+    "event": "Offer",
+    "model": "Offered",
+    "observed": "Offered",
+    "state": "Offered"
+  },
+  {
+    "event": "Accept",
+    "model": "Enrolled",
+    "observed": "Enrolled",
+    "state": "Offered"
+  },
+  {
+    "event": "Attend",
+    "model": "Offered",
+    "observed": "Offered",
+    "state": "Offered"
+  },
+  {
+    "event": "Finish",
+    "model": "Offered",
+    "observed": "Offered",
+    "state": "Offered"
+  },
+  {
+    "event": "Drop",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Offered"
+  },
+  {
+    "event": "Reject",
+    "model": "Offered",
+    "observed": "Offered",
+    "state": "Offered"
+  },
+  {
+    "event": "Expire",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Offered"
+  },
+  {
+    "event": "Queue",
+    "model": "Enrolled",
+    "observed": "Enrolled",
+    "state": "Enrolled"
+  },
+  {
+    "event": "Offer",
+    "model": "Enrolled",
+    "observed": "Enrolled",
+    "state": "Enrolled"
+  },
+  {
+    "event": "Accept",
+    "model": "Enrolled",
+    "observed": "Enrolled",
+    "state": "Enrolled"
+  },
+  {
+    "event": "Attend",
+    "model": "Attending",
+    "observed": "Attending",
+    "state": "Enrolled"
+  },
+  {
+    "event": "Finish",
+    "model": "Enrolled",
+    "observed": "Enrolled",
+    "state": "Enrolled"
+  },
+  {
+    "event": "Drop",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Enrolled"
+  },
+  {
+    "event": "Reject",
+    "model": "Enrolled",
+    "observed": "Enrolled",
+    "state": "Enrolled"
+  },
+  {
+    "event": "Expire",
+    "model": "Enrolled",
+    "observed": "Enrolled",
+    "state": "Enrolled"
+  },
+  {
+    "event": "Queue",
+    "model": "Attending",
+    "observed": "Attending",
+    "state": "Attending"
+  },
+  {
+    "event": "Offer",
+    "model": "Attending",
+    "observed": "Attending",
+    "state": "Attending"
+  },
+  {
+    "event": "Accept",
+    "model": "Attending",
+    "observed": "Attending",
+    "state": "Attending"
+  },
+  {
+    "event": "Attend",
+    "model": "Attending",
+    "observed": "Attending",
+    "state": "Attending"
+  },
+  {
+    "event": "Finish",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Attending"
+  },
+  {
+    "event": "Drop",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Attending"
+  },
+  {
+    "event": "Reject",
+    "model": "Attending",
+    "observed": "Attending",
+    "state": "Attending"
+  },
+  {
+    "event": "Expire",
+    "model": "Attending",
+    "observed": "Attending",
+    "state": "Attending"
+  },
+  {
+    "event": "Queue",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Completed"
+  },
+  {
+    "event": "Offer",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Completed"
+  },
+  {
+    "event": "Accept",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Completed"
+  },
+  {
+    "event": "Attend",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Completed"
+  },
+  {
+    "event": "Finish",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Completed"
+  },
+  {
+    "event": "Drop",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Completed"
+  },
+  {
+    "event": "Reject",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Completed"
+  },
+  {
+    "event": "Expire",
+    "model": "Completed",
+    "observed": "Completed",
+    "state": "Completed"
+  },
+  {
+    "event": "Queue",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Dropped"
+  },
+  {
+    "event": "Offer",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Dropped"
+  },
+  {
+    "event": "Accept",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Dropped"
+  },
+  {
+    "event": "Attend",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Dropped"
+  },
+  {
+    "event": "Finish",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Dropped"
+  },
+  {
+    "event": "Drop",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Dropped"
+  },
+  {
+    "event": "Reject",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Dropped"
+  },
+  {
+    "event": "Expire",
+    "model": "Dropped",
+    "observed": "Dropped",
+    "state": "Dropped"
+  },
+  {
+    "event": "Queue",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Denied"
+  },
+  {
+    "event": "Offer",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Denied"
+  },
+  {
+    "event": "Accept",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Denied"
+  },
+  {
+    "event": "Attend",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Denied"
+  },
+  {
+    "event": "Finish",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Denied"
+  },
+  {
+    "event": "Drop",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Denied"
+  },
+  {
+    "event": "Reject",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Denied"
+  },
+  {
+    "event": "Expire",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Denied"
+  },
+  {
+    "event": "Queue",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Lapsed"
+  },
+  {
+    "event": "Offer",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Lapsed"
+  },
+  {
+    "event": "Accept",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Lapsed"
+  },
+  {
+    "event": "Attend",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Lapsed"
+  },
+  {
+    "event": "Finish",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Lapsed"
+  },
+  {
+    "event": "Drop",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Lapsed"
+  },
+  {
+    "event": "Reject",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Lapsed"
+  },
+  {
+    "event": "Expire",
+    "model": "Lapsed",
+    "observed": "Lapsed",
+    "state": "Lapsed"
+  }
+]

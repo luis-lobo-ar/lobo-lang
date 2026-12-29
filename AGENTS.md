@@ -1,5 +1,10 @@
 # Working on Lobo
 
+Decision 0081 completed [the three-way repair comparison](research/repair-feedback-2026-12-29.md).
+Keep registration 77229b3, all 18 assignments, local-057, previous studies and product frozen.
+Use benchmarks/repair-feedback/offline.py to verify public evidence without model calls.
+Separate assigned feedback from traces actually returned. No further scored calls are scheduled.
+
 Decision 0080 completed the [matched behavior repair pilot](research/behavior-repair-2026-12-29.md).
 Preserve registration ddd1b52, 12 scored attempts, local-056, all previous evidence and frozen product.
 Use benchmarks/behavior-repair/evidence.py for offline checks. The graph and trace were bundled.

@@ -1,0 +1,17 @@
+module workflow;
+variant State { Applied, Waitlisted, Offered, Enrolled, Attending, Completed, Dropped, Denied, Lapsed }
+variant Event { Queue, Offer, Accept, Attend, Finish, Drop, Reject, Expire }
+fn initial() -> State { Applied }
+fn step(state: State, event: Event) -> State {
+  match event {
+    Queue => if state == State::Applied { Waitlisted } else { state },
+    Offer => if state == State::Applied { Offered } else { if state == State::Waitlisted { Offered } else { state } },
+    Accept => if state == State::Offered { Enrolled } else { state },
+    Attend => if state == State::Enrolled { Attending } else { state },
+    Finish => if state == State::Attending { Completed } else { state },
+    Drop => if state == State::Applied { Dropped } else { if state == State::Waitlisted { Dropped } else { if state == State::Offered { Dropped } else { if state == State::Enrolled { Dropped } else { if state == State::Attending { Dropped } else { state } } } } },
+    Reject => if state == State::Applied { Denied } else { if state == State::Waitlisted { Denied } else { state } },
+    Expire => if state == State::Offered { Lapsed } else { state }
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

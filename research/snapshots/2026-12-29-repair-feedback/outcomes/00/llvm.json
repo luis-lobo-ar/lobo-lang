@@ -1,0 +1,392 @@
+[
+  {
+    "event": null,
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": null
+  },
+  {
+    "event": "Allocate",
+    "model": "Allocated",
+    "observed": "Allocated",
+    "state": "Vacant"
+  },
+  {
+    "event": "Store",
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": "Vacant"
+  },
+  {
+    "event": "Notify",
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": "Vacant"
+  },
+  {
+    "event": "Collect",
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": "Vacant"
+  },
+  {
+    "event": "Timeout",
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": "Vacant"
+  },
+  {
+    "event": "Remove",
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": "Vacant"
+  },
+  {
+    "event": "Release",
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": "Vacant"
+  },
+  {
+    "event": "Revoke",
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": "Vacant"
+  },
+  {
+    "event": "Allocate",
+    "model": "Allocated",
+    "observed": "Allocated",
+    "state": "Allocated"
+  },
+  {
+    "event": "Store",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Allocated"
+  },
+  {
+    "event": "Notify",
+    "model": "Allocated",
+    "observed": "Allocated",
+    "state": "Allocated"
+  },
+  {
+    "event": "Collect",
+    "model": "Allocated",
+    "observed": "Allocated",
+    "state": "Allocated"
+  },
+  {
+    "event": "Timeout",
+    "model": "Allocated",
+    "observed": "Allocated",
+    "state": "Allocated"
+  },
+  {
+    "event": "Remove",
+    "model": "Allocated",
+    "observed": "Allocated",
+    "state": "Allocated"
+  },
+  {
+    "event": "Release",
+    "model": "Allocated",
+    "observed": "Allocated",
+    "state": "Allocated"
+  },
+  {
+    "event": "Revoke",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Allocated"
+  },
+  {
+    "event": "Allocate",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Deposited"
+  },
+  {
+    "event": "Store",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Deposited"
+  },
+  {
+    "event": "Notify",
+    "model": "Notified",
+    "observed": "Notified",
+    "state": "Deposited"
+  },
+  {
+    "event": "Collect",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Deposited"
+  },
+  {
+    "event": "Timeout",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Deposited"
+  },
+  {
+    "event": "Remove",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Deposited"
+  },
+  {
+    "event": "Release",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Deposited"
+  },
+  {
+    "event": "Revoke",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Deposited"
+  },
+  {
+    "event": "Allocate",
+    "model": "Notified",
+    "observed": "Notified",
+    "state": "Notified"
+  },
+  {
+    "event": "Store",
+    "model": "Notified",
+    "observed": "Notified",
+    "state": "Notified"
+  },
+  {
+    "event": "Notify",
+    "model": "Notified",
+    "observed": "Notified",
+    "state": "Notified"
+  },
+  {
+    "event": "Collect",
+    "model": "Collected",
+    "observed": "Collected",
+    "state": "Notified"
+  },
+  {
+    "event": "Timeout",
+    "model": "Notified",
+    "observed": "Notified",
+    "state": "Notified"
+  },
+  {
+    "event": "Remove",
+    "model": "Notified",
+    "observed": "Notified",
+    "state": "Notified"
+  },
+  {
+    "event": "Release",
+    "model": "Notified",
+    "observed": "Notified",
+    "state": "Notified"
+  },
+  {
+    "event": "Revoke",
+    "model": "Notified",
+    "observed": "Notified",
+    "state": "Notified"
+  },
+  {
+    "event": "Allocate",
+    "model": "Collected",
+    "observed": "Collected",
+    "state": "Collected"
+  },
+  {
+    "event": "Store",
+    "model": "Collected",
+    "observed": "Collected",
+    "state": "Collected"
+  },
+  {
+    "event": "Notify",
+    "model": "Collected",
+    "observed": "Collected",
+    "state": "Collected"
+  },
+  {
+    "event": "Collect",
+    "model": "Collected",
+    "observed": "Collected",
+    "state": "Collected"
+  },
+  {
+    "event": "Timeout",
+    "model": "Collected",
+    "observed": "Collected",
+    "state": "Collected"
+  },
+  {
+    "event": "Remove",
+    "model": "Collected",
+    "observed": "Collected",
+    "state": "Collected"
+  },
+  {
+    "event": "Release",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Collected"
+  },
+  {
+    "event": "Revoke",
+    "model": "Collected",
+    "observed": "Collected",
+    "state": "Collected"
+  },
+  {
+    "event": "Allocate",
+    "model": "Overdue",
+    "observed": "Overdue",
+    "state": "Overdue"
+  },
+  {
+    "event": "Store",
+    "model": "Overdue",
+    "observed": "Overdue",
+    "state": "Overdue"
+  },
+  {
+    "event": "Notify",
+    "model": "Overdue",
+    "observed": "Overdue",
+    "state": "Overdue"
+  },
+  {
+    "event": "Collect",
+    "model": "Overdue",
+    "observed": "Overdue",
+    "state": "Overdue"
+  },
+  {
+    "event": "Timeout",
+    "model": "Overdue",
+    "observed": "Overdue",
+    "state": "Overdue"
+  },
+  {
+    "event": "Remove",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Overdue"
+  },
+  {
+    "event": "Release",
+    "model": "Overdue",
+    "observed": "Overdue",
+    "state": "Overdue"
+  },
+  {
+    "event": "Revoke",
+    "model": "Overdue",
+    "observed": "Overdue",
+    "state": "Overdue"
+  },
+  {
+    "event": "Allocate",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Removed"
+  },
+  {
+    "event": "Store",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Removed"
+  },
+  {
+    "event": "Notify",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Removed"
+  },
+  {
+    "event": "Collect",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Removed"
+  },
+  {
+    "event": "Timeout",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Removed"
+  },
+  {
+    "event": "Remove",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Removed"
+  },
+  {
+    "event": "Release",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Removed"
+  },
+  {
+    "event": "Revoke",
+    "model": "Removed",
+    "observed": "Removed",
+    "state": "Removed"
+  },
+  {
+    "event": "Allocate",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Store",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Notify",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Collect",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Timeout",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Remove",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Release",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Revoke",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  }
+]

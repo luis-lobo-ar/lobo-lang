@@ -1,0 +1,20 @@
+[
+  {
+    "event": null,
+    "model": "Applied",
+    "observed": "Applied",
+    "state": null
+  },
+  {
+    "event": "Offer",
+    "model": "Offered",
+    "observed": "Offered",
+    "state": "Applied"
+  },
+  {
+    "event": "Reject",
+    "model": "Denied",
+    "observed": "Denied",
+    "state": "Offered"
+  }
+]

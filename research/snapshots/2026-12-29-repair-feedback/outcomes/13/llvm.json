@@ -1,0 +1,548 @@
+[
+  {
+    "event": null,
+    "model": "Received",
+    "observed": "Received",
+    "state": null
+  },
+  {
+    "event": "Proof",
+    "model": "Proofing",
+    "observed": "Proofing",
+    "state": "Received"
+  },
+  {
+    "event": "Revise",
+    "model": "Received",
+    "observed": "Received",
+    "state": "Received"
+  },
+  {
+    "event": "Approve",
+    "model": "Received",
+    "observed": "Received",
+    "state": "Received"
+  },
+  {
+    "event": "Queue",
+    "model": "Received",
+    "observed": "Received",
+    "state": "Received"
+  },
+  {
+    "event": "Print",
+    "model": "Received",
+    "observed": "Received",
+    "state": "Received"
+  },
+  {
+    "event": "Bind",
+    "model": "Received",
+    "observed": "Received",
+    "state": "Received"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Received",
+    "observed": "Received",
+    "state": "Received"
+  },
+  {
+    "event": "Destroy",
+    "model": "Received",
+    "observed": "Received",
+    "state": "Received"
+  },
+  {
+    "event": "Reject",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Received"
+  },
+  {
+    "event": "Proof",
+    "model": "Proofing",
+    "observed": "Proofing",
+    "state": "Proofing"
+  },
+  {
+    "event": "Revise",
+    "model": "Revised",
+    "observed": "Revised",
+    "state": "Proofing"
+  },
+  {
+    "event": "Approve",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Proofing"
+  },
+  {
+    "event": "Queue",
+    "model": "Proofing",
+    "observed": "Proofing",
+    "state": "Proofing"
+  },
+  {
+    "event": "Print",
+    "model": "Proofing",
+    "observed": "Proofing",
+    "state": "Proofing"
+  },
+  {
+    "event": "Bind",
+    "model": "Proofing",
+    "observed": "Proofing",
+    "state": "Proofing"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Proofing",
+    "observed": "Proofing",
+    "state": "Proofing"
+  },
+  {
+    "event": "Destroy",
+    "model": "Proofing",
+    "observed": "Proofing",
+    "state": "Proofing"
+  },
+  {
+    "event": "Reject",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Proofing"
+  },
+  {
+    "event": "Proof",
+    "model": "Revised",
+    "observed": "Revised",
+    "state": "Revised"
+  },
+  {
+    "event": "Revise",
+    "model": "Revised",
+    "observed": "Revised",
+    "state": "Revised"
+  },
+  {
+    "event": "Approve",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Revised"
+  },
+  {
+    "event": "Queue",
+    "model": "Revised",
+    "observed": "Revised",
+    "state": "Revised"
+  },
+  {
+    "event": "Print",
+    "model": "Revised",
+    "observed": "Revised",
+    "state": "Revised"
+  },
+  {
+    "event": "Bind",
+    "model": "Revised",
+    "observed": "Revised",
+    "state": "Revised"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Revised",
+    "observed": "Revised",
+    "state": "Revised"
+  },
+  {
+    "event": "Destroy",
+    "model": "Revised",
+    "observed": "Revised",
+    "state": "Revised"
+  },
+  {
+    "event": "Reject",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Revised"
+  },
+  {
+    "event": "Proof",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Revise",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Approve",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Queue",
+    "model": "Queued",
+    "observed": "Queued",
+    "state": "Approved"
+  },
+  {
+    "event": "Print",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Bind",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Destroy",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Reject",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Proof",
+    "model": "Queued",
+    "observed": "Queued",
+    "state": "Queued"
+  },
+  {
+    "event": "Revise",
+    "model": "Queued",
+    "observed": "Queued",
+    "state": "Queued"
+  },
+  {
+    "event": "Approve",
+    "model": "Queued",
+    "observed": "Queued",
+    "state": "Queued"
+  },
+  {
+    "event": "Queue",
+    "model": "Queued",
+    "observed": "Queued",
+    "state": "Queued"
+  },
+  {
+    "event": "Print",
+    "model": "Printing",
+    "observed": "Printing",
+    "state": "Queued"
+  },
+  {
+    "event": "Bind",
+    "model": "Queued",
+    "observed": "Queued",
+    "state": "Queued"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Queued",
+    "observed": "Queued",
+    "state": "Queued"
+  },
+  {
+    "event": "Destroy",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Queued"
+  },
+  {
+    "event": "Reject",
+    "model": "Queued",
+    "observed": "Queued",
+    "state": "Queued"
+  },
+  {
+    "event": "Proof",
+    "model": "Printing",
+    "observed": "Printing",
+    "state": "Printing"
+  },
+  {
+    "event": "Revise",
+    "model": "Printing",
+    "observed": "Printing",
+    "state": "Printing"
+  },
+  {
+    "event": "Approve",
+    "model": "Printing",
+    "observed": "Printing",
+    "state": "Printing"
+  },
+  {
+    "event": "Queue",
+    "model": "Printing",
+    "observed": "Printing",
+    "state": "Printing"
+  },
+  {
+    "event": "Print",
+    "model": "Printing",
+    "observed": "Printing",
+    "state": "Printing"
+  },
+  {
+    "event": "Bind",
+    "model": "Bound",
+    "observed": "Bound",
+    "state": "Printing"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Printing"
+  },
+  {
+    "event": "Destroy",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Printing"
+  },
+  {
+    "event": "Reject",
+    "model": "Printing",
+    "observed": "Printing",
+    "state": "Printing"
+  },
+  {
+    "event": "Proof",
+    "model": "Bound",
+    "observed": "Bound",
+    "state": "Bound"
+  },
+  {
+    "event": "Revise",
+    "model": "Bound",
+    "observed": "Bound",
+    "state": "Bound"
+  },
+  {
+    "event": "Approve",
+    "model": "Bound",
+    "observed": "Bound",
+    "state": "Bound"
+  },
+  {
+    "event": "Queue",
+    "model": "Bound",
+    "observed": "Bound",
+    "state": "Bound"
+  },
+  {
+    "event": "Print",
+    "model": "Bound",
+    "observed": "Bound",
+    "state": "Bound"
+  },
+  {
+    "event": "Bind",
+    "model": "Bound",
+    "observed": "Bound",
+    "state": "Bound"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Bound"
+  },
+  {
+    "event": "Destroy",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Bound"
+  },
+  {
+    "event": "Reject",
+    "model": "Bound",
+    "observed": "Bound",
+    "state": "Bound"
+  },
+  {
+    "event": "Proof",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Revise",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Approve",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Queue",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Print",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Bind",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Destroy",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Reject",
+    "model": "Dispatched",
+    "observed": "Dispatched",
+    "state": "Dispatched"
+  },
+  {
+    "event": "Proof",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Revise",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Approve",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Queue",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Print",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Bind",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Destroy",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Reject",
+    "model": "Destroyed",
+    "observed": "Destroyed",
+    "state": "Destroyed"
+  },
+  {
+    "event": "Proof",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  },
+  {
+    "event": "Revise",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  },
+  {
+    "event": "Approve",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  },
+  {
+    "event": "Queue",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  },
+  {
+    "event": "Print",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  },
+  {
+    "event": "Bind",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  },
+  {
+    "event": "Dispatch",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  },
+  {
+    "event": "Destroy",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  },
+  {
+    "event": "Reject",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Rejected"
+  }
+]

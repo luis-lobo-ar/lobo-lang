@@ -1,0 +1,13 @@
+{
+  "base": "340f67abf0569547462021a1879fa03d6953d8aaa1a34b68648ec995caa5ecc5",
+  "event": "Allocate",
+  "events": [
+    "Allocate",
+    "Revoke",
+    "Allocate"
+  ],
+  "expected": "Released",
+  "rule": "terminal",
+  "state": "Released",
+  "target": "Allocated"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "event": null,
+    "model": "Vacant",
+    "observed": "Vacant",
+    "state": null
+  },
+  {
+    "event": "Allocate",
+    "model": "Allocated",
+    "observed": "Allocated",
+    "state": "Vacant"
+  },
+  {
+    "event": "Store",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Allocated"
+  },
+  {
+    "event": "Collect",
+    "model": "Deposited",
+    "observed": "Deposited",
+    "state": "Deposited"
+  }
+]

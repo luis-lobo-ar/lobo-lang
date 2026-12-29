@@ -1,0 +1,21 @@
+Machine.lean:158:26: error: tactic 'rfl' failed, the left-hand side
+  step State.vDeposited Event.vCollect
+is not definitionally equal to the right-hand side
+  expected State.vDeposited Event.vCollect
+case vDeposited.vCollect
+⊢ step State.vDeposited Event.vCollect = expected State.vDeposited Event.vCollect
+Machine.lean:158:26: error: tactic 'rfl' failed, the left-hand side
+  step State.vNotified Event.vTimeout
+is not definitionally equal to the right-hand side
+  expected State.vNotified Event.vTimeout
+case vNotified.vTimeout
+⊢ step State.vNotified Event.vTimeout = expected State.vNotified Event.vTimeout
+Machine.lean:158:26: error: tactic 'rfl' failed, the left-hand side
+  step State.vRemoved Event.vRelease
+is not definitionally equal to the right-hand side
+  expected State.vRemoved Event.vRelease
+case vRemoved.vRelease
+⊢ step State.vRemoved Event.vRelease = expected State.vRemoved Event.vRelease
+'Machine.start_ok' does not depend on any axioms
+'Machine.step_ok' depends on axioms: [sorryAx]
+'Machine.all_traces' depends on axioms: [sorryAx]

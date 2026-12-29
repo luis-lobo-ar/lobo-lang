@@ -1,5 +1,12 @@
 # Local evidence for the Lobo paper
 
+## Failure-only feedback
+
+Paper local-057 adds the [18-session pilot](repair-feedback-2026-12-29.md) and
+[recorded results](../benchmarks/results/2026-12-29-repair-feedback.json).
+Samples 4/6, graph plus trace 6/6, failure only 6/6. A correct draft
+submitted before receiving a trace cannot demonstrate that the trace improved the repair.
+
 ## Behavioral feedback during repair
 
 Paper local-056 adds the [six-pair pilot](behavior-repair-2026-12-29.md) and

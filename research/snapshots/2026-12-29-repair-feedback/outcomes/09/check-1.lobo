@@ -1,0 +1,18 @@
+module workflow;
+variant State { Prepared, Issued, Disputed, Confirmed, Partial, Settled, WrittenOff, Voided, Credited }
+variant Event { Issue, Contest, Confirm, Deposit, Settle, WriteOff, Void, Credit }
+fn initial() -> State { Prepared }
+fn step(state: State, event: Event) -> State {
+  match state {
+    Prepared => if event == Event::Void { Voided } else { if event == Event::Issue { Issued } else { state } },
+    Issued => if event == Event::Void { Voided } else { if event == Event::Confirm { Confirmed } else { if event == Event::Contest { Disputed } else { state } } },
+    Disputed => if event == Event::Void { Voided } else { if event == Event::Confirm { Confirmed } else { state } },
+    Confirmed => if event == Event::WriteOff { WrittenOff } else { if event == Event::Settle { Settled } else { if event == Event::Deposit { Partial } else { state } } },
+    Partial => if event == Event::WriteOff { WrittenOff } else { if event == Event::Settle { Settled } else { state } },
+    Settled => state,
+    WrittenOff => state,
+    Voided => state,
+    Credited => state
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

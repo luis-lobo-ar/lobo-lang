@@ -1,0 +1,74 @@
+{
+  "artifacts": {
+    "Machine.cfg": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575",
+    "Machine.lean": "d80f608f12ea509cd634e11269eee0ed3e91e83200d4f648417c1e87023c8296",
+    "Machine.tla": "401397e953ff113b66b9e0b0c42448ebb95e56f997366b5099930d34dae1de72",
+    "actions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "c.json": "473e395b402114e860c5e00beac902ffba45b29857ebb046ae3ce0884015eeae",
+    "context.json": "c24ec67e51f3349b4d757168579ef6ea0c12d2b376af6b2dba18e398c70a6854",
+    "contracts.json": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+    "dependencies.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "explorer.html": "1947b0ed003d5201e53a8e8d7c77c26c881aa54f1022f12ff119b7b886bec199",
+    "failure.json": "67d5662baea1e6ed4bb26149398e810c7c077b18145cab71b5e20807e0b7eff7",
+    "graph.json": "13343a724ed1fb54af7d40669c62a6f368a3cbeac526218b69aaced7828fd42b",
+    "input.lobo": "64b25c2d64c3fa932c40620cd6f99c6714858421536940cc94493e1c5a8d82ae",
+    "input.loboc": "0ac57ba44bca9581d43f8d5e7e20362f6a603ea559b21ce0f3b41073163d3459",
+    "llvm.json": "473e395b402114e860c5e00beac902ffba45b29857ebb046ae3ce0884015eeae",
+    "permissions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "policy.json": "1fca06de789201603d91e98b82f9e163e88512e8a9521bd021b9dce32335a7f3",
+    "portrait.dot": "944adaf590d8bbe45ec15e8492dbeebffd12b3f763b87df23e36b8ba0d8bede9",
+    "portrait.svg": "ef21d6efcea2a91d9d4ce7c8a16e43a628beea7bb28bc6644d060dba69583581",
+    "requirements.mmd": "e07485954ac10dc37386ce521c884ee96933ec58fa330f5c47005eba1449efa8",
+    "sequence.mmd": "a5982f06a6e6dff62df5d62d39131dc33067de74be9f76464b0f6d8a8e72896f",
+    "states.dot": "e67008eb4869779bb4cd2ffbf80bd0e5e12eed0abd55fa86e98a3208ca36802c",
+    "states.mmd": "97f047363e7f0a9436e185cf440c6f02bc3465e6f4c7630e627f1832126ba982",
+    "states.svg": "35d131fe82fb44c931f87a0c7262788b744f5069199ef2bd3bbade6d65775176",
+    "types.mmd": "a162892fd05d961d6296d9c1ead8c054eefdceec34f2e0f065fae7e67df24c16",
+    "verification.mmd": "b3ab5d15a2b12196010635864475cf0107544702f48deff1c1086130c25ad51f"
+  },
+  "base": "340f67abf0569547462021a1879fa03d6953d8aaa1a34b68648ec995caa5ecc5",
+  "command": "replay",
+  "contracts_sha256": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+  "inputs": {
+    "input.lobo": "64b25c2d64c3fa932c40620cd6f99c6714858421536940cc94493e1c5a8d82ae",
+    "policy.json": "1fca06de789201603d91e98b82f9e163e88512e8a9521bd021b9dce32335a7f3"
+  },
+  "native": {
+    "c": 4,
+    "llvm": 4
+  },
+  "observed": [
+    "Vacant",
+    "Allocated",
+    "Released",
+    "Allocated"
+  ],
+  "pairs": 64,
+  "reachable": 8,
+  "status": "reproduced",
+  "tools": {
+    "c_binary": "340da364ed2ca4ef672230e3417ab8726b2268a4e22b8f12bbd78c2c8f599ee3",
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "llvm_binary": "9f34900c46ae2263fc376937fb2a4fdf4382136118e9a326f9bcb97d917ec238",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "violations": [
+    {
+      "event": "Allocate",
+      "events": [
+        "Allocate",
+        "Revoke",
+        "Allocate"
+      ],
+      "expected": "Released",
+      "rule": "terminal",
+      "state": "Released",
+      "target": "Allocated"
+    }
+  ]
+}

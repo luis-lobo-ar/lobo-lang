@@ -1,0 +1,49 @@
+{
+  "accepted": false,
+  "candidate": "75997edf18fe63a542466e50b156f87880a760c3a4e0b8564fa906422517e3ea",
+  "checks": 1,
+  "commands": 2,
+  "exit": 0,
+  "grade": {
+    "base": "e2b6daa268e24d92ade33e0a60013f8c872ed2ce99bdd8452a2b7d5f60178ecf",
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 72,
+      "llvm": 72
+    },
+    "status": "violated",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Contest",
+        "events": [
+          "Issue",
+          "Confirm",
+          "Settle",
+          "Credit",
+          "Contest"
+        ],
+        "expected": "Credited",
+        "rule": "terminal",
+        "state": "Credited",
+        "target": "Disputed"
+      }
+    ]
+  },
+  "intact": true,
+  "status": "completed",
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 38933,
+    "input_tokens": 41557,
+    "output_tokens": 966,
+    "reasoning_output_tokens": 305
+  },
+  "wall_s": 23.25272579002194
+}

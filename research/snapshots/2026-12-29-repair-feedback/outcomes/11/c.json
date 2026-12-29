@@ -1,0 +1,440 @@
+[
+  {
+    "event": null,
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": null
+  },
+  {
+    "event": "Issue",
+    "model": "Issued",
+    "observed": "Issued",
+    "state": "Prepared"
+  },
+  {
+    "event": "Contest",
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": "Prepared"
+  },
+  {
+    "event": "Confirm",
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": "Prepared"
+  },
+  {
+    "event": "Deposit",
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": "Prepared"
+  },
+  {
+    "event": "Settle",
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": "Prepared"
+  },
+  {
+    "event": "WriteOff",
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": "Prepared"
+  },
+  {
+    "event": "Void",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Prepared"
+  },
+  {
+    "event": "Credit",
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": "Prepared"
+  },
+  {
+    "event": "Issue",
+    "model": "Issued",
+    "observed": "Issued",
+    "state": "Issued"
+  },
+  {
+    "event": "Contest",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Issued"
+  },
+  {
+    "event": "Confirm",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Issued"
+  },
+  {
+    "event": "Deposit",
+    "model": "Issued",
+    "observed": "Issued",
+    "state": "Issued"
+  },
+  {
+    "event": "Settle",
+    "model": "Issued",
+    "observed": "Issued",
+    "state": "Issued"
+  },
+  {
+    "event": "WriteOff",
+    "model": "Issued",
+    "observed": "Issued",
+    "state": "Issued"
+  },
+  {
+    "event": "Void",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Issued"
+  },
+  {
+    "event": "Credit",
+    "model": "Issued",
+    "observed": "Issued",
+    "state": "Issued"
+  },
+  {
+    "event": "Issue",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Disputed"
+  },
+  {
+    "event": "Contest",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Disputed"
+  },
+  {
+    "event": "Confirm",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Disputed"
+  },
+  {
+    "event": "Deposit",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Disputed"
+  },
+  {
+    "event": "Settle",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Disputed"
+  },
+  {
+    "event": "WriteOff",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Disputed"
+  },
+  {
+    "event": "Void",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Disputed"
+  },
+  {
+    "event": "Credit",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Disputed"
+  },
+  {
+    "event": "Issue",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Contest",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Confirm",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Deposit",
+    "model": "Partial",
+    "observed": "Partial",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Settle",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Confirmed"
+  },
+  {
+    "event": "WriteOff",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Void",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Credit",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Issue",
+    "model": "Partial",
+    "observed": "Partial",
+    "state": "Partial"
+  },
+  {
+    "event": "Contest",
+    "model": "Partial",
+    "observed": "Partial",
+    "state": "Partial"
+  },
+  {
+    "event": "Confirm",
+    "model": "Partial",
+    "observed": "Partial",
+    "state": "Partial"
+  },
+  {
+    "event": "Deposit",
+    "model": "Partial",
+    "observed": "Partial",
+    "state": "Partial"
+  },
+  {
+    "event": "Settle",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Partial"
+  },
+  {
+    "event": "WriteOff",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "Partial"
+  },
+  {
+    "event": "Void",
+    "model": "Partial",
+    "observed": "Partial",
+    "state": "Partial"
+  },
+  {
+    "event": "Credit",
+    "model": "Partial",
+    "observed": "Partial",
+    "state": "Partial"
+  },
+  {
+    "event": "Issue",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Contest",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Confirm",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Deposit",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Settle",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "WriteOff",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Void",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Credit",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Settled"
+  },
+  {
+    "event": "Issue",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "WrittenOff"
+  },
+  {
+    "event": "Contest",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "WrittenOff"
+  },
+  {
+    "event": "Confirm",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "WrittenOff"
+  },
+  {
+    "event": "Deposit",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "WrittenOff"
+  },
+  {
+    "event": "Settle",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "WrittenOff"
+  },
+  {
+    "event": "WriteOff",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "WrittenOff"
+  },
+  {
+    "event": "Void",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "WrittenOff"
+  },
+  {
+    "event": "Credit",
+    "model": "WrittenOff",
+    "observed": "WrittenOff",
+    "state": "WrittenOff"
+  },
+  {
+    "event": "Issue",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Voided"
+  },
+  {
+    "event": "Contest",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Voided"
+  },
+  {
+    "event": "Confirm",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Voided"
+  },
+  {
+    "event": "Deposit",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Voided"
+  },
+  {
+    "event": "Settle",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Voided"
+  },
+  {
+    "event": "WriteOff",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Voided"
+  },
+  {
+    "event": "Void",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Voided"
+  },
+  {
+    "event": "Credit",
+    "model": "Voided",
+    "observed": "Voided",
+    "state": "Voided"
+  },
+  {
+    "event": "Issue",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Credited"
+  },
+  {
+    "event": "Contest",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Credited"
+  },
+  {
+    "event": "Confirm",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Credited"
+  },
+  {
+    "event": "Deposit",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Credited"
+  },
+  {
+    "event": "Settle",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Credited"
+  },
+  {
+    "event": "WriteOff",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Credited"
+  },
+  {
+    "event": "Void",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Credited"
+  },
+  {
+    "event": "Credit",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Credited"
+  }
+]

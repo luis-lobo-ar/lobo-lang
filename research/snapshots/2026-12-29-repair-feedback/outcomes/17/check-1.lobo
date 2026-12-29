@@ -1,0 +1,19 @@
+module workflow;
+variant State { Inquiry, Quoted, Tasted, Booked, Finalized, Cooking, Served, Cleared, Declined, Cancelled }
+variant Event { Quote, Taste, Book, Finalize, Cook, Serve, Clear, Decline, Cancel }
+fn initial() -> State { Inquiry }
+fn step(state: State, event: Event) -> State {
+  match state {
+    Inquiry => if event == Event::Decline { Declined } else { if event == Event::Quote { Quoted } else { state } },
+    Quoted => if event == Event::Decline { Declined } else { if event == Event::Taste { Tasted } else { if event == Event::Book { Booked } else { state } } },
+    Tasted => if event == Event::Decline { Declined } else { if event == Event::Book { Booked } else { state } },
+    Booked => if event == Event::Cancel { Cancelled } else { if event == Event::Finalize { Finalized } else { state } },
+    Finalized => if event == Event::Cancel { Cancelled } else { if event == Event::Cook { Cooking } else { state } },
+    Cooking => if event == Event::Cancel { Cancelled } else { if event == Event::Serve { Served } else { state } },
+    Served => if event == Event::Clear { Cleared } else { state },
+    Cleared => state,
+    Declined => state,
+    Cancelled => state
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

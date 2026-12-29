@@ -1,5 +1,13 @@
 # Lobo change ledger
 
+## 2026-12-29 — When to return counterexamples
+
+- [Compare three feedback modes](research/repair-feedback-2026-12-29.md) on six fresh workflows.
+  Samples 4/6, graph plus trace 6/6, failure only 6/6.
+  Median paired token change for failure only was +1.0% against samples and
+  -33.4% against graph plus trace. Preserve [decision 0081](decisions/0081-repair-feedback.md)
+  and [interactive evidence](research/snapshots/2026-12-29-repair-feedback/compare.html).
+
 ## 2026-12-29 — Matched behavioral repair pilot
 
 - Register [six paired repairs](decisions/0080-behavior-repair.md) on frozen Lobo 1.11.3.

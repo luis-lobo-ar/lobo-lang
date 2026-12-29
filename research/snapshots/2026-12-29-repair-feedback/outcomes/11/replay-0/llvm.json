@@ -1,0 +1,38 @@
+[
+  {
+    "event": null,
+    "model": "Prepared",
+    "observed": "Prepared",
+    "state": null
+  },
+  {
+    "event": "Issue",
+    "model": "Issued",
+    "observed": "Issued",
+    "state": "Prepared"
+  },
+  {
+    "event": "Confirm",
+    "model": "Confirmed",
+    "observed": "Confirmed",
+    "state": "Issued"
+  },
+  {
+    "event": "Settle",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Confirmed"
+  },
+  {
+    "event": "Credit",
+    "model": "Credited",
+    "observed": "Credited",
+    "state": "Settled"
+  },
+  {
+    "event": "Contest",
+    "model": "Disputed",
+    "observed": "Disputed",
+    "state": "Credited"
+  }
+]

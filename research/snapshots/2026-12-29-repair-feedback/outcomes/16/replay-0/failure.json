@@ -1,0 +1,16 @@
+{
+  "base": "2e06c18e8ff1ff3fbbdd11dba50e512be98a3b1195cb7e64bec38b71814ced0b",
+  "event": "Cancel",
+  "events": [
+    "Quote",
+    "Book",
+    "Finalize",
+    "Cook",
+    "Serve",
+    "Cancel"
+  ],
+  "expected": "Served",
+  "rule": "unchanged",
+  "state": "Served",
+  "target": "Cancelled"
+}
