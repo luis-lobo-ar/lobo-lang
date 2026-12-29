@@ -1,0 +1,41 @@
+[
+  {
+    "samples": [
+      {
+        "event": "Assign",
+        "expected": "Assigned",
+        "got": "Assigned",
+        "ok": true,
+        "state": "Logged"
+      },
+      {
+        "event": "Inspect",
+        "expected": "Diagnosed",
+        "got": "Diagnosed",
+        "ok": true,
+        "state": "Assigned"
+      },
+      {
+        "event": "Inspect",
+        "expected": "Logged",
+        "got": "Logged",
+        "ok": true,
+        "state": "Logged"
+      },
+      {
+        "event": "Scrap",
+        "expected": "Scrapped",
+        "got": "Scrapped",
+        "ok": true,
+        "state": "Waiting"
+      },
+      {
+        "event": "Scrap",
+        "expected": "Scrapped",
+        "got": "Scrapped",
+        "ok": true,
+        "state": "Serviced"
+      }
+    ]
+  }
+]

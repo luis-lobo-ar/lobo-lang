@@ -1,0 +1,41 @@
+[
+  {
+    "samples": [
+      {
+        "event": "Pitch",
+        "expected": "Pitched",
+        "got": "Pitched",
+        "ok": true,
+        "state": "Written"
+      },
+      {
+        "event": "Publish",
+        "expected": "Live",
+        "got": "Live",
+        "ok": true,
+        "state": "Cleared"
+      },
+      {
+        "event": "Edit",
+        "expected": "Written",
+        "got": "Written",
+        "ok": true,
+        "state": "Written"
+      },
+      {
+        "event": "Pull",
+        "expected": "Pulled",
+        "got": "Pulled",
+        "ok": true,
+        "state": "Cleared"
+      },
+      {
+        "event": "Pull",
+        "expected": "Pulled",
+        "got": "Pulled",
+        "ok": true,
+        "state": "Live"
+      }
+    ]
+  }
+]

@@ -2021,6 +2021,42 @@
         "Fault prevalence or general detection rate",
         "Production readiness or improved agent performance"
       ]
+    },
+    {
+      "id": "local-056",
+      "date": "2026-12-29",
+      "title": "Behavioral graphs and counterexamples in matched Lobo repairs",
+      "evidence_kind": "Six matched pairs with calibrated faults, native tables, external verification and trace audits",
+      "status": "Exploratory first attempts on frozen Lobo 1.11.3",
+      "files": [
+        {
+          "path": "research/behavior-repair-2026-12-29.md",
+          "sha256": "f871e72ac8c187e3c89c7598a5436f7e3ff850b4623272b4719282a485c1fa12"
+        },
+        {
+          "path": "benchmarks/results/2026-12-29-behavior-repair.json",
+          "sha256": "2de25f29301cc6237f3532f722314e542c04e2588bb6b1369d4628fe472be74d"
+        },
+        {
+          "path": "benchmarks/results/2026-12-29-behavior-repair-verification.json",
+          "sha256": "fc3a948856b3b1f7377216125ca8f9a399a2f8386a8a9b10431ed648452940ca"
+        },
+        {
+          "path": "decisions/0080-behavior-repair.md",
+          "sha256": "0fc0e2db94c590e79b725c5b8170435109faad6c466852a3d0237cab408513af"
+        }
+      ],
+      "supports": [
+        "control accepted 5/6",
+        "graph accepted 6/6",
+        "Median graph/control reported token ratio 1.71339",
+        "Draft counterexamples replayed on both backends even when all five samples passed"
+      ],
+      "does_not_establish": [
+        "Separate effects of the graph and trace",
+        "General gains on HTTP, SQLite or open-ended programming",
+        "Billing differences, production reliability or statistical superiority"
+      ]
     }
   ],
   "backend_recommendation": {

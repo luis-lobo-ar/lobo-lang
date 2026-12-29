@@ -1,0 +1,73 @@
+[
+  {
+    "graph": {
+      "Archived": {},
+      "Cleared": {
+        "Publish": "Live",
+        "Pull": "Pulled",
+        "Schedule": "Queued"
+      },
+      "Declined": {},
+      "Edited": {
+        "Clear": "Cleared",
+        "Decline": "Declined",
+        "Pull": "Pulled"
+      },
+      "Live": {
+        "Archive": "Archived",
+        "Pull": "Pulled"
+      },
+      "Pitched": {
+        "Decline": "Declined",
+        "Edit": "Edited",
+        "Pull": "Pulled"
+      },
+      "Pulled": {},
+      "Queued": {
+        "Publish": "Live",
+        "Pull": "Pulled"
+      },
+      "Written": {
+        "Pitch": "Pitched"
+      }
+    },
+    "samples": [
+      {
+        "event": "Pitch",
+        "expected": "Pitched",
+        "got": "Pitched",
+        "ok": true,
+        "state": "Written"
+      },
+      {
+        "event": "Publish",
+        "expected": "Live",
+        "got": "Live",
+        "ok": true,
+        "state": "Cleared"
+      },
+      {
+        "event": "Edit",
+        "expected": "Written",
+        "got": "Written",
+        "ok": true,
+        "state": "Written"
+      },
+      {
+        "event": "Pull",
+        "expected": "Pulled",
+        "got": "Pulled",
+        "ok": true,
+        "state": "Cleared"
+      },
+      {
+        "event": "Pull",
+        "expected": "Pulled",
+        "got": "Pulled",
+        "ok": true,
+        "state": "Live"
+      }
+    ],
+    "witness": null
+  }
+]

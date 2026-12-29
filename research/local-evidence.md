@@ -1,5 +1,12 @@
 # Local evidence for the Lobo paper
 
+## Behavioral feedback during repair
+
+Paper local-056 adds the [six-pair pilot](behavior-repair-2026-12-29.md) and
+[results](../benchmarks/results/2026-12-29-behavior-repair.json). One more repair passed with graph
+and trace. Every pair used more tokens with feedback. Keep the draft analysis separate from the
+registered final grades. The graph and counterexample were tested together.
+
 ## Order service validation
 
 Paper local-055 records the [HTTP and SQLite experiment](fulfillment-2026-12-28.md) and

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lobo · Repair evidence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 18px 54px;max-width:940px;background:#f6f5f1;color:#172f36;font:16px/1.45 system-ui,sans-serif}
+small{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.045em;line-height:1.05;margin:12px 0 16px}
+p{margin:0 0 16px}header{max-width:690px}nav{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 18px}
+button{font:inherit;cursor:pointer;border:1px solid #a4b2b4;border-radius:5px;color:inherit;background:transparent;padding:8px 13px}
+[aria-pressed=true]{background:#163a44;color:white}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}
+article{padding:20px;border:1px solid #dadfdd;border-radius:12px;background:white;overflow-wrap:anywhere}
+h2{margin:0;font-size:19px}strong{display:block;font-size:26px;margin:12px 0}
+.pass{color:#066858}.fail{color:#ae401a}
+.track{height:9px;border-radius:6px;background:#e7eceb;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:#146577}
+.trace{padding:12px;border-left:4px solid #cf6738;background:#fff4ea;margin-bottom:14px}
+.trace b{display:block;margin-top:6px}hr{border:0;border-top:1px solid #dde2e1;margin:18px 0}
+footer{font-size:14px;color:#475b60;margin-top:24px}
+</style>
+<header><small>Lobo research &nbsp; / &nbsp; 29 Dec 2026</small>
+<h1>Did the repair hold?</h1>
+<p id="score"></p>
+<p>Pick a workflow to compare two fresh attempts. Both saw the same five samples. Only the graph-assisted attempt received the current graph and a shortest failing trace.</p></header>
+<nav aria-label="Workflow"></nav><main aria-live="polite"></main>
+<footer>Bars share one scale across workflows. Tokens include cached input and output. All displayed draft traces were replayed offline on both native backends. These are finite business rules with one pair per workflow.</footer>
+<script type="application/json" id="data">[{"task": "rental", "arm": "control", "reported_tokens": 42072, "accepted": false, "commands": 2, "checks": 1, "wall_s": 24.565988330869004, "check_results": [{"replay": {"base": "7e0133f31363704930f68edd820ad690ace7c03c35284beaf15b34dfdc45281d", "event": "Void", "events": ["Reserve", "Lapse", "Void"], "expected": "Expired", "observed": ["Available", "Reserved", "Expired", "Closed"], "rule": "terminal", "state": "Expired", "target": "Closed"}, "visible_passed": 5, "witness": null, "wrong_pairs": 1}], "native_errors": [{"event": "Void", "expected": "Expired", "model": "Closed", "observed": "Closed", "state": "Expired"}], "status": "completed"}, {"task": "rental", "arm": "graph", "reported_tokens": 77514, "accepted": true, "commands": 4, "checks": 2, "wall_s": 32.76909036398865, "check_results": [{"replay": {"base": "9772efc1c6a03c0dc2b9668d3bfc196da497480f5570fd49cfb82c0a6f438a15", "event": "Void", "events": ["Reserve", "Lapse", "Void"], "expected": "Expired", "observed": ["Available", "Reserved", "Expired", "Closed"], "rule": "terminal", "state": "Expired", "target": "Closed"}, "visible_passed": 5, "witness": {"event": "Void", "events": ["Reserve", "Lapse", "Void"], "expected": "Expired", "rule": "terminal", "state": "Expired", "target": "Closed"}, "wrong_pairs": 1}, {"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "expense", "arm": "graph", "reported_tokens": 57087, "accepted": true, "commands": 3, "checks": 1, "wall_s": 28.343702673213556, "check_results": [{"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "expense", "arm": "control", "reported_tokens": 56020, "accepted": true, "commands": 3, "checks": 1, "wall_s": 32.12828593002632, "check_results": [{"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "repair", "arm": "control", "reported_tokens": 43618, "accepted": true, "commands": 2, "checks": 1, "wall_s": 39.57585748098791, "check_results": [{"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "repair", "arm": "graph", "reported_tokens": 86105, "accepted": true, "commands": 4, "checks": 2, "wall_s": 44.17045029718429, "check_results": [{"replay": {"base": "c6ae5b8fdfe5313dfd5d4dfeb59299a5c4cc749bba3083b4a5ed286b0b15b994", "event": "Fix", "events": ["Assign", "Inspect", "Order", "Fix"], "expected": "Waiting", "observed": ["Logged", "Assigned", "Diagnosed", "Waiting", "Serviced"], "rule": "unchanged", "state": "Waiting", "target": "Serviced"}, "visible_passed": 5, "witness": {"event": "Fix", "events": ["Assign", "Inspect", "Order", "Fix"], "expected": "Waiting", "rule": "unchanged", "state": "Waiting", "target": "Serviced"}, "wrong_pairs": 1}, {"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "license", "arm": "graph", "reported_tokens": 67811, "accepted": true, "commands": 3, "checks": 2, "wall_s": 33.882109177997336, "check_results": [{"replay": {"base": "50b947972b597cca1ad18c2fde3f789a8f9ecca932fa088e593fe4446a40de4d", "event": "Submit", "events": ["Submit", "Reject", "Submit"], "expected": "Rejected", "observed": ["Proposed", "Filed", "Rejected", "Filed"], "rule": "terminal", "state": "Rejected", "target": "Filed"}, "visible_passed": 5, "witness": {"event": "Submit", "events": ["Submit", "Reject", "Submit"], "expected": "Rejected", "rule": "terminal", "state": "Rejected", "target": "Filed"}, "wrong_pairs": 1}, {"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "license", "arm": "control", "reported_tokens": 42800, "accepted": true, "commands": 2, "checks": 1, "wall_s": 28.072728815022856, "check_results": [{"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "publication", "arm": "control", "reported_tokens": 42994, "accepted": true, "commands": 2, "checks": 1, "wall_s": 25.011612196918577, "check_results": [{"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "publication", "arm": "graph", "reported_tokens": 43780, "accepted": true, "commands": 2, "checks": 1, "wall_s": 25.869229689007625, "check_results": [{"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "freight", "arm": "graph", "reported_tokens": 94751, "accepted": true, "commands": 4, "checks": 3, "wall_s": 46.38501943205483, "check_results": [{"replay": {"base": "f05c9f981e0ad503f519d4c6fa7d58cb6dffecafc7d8f3f70a9f6125edcc2642", "event": "Report", "events": ["Load", "Report"], "expected": "Loaded", "observed": ["Booked", "Loaded", "Lost"], "rule": "unchanged", "state": "Loaded", "target": "Lost"}, "visible_passed": 5, "witness": {"event": "Report", "events": ["Load", "Report"], "expected": "Loaded", "rule": "unchanged", "state": "Loaded", "target": "Lost"}, "wrong_pairs": 2}, {"replay": {"base": "b2f5b2dcb6111d946b061fcf79893b7dd5d1a8eaf841a44934cb3f67105dc0d1", "event": "Accept", "events": ["Load", "Depart", "Arrive", "Accept"], "expected": "Arrived", "observed": ["Booked", "Loaded", "Moving", "Arrived", "Accepted"], "rule": "unchanged", "state": "Arrived", "target": "Accepted"}, "visible_passed": 5, "witness": {"event": "Accept", "events": ["Load", "Depart", "Arrive", "Accept"], "expected": "Arrived", "rule": "unchanged", "state": "Arrived", "target": "Accepted"}, "wrong_pairs": 1}, {"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}, {"task": "freight", "arm": "control", "reported_tokens": 43224, "accepted": true, "commands": 2, "checks": 1, "wall_s": 26.851846548030153, "check_results": [{"visible_passed": 5, "witness": null, "wrong_pairs": 0}], "native_errors": [], "status": "completed"}]</script>
+<script>
+const rows=JSON.parse(document.getElementById('data').textContent)
+const nav=document.querySelector('nav'), main=document.querySelector('main')
+const maximum=Math.max(...rows.map(r=>r.reported_tokens||0),1)
+const tasks=[...new Set(rows.map(r=>r.task))]
+const count=arm=>rows.filter(r=>r.arm===arm&&r.accepted).length
+document.getElementById('score').textContent='Complete repairs  ·  Samples '+count('control')+'/'+tasks.length+'    ·    Samples + graph and trace '+count('graph')+'/'+tasks.length
+function add(parent,tag,value='',css=''){
+  const el=document.createElement(tag)
+  el.textContent=value
+  el.className=css
+  parent.append(el)
+  return el
+}
+function select(task){
+  for(const b of nav.children)b.setAttribute('aria-pressed',b.dataset.task===task)
+  main.replaceChildren()
+  for(const arm of ['control','graph']){
+    const r=rows.find(r=>r.task===task&&r.arm===arm),card=add(main,'article')
+    add(card,'h2',arm==='graph'?'Samples + graph and trace':'Samples only')
+    add(card,'strong',r.accepted?'Passed':r.status==='completed'?'Failed':r.status,r.accepted?'pass':'fail')
+    add(card,'div',r.reported_tokens===null?'Unknown usage':r.reported_tokens.toLocaleString('en-US')+' tokens')
+    add(add(card,'div','','track'),'div','','fill').style.width=100*r.reported_tokens/maximum+'%'
+    if(r.wall_s!==null)add(card,'p',r.wall_s.toFixed(1)+' seconds · '+r.commands+' commands · '+r.checks+(r.checks===1?' check':' checks'))
+    for(const [i,d] of (r.check_results||[]).entries()){
+      add(card,'hr')
+      add(card,'small','Check '+(i+1))
+      add(card,'p',d.visible_passed+'/5 samples passed · '+(d.wrong_pairs??'Unknown')+(d.wrong_pairs===1?' wrong transition':' wrong transitions'))
+      if(d.replay){
+        const w=d.replay,box=add(card,'div','','trace')
+        add(box,'small',d.witness?'Trace shown to agent':'Trace withheld from agent')
+        add(box,'b',w.events.join(' → '))
+        add(box,'div',w.observed.join(' → '))
+        add(box,'div','Expected final state '+w.expected)
+      }
+    }
+    add(card,'hr')
+    add(card,'small','Saved repair')
+    if(!r.native_errors)add(card,'div','Full native results unavailable')
+    else if(!r.native_errors.length)add(card,'div','All transitions matched on both backends.')
+    else for(const e of r.native_errors)add(card,'div',e.state+' + '+e.event+' → '+e.observed+' (expected '+e.expected+')','fail')
+  }
+}
+for(const task of tasks){
+  const b=add(nav,'button',task[0].toUpperCase()+task.slice(1))
+  b.dataset.task=task
+  b.onclick=()=>select(task)
+}
+select(tasks[0])
+</script></html>

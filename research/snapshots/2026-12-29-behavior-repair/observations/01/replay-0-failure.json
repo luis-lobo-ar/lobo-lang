@@ -1,0 +1,13 @@
+{
+  "base": "9772efc1c6a03c0dc2b9668d3bfc196da497480f5570fd49cfb82c0a6f438a15",
+  "event": "Void",
+  "events": [
+    "Reserve",
+    "Lapse",
+    "Void"
+  ],
+  "expected": "Expired",
+  "rule": "terminal",
+  "state": "Expired",
+  "target": "Closed"
+}

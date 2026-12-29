@@ -1,0 +1,85 @@
+{
+  "artifacts": {
+    "Machine.cfg": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575",
+    "Machine.lean": "47d3b74e101577e49170e1c9147af1c8b58df4bee0b6ff90960bd55c05c0b6dc",
+    "Machine.tla": "3a45e1ad0371216d2af9b41146c518e4d1563baaf542be258aa3f2405074d92b",
+    "actions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "c.json": "ac45f9d891fc01213f51b64298f5fd5d7f4c59e2b2d35614a750b582d31fd0bc",
+    "context.json": "c24ec67e51f3349b4d757168579ef6ea0c12d2b376af6b2dba18e398c70a6854",
+    "contracts.json": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+    "dependencies.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "explorer.html": "7452e71b2af0bb5ad4fcbf81f6a458c7385fd0c6e728fff58375bf3c9002c15b",
+    "failure.json": "b37facbae44e6a70798aa72e7546aa91144bfa19836356c95ab3e488353284e9",
+    "graph.json": "7cbc07738f5c5156ad8a9a6c5a1173438be5e79560eb34badce783f9471529a3",
+    "input.lobo": "3f8a124cca185286e20a7c4eaf7e69866644346bfc6630c63138bede0cf896a0",
+    "input.loboc": "520f1dfe4563c7ff59feaa48f85417492c67ef1204b2e3b9c74156afa4748f25",
+    "llvm.json": "ac45f9d891fc01213f51b64298f5fd5d7f4c59e2b2d35614a750b582d31fd0bc",
+    "permissions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "policy.json": "7590043a8a348a36f22e4b57241ee1d302a4a57d62f35af3b7d0991b69e1b032",
+    "portrait.dot": "1e362c458e9e60950b451836ecee2c6749bca46b8b1e16430b8978cdedc8d6a3",
+    "portrait.svg": "836fefe823786e99afd0299b386dd406d9448d1791c8394c8f1a319a493981eb",
+    "requirements.mmd": "6a11df23f43b08db27f6e535e64ac1521f5b120122e531824f37af9c80e96590",
+    "sequence.mmd": "3a40ea45cf5bea588c74fa8301784df0d802bd12c1a7f7386c1c3d45d15b70c2",
+    "states.dot": "c4480ebf9006914d24bb8c8e1132399a783a11e32eb91c900b2747b66013ccb1",
+    "states.mmd": "1e5aca119da772e053d4efbc2aeb92f611e2ee18f547a6c89043ca9546236268",
+    "states.svg": "3571f8a5bceeff6d21f8a32ca9170d94236e9c92b27dd5d05df3fba3724bf89a",
+    "types.mmd": "1ae383072bdd2a072b25f42f2a12bc9b1c8b0d4452cafca4b85ac693599c238f",
+    "verification.mmd": "8ebe5bcfed62d7e734a0eb39630f0f9ba2c1f0b2234656e16ca8ced24e249c67"
+  },
+  "base": "f05c9f981e0ad503f519d4c6fa7d58cb6dffecafc7d8f3f70a9f6125edcc2642",
+  "command": "replay",
+  "contracts_sha256": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+  "inputs": {
+    "input.lobo": "3f8a124cca185286e20a7c4eaf7e69866644346bfc6630c63138bede0cf896a0",
+    "policy.json": "7590043a8a348a36f22e4b57241ee1d302a4a57d62f35af3b7d0991b69e1b032"
+  },
+  "native": {
+    "c": 3,
+    "llvm": 3
+  },
+  "observed": [
+    "Booked",
+    "Loaded",
+    "Lost"
+  ],
+  "pairs": 90,
+  "reachable": 10,
+  "status": "reproduced",
+  "tools": {
+    "c_binary": "974c77c5d84f131a4c5622fcbf0b527ce001f819e31807416ffc58e7c1220364",
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "llvm_binary": "18d59bcbf581d4ea965b6c12183fe54c208ff1b7e6e5e445c5b6a4c55122abb1",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "violations": [
+    {
+      "event": "Report",
+      "events": [
+        "Load",
+        "Report"
+      ],
+      "expected": "Loaded",
+      "rule": "unchanged",
+      "state": "Loaded",
+      "target": "Lost"
+    },
+    {
+      "event": "Accept",
+      "events": [
+        "Load",
+        "Depart",
+        "Arrive",
+        "Accept"
+      ],
+      "expected": "Arrived",
+      "rule": "unchanged",
+      "state": "Arrived",
+      "target": "Accepted"
+    }
+  ]
+}

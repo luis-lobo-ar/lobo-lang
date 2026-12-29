@@ -1,0 +1,17 @@
+module workflow;
+variant State { Logged, Assigned, Diagnosed, Waiting, Stocked, Serviced, Tested, Released, Scrapped }
+variant Event { Assign, Inspect, Order, Receive, Fix, Test, Release, Scrap }
+fn initial() -> State { Logged }
+fn step(state: State, event: Event) -> State {
+  match event {
+    Assign => if state == State::Logged { Assigned } else { state },
+    Inspect => if state == State::Assigned { Diagnosed } else { state },
+    Order => if state == State::Diagnosed { Waiting } else { state },
+    Receive => if state == State::Waiting { Stocked } else { state },
+    Fix => if state == State::Stocked { Serviced } else { if state == State::Diagnosed { Serviced } else { state } },
+    Test => if state == State::Serviced { Tested } else { state },
+    Release => if state == State::Tested { Released } else { state },
+    Scrap => if state == State::Serviced { Scrapped } else { if state == State::Stocked { Scrapped } else { if state == State::Waiting { Scrapped } else { if state == State::Diagnosed { Scrapped } else { state } } } }
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

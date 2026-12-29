@@ -6,6 +6,7 @@ Design decisions and unimplemented proposals belong in [decisions](../../decisio
 
 | Date | Investigation | Recorded outcome | Evidence |
 | --- | --- | --- | --- |
+| 2026-12-29 | Matched behavioral repair | Graph plus trace 6/6, samples alone 5/6. All six pairs used more tokens with feedback, median +71.3%. | [Report](../../research/behavior-repair-2026-12-29.md), [results](2026-12-29-behavior-repair.json), [verification](2026-12-29-behavior-repair-verification.json) |
 | 2026-12-28 | HTTP and SQLite order service | Both native backends matched all 30 pairs. Eight targeted faults detected, seven outside the checked domain. | [Report](../../research/fulfillment-2026-12-28.md), [index](2026-12-28-fulfillment.json), [explorer](../../research/snapshots/2026-12-28-fulfillment/orders.html) |
 | 2026-12-28 | Experimental behavior translation | Finite order and I64 proofs, external TLC, native C/LLVM replay, progress and overflow controls. No agent comparison. | [Report](../../research/behavioral-verification-2026-12-28.md), [index](2026-12-28-behavior.json) |
 | 2026-12-28 | Expanded validation procedure assessment | Observed grader-risk repair and global-skill exposure detection improve interpretation. Zero observed scores change from contract-order fix. No new participants, procedure A/B or measured incremental ROI; seeded faults establish coverage. | [Assessment](../../research/procedure-evaluation-2026-12-28.md), [data](2026-12-28-procedure-evaluation.json) |

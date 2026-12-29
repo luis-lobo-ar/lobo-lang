@@ -1,0 +1,548 @@
+[
+  {
+    "event": null,
+    "model": "Booked",
+    "observed": "Booked",
+    "state": null
+  },
+  {
+    "event": "Load",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Booked"
+  },
+  {
+    "event": "Depart",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Hold",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Release",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Arrive",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Inspect",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Accept",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Report",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Return",
+    "model": "Booked",
+    "observed": "Booked",
+    "state": "Booked"
+  },
+  {
+    "event": "Load",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Loaded"
+  },
+  {
+    "event": "Depart",
+    "model": "Moving",
+    "observed": "Moving",
+    "state": "Loaded"
+  },
+  {
+    "event": "Hold",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Loaded"
+  },
+  {
+    "event": "Release",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Loaded"
+  },
+  {
+    "event": "Arrive",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Loaded"
+  },
+  {
+    "event": "Inspect",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Loaded"
+  },
+  {
+    "event": "Accept",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Loaded"
+  },
+  {
+    "event": "Report",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Loaded"
+  },
+  {
+    "event": "Return",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Loaded"
+  },
+  {
+    "event": "Load",
+    "model": "Moving",
+    "observed": "Moving",
+    "state": "Moving"
+  },
+  {
+    "event": "Depart",
+    "model": "Moving",
+    "observed": "Moving",
+    "state": "Moving"
+  },
+  {
+    "event": "Hold",
+    "model": "Held",
+    "observed": "Held",
+    "state": "Moving"
+  },
+  {
+    "event": "Release",
+    "model": "Moving",
+    "observed": "Moving",
+    "state": "Moving"
+  },
+  {
+    "event": "Arrive",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Moving"
+  },
+  {
+    "event": "Inspect",
+    "model": "Moving",
+    "observed": "Moving",
+    "state": "Moving"
+  },
+  {
+    "event": "Accept",
+    "model": "Moving",
+    "observed": "Moving",
+    "state": "Moving"
+  },
+  {
+    "event": "Report",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Moving"
+  },
+  {
+    "event": "Return",
+    "model": "Moving",
+    "observed": "Moving",
+    "state": "Moving"
+  },
+  {
+    "event": "Load",
+    "model": "Held",
+    "observed": "Held",
+    "state": "Held"
+  },
+  {
+    "event": "Depart",
+    "model": "Held",
+    "observed": "Held",
+    "state": "Held"
+  },
+  {
+    "event": "Hold",
+    "model": "Held",
+    "observed": "Held",
+    "state": "Held"
+  },
+  {
+    "event": "Release",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Held"
+  },
+  {
+    "event": "Arrive",
+    "model": "Held",
+    "observed": "Held",
+    "state": "Held"
+  },
+  {
+    "event": "Inspect",
+    "model": "Held",
+    "observed": "Held",
+    "state": "Held"
+  },
+  {
+    "event": "Accept",
+    "model": "Held",
+    "observed": "Held",
+    "state": "Held"
+  },
+  {
+    "event": "Report",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Held"
+  },
+  {
+    "event": "Return",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Held"
+  },
+  {
+    "event": "Load",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Depart",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Hold",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Release",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Arrive",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Released"
+  },
+  {
+    "event": "Inspect",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Accept",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Report",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Released"
+  },
+  {
+    "event": "Return",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Load",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Arrived"
+  },
+  {
+    "event": "Depart",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Arrived"
+  },
+  {
+    "event": "Hold",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Arrived"
+  },
+  {
+    "event": "Release",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Arrived"
+  },
+  {
+    "event": "Arrive",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Arrived"
+  },
+  {
+    "event": "Inspect",
+    "model": "Inspected",
+    "observed": "Inspected",
+    "state": "Arrived"
+  },
+  {
+    "event": "Accept",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Arrived"
+  },
+  {
+    "event": "Report",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Arrived"
+  },
+  {
+    "event": "Return",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Arrived"
+  },
+  {
+    "event": "Load",
+    "model": "Inspected",
+    "observed": "Inspected",
+    "state": "Inspected"
+  },
+  {
+    "event": "Depart",
+    "model": "Inspected",
+    "observed": "Inspected",
+    "state": "Inspected"
+  },
+  {
+    "event": "Hold",
+    "model": "Inspected",
+    "observed": "Inspected",
+    "state": "Inspected"
+  },
+  {
+    "event": "Release",
+    "model": "Inspected",
+    "observed": "Inspected",
+    "state": "Inspected"
+  },
+  {
+    "event": "Arrive",
+    "model": "Inspected",
+    "observed": "Inspected",
+    "state": "Inspected"
+  },
+  {
+    "event": "Inspect",
+    "model": "Inspected",
+    "observed": "Inspected",
+    "state": "Inspected"
+  },
+  {
+    "event": "Accept",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Inspected"
+  },
+  {
+    "event": "Report",
+    "model": "Inspected",
+    "observed": "Inspected",
+    "state": "Inspected"
+  },
+  {
+    "event": "Return",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Inspected"
+  },
+  {
+    "event": "Load",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Depart",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Hold",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Release",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Arrive",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Inspect",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Accept",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Report",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Return",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Accepted"
+  },
+  {
+    "event": "Load",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Depart",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Hold",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Release",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Arrive",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Inspect",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Accept",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Report",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Return",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Lost"
+  },
+  {
+    "event": "Load",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Depart",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Hold",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Release",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Arrive",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Inspect",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Accept",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Report",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Return",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "accepted": true,
+  "candidate": "6f7ed306aacedf706a453c2dce699e89beeda162dd7b0e8f64b8f942e56d384a",
+  "checks": 1,
+  "commands": 2,
+  "exit": 0,
+  "grade": {
+    "base": "982f64a05e1bc786511491e857214f3b3bac3912a273b8c217c40a5f1cc5505a",
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 91,
+      "llvm": 91
+    },
+    "passed": {
+      "c": 91,
+      "llvm": 91
+    },
+    "status": "passed",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  "intact": true,
+  "status": "completed",
+  "usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 39224,
+    "input_tokens": 42052,
+    "output_tokens": 1172,
+    "reasoning_output_tokens": 454
+  },
+  "wall_s": 26.851846548030153
+}

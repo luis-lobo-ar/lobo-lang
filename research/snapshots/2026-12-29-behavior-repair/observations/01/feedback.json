@@ -1,0 +1,149 @@
+[
+  {
+    "graph": {
+      "Available": {
+        "Reserve": "Reserved"
+      },
+      "Closed": {},
+      "Expired": {
+        "Void": "Closed"
+      },
+      "Out": {
+        "Drop": "Returned"
+      },
+      "Packed": {
+        "Collect": "Out",
+        "Lapse": "Expired",
+        "Void": "Closed"
+      },
+      "Reserved": {
+        "Collect": "Out",
+        "Lapse": "Expired",
+        "Pack": "Packed",
+        "Void": "Closed"
+      },
+      "Returned": {
+        "Inspect": "Reviewing"
+      },
+      "Reviewing": {
+        "Clear": "Closed"
+      }
+    },
+    "samples": [
+      {
+        "event": "Reserve",
+        "expected": "Reserved",
+        "got": "Reserved",
+        "ok": true,
+        "state": "Available"
+      },
+      {
+        "event": "Collect",
+        "expected": "Out",
+        "got": "Out",
+        "ok": true,
+        "state": "Reserved"
+      },
+      {
+        "event": "Pack",
+        "expected": "Available",
+        "got": "Available",
+        "ok": true,
+        "state": "Available"
+      },
+      {
+        "event": "Void",
+        "expected": "Closed",
+        "got": "Closed",
+        "ok": true,
+        "state": "Reserved"
+      },
+      {
+        "event": "Void",
+        "expected": "Closed",
+        "got": "Closed",
+        "ok": true,
+        "state": "Packed"
+      }
+    ],
+    "witness": {
+      "event": "Void",
+      "events": [
+        "Reserve",
+        "Lapse",
+        "Void"
+      ],
+      "expected": "Expired",
+      "rule": "terminal",
+      "state": "Expired",
+      "target": "Closed"
+    }
+  },
+  {
+    "graph": {
+      "Available": {
+        "Reserve": "Reserved"
+      },
+      "Closed": {},
+      "Expired": {},
+      "Out": {
+        "Drop": "Returned"
+      },
+      "Packed": {
+        "Collect": "Out",
+        "Lapse": "Expired",
+        "Void": "Closed"
+      },
+      "Reserved": {
+        "Collect": "Out",
+        "Lapse": "Expired",
+        "Pack": "Packed",
+        "Void": "Closed"
+      },
+      "Returned": {
+        "Inspect": "Reviewing"
+      },
+      "Reviewing": {
+        "Clear": "Closed"
+      }
+    },
+    "samples": [
+      {
+        "event": "Reserve",
+        "expected": "Reserved",
+        "got": "Reserved",
+        "ok": true,
+        "state": "Available"
+      },
+      {
+        "event": "Collect",
+        "expected": "Out",
+        "got": "Out",
+        "ok": true,
+        "state": "Reserved"
+      },
+      {
+        "event": "Pack",
+        "expected": "Available",
+        "got": "Available",
+        "ok": true,
+        "state": "Available"
+      },
+      {
+        "event": "Void",
+        "expected": "Closed",
+        "got": "Closed",
+        "ok": true,
+        "state": "Reserved"
+      },
+      {
+        "event": "Void",
+        "expected": "Closed",
+        "got": "Closed",
+        "ok": true,
+        "state": "Packed"
+      }
+    ],
+    "witness": null
+  }
+]

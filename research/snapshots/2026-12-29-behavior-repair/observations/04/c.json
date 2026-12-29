@@ -1,0 +1,440 @@
+[
+  {
+    "event": null,
+    "model": "Logged",
+    "observed": "Logged",
+    "state": null
+  },
+  {
+    "event": "Assign",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Logged"
+  },
+  {
+    "event": "Inspect",
+    "model": "Logged",
+    "observed": "Logged",
+    "state": "Logged"
+  },
+  {
+    "event": "Order",
+    "model": "Logged",
+    "observed": "Logged",
+    "state": "Logged"
+  },
+  {
+    "event": "Receive",
+    "model": "Logged",
+    "observed": "Logged",
+    "state": "Logged"
+  },
+  {
+    "event": "Fix",
+    "model": "Logged",
+    "observed": "Logged",
+    "state": "Logged"
+  },
+  {
+    "event": "Test",
+    "model": "Logged",
+    "observed": "Logged",
+    "state": "Logged"
+  },
+  {
+    "event": "Release",
+    "model": "Logged",
+    "observed": "Logged",
+    "state": "Logged"
+  },
+  {
+    "event": "Scrap",
+    "model": "Logged",
+    "observed": "Logged",
+    "state": "Logged"
+  },
+  {
+    "event": "Assign",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Assigned"
+  },
+  {
+    "event": "Inspect",
+    "model": "Diagnosed",
+    "observed": "Diagnosed",
+    "state": "Assigned"
+  },
+  {
+    "event": "Order",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Assigned"
+  },
+  {
+    "event": "Receive",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Assigned"
+  },
+  {
+    "event": "Fix",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Assigned"
+  },
+  {
+    "event": "Test",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Assigned"
+  },
+  {
+    "event": "Release",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Assigned"
+  },
+  {
+    "event": "Scrap",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Assigned"
+  },
+  {
+    "event": "Assign",
+    "model": "Diagnosed",
+    "observed": "Diagnosed",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Inspect",
+    "model": "Diagnosed",
+    "observed": "Diagnosed",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Order",
+    "model": "Waiting",
+    "observed": "Waiting",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Receive",
+    "model": "Diagnosed",
+    "observed": "Diagnosed",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Fix",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Test",
+    "model": "Diagnosed",
+    "observed": "Diagnosed",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Release",
+    "model": "Diagnosed",
+    "observed": "Diagnosed",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Scrap",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Assign",
+    "model": "Waiting",
+    "observed": "Waiting",
+    "state": "Waiting"
+  },
+  {
+    "event": "Inspect",
+    "model": "Waiting",
+    "observed": "Waiting",
+    "state": "Waiting"
+  },
+  {
+    "event": "Order",
+    "model": "Waiting",
+    "observed": "Waiting",
+    "state": "Waiting"
+  },
+  {
+    "event": "Receive",
+    "model": "Stocked",
+    "observed": "Stocked",
+    "state": "Waiting"
+  },
+  {
+    "event": "Fix",
+    "model": "Waiting",
+    "observed": "Waiting",
+    "state": "Waiting"
+  },
+  {
+    "event": "Test",
+    "model": "Waiting",
+    "observed": "Waiting",
+    "state": "Waiting"
+  },
+  {
+    "event": "Release",
+    "model": "Waiting",
+    "observed": "Waiting",
+    "state": "Waiting"
+  },
+  {
+    "event": "Scrap",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Waiting"
+  },
+  {
+    "event": "Assign",
+    "model": "Stocked",
+    "observed": "Stocked",
+    "state": "Stocked"
+  },
+  {
+    "event": "Inspect",
+    "model": "Stocked",
+    "observed": "Stocked",
+    "state": "Stocked"
+  },
+  {
+    "event": "Order",
+    "model": "Stocked",
+    "observed": "Stocked",
+    "state": "Stocked"
+  },
+  {
+    "event": "Receive",
+    "model": "Stocked",
+    "observed": "Stocked",
+    "state": "Stocked"
+  },
+  {
+    "event": "Fix",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Stocked"
+  },
+  {
+    "event": "Test",
+    "model": "Stocked",
+    "observed": "Stocked",
+    "state": "Stocked"
+  },
+  {
+    "event": "Release",
+    "model": "Stocked",
+    "observed": "Stocked",
+    "state": "Stocked"
+  },
+  {
+    "event": "Scrap",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Stocked"
+  },
+  {
+    "event": "Assign",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Serviced"
+  },
+  {
+    "event": "Inspect",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Serviced"
+  },
+  {
+    "event": "Order",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Serviced"
+  },
+  {
+    "event": "Receive",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Serviced"
+  },
+  {
+    "event": "Fix",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Serviced"
+  },
+  {
+    "event": "Test",
+    "model": "Tested",
+    "observed": "Tested",
+    "state": "Serviced"
+  },
+  {
+    "event": "Release",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Serviced"
+  },
+  {
+    "event": "Scrap",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Serviced"
+  },
+  {
+    "event": "Assign",
+    "model": "Tested",
+    "observed": "Tested",
+    "state": "Tested"
+  },
+  {
+    "event": "Inspect",
+    "model": "Tested",
+    "observed": "Tested",
+    "state": "Tested"
+  },
+  {
+    "event": "Order",
+    "model": "Tested",
+    "observed": "Tested",
+    "state": "Tested"
+  },
+  {
+    "event": "Receive",
+    "model": "Tested",
+    "observed": "Tested",
+    "state": "Tested"
+  },
+  {
+    "event": "Fix",
+    "model": "Tested",
+    "observed": "Tested",
+    "state": "Tested"
+  },
+  {
+    "event": "Test",
+    "model": "Tested",
+    "observed": "Tested",
+    "state": "Tested"
+  },
+  {
+    "event": "Release",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Tested"
+  },
+  {
+    "event": "Scrap",
+    "model": "Tested",
+    "observed": "Tested",
+    "state": "Tested"
+  },
+  {
+    "event": "Assign",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Inspect",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Order",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Receive",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Fix",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Test",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Release",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Scrap",
+    "model": "Released",
+    "observed": "Released",
+    "state": "Released"
+  },
+  {
+    "event": "Assign",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Scrapped"
+  },
+  {
+    "event": "Inspect",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Scrapped"
+  },
+  {
+    "event": "Order",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Scrapped"
+  },
+  {
+    "event": "Receive",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Scrapped"
+  },
+  {
+    "event": "Fix",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Scrapped"
+  },
+  {
+    "event": "Test",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Scrapped"
+  },
+  {
+    "event": "Release",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Scrapped"
+  },
+  {
+    "event": "Scrap",
+    "model": "Scrapped",
+    "observed": "Scrapped",
+    "state": "Scrapped"
+  }
+]

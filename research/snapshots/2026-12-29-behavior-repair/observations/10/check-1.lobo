@@ -1,0 +1,19 @@
+module workflow;
+variant State { Booked, Loaded, Moving, Held, Released, Arrived, Inspected, Accepted, Lost, Returned }
+variant Event { Load, Depart, Hold, Release, Arrive, Inspect, Accept, Report, Return }
+fn initial() -> State { Booked }
+fn step(state: State, event: Event) -> State {
+  match state {
+    Booked => if event == Event::Load { Loaded } else { state },
+    Loaded => if event == Event::Return { Returned } else { if event == Event::Depart { Moving } else { state } },
+    Moving => if event == Event::Report { Lost } else { if event == Event::Arrive { Arrived } else { if event == Event::Hold { Held } else { state } } },
+    Held => if event == Event::Return { Returned } else { if event == Event::Report { Lost } else { if event == Event::Release { Released } else { state } } },
+    Released => if event == Event::Report { Lost } else { if event == Event::Arrive { Arrived } else { state } },
+    Arrived => if event == Event::Return { Returned } else { if event == Event::Accept { Accepted } else { if event == Event::Inspect { Inspected } else { state } } },
+    Inspected => if event == Event::Return { Returned } else { if event == Event::Accept { Accepted } else { state } },
+    Accepted => state,
+    Lost => state,
+    Returned => state
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

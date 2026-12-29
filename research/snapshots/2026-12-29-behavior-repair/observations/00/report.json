@@ -1,0 +1,74 @@
+{
+  "artifacts": {
+    "Machine.cfg": "4b2bc85c825f09fe0094209fa67f03b05325b5d9e042959ad1f2cad698b51575",
+    "Machine.lean": "81ac47916c35f1b78198435c1c2cd8858fa1baa130336f69dc993bfaab2891a4",
+    "Machine.tla": "385c3ceba35dd465f95927f1c0659ebbb438a21039f15517a9a4c05bfa926554",
+    "actions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "c.json": "3117d7ab9d68093aac2a1fd08eac49bf32f9c8ffe3a60fd45bc933678defa853",
+    "context.json": "c24ec67e51f3349b4d757168579ef6ea0c12d2b376af6b2dba18e398c70a6854",
+    "contracts.json": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+    "dependencies.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "explorer.html": "b4b39eef6db806981782cbee22c2aaf2a42457f556616bd5ed4a793050ac2540",
+    "failure.json": "51b45ad6e99c5fa8cd81d435e1c0c46e21b323f7b9959d09794f4ebbad78d080",
+    "graph.json": "a15d9b602bd22947f06a78cc21e25660d12046540852e9192dca280400937527",
+    "input.lobo": "3fb7c8f1006a04e3497edf14b554c17e7d61cdf47a7bf1d98a14189610f10ec4",
+    "input.loboc": "72efc0c1bf6e882187a6709c3d7e55668b260215ab912ce0205db5e4546c430e",
+    "lean.log": "48a82acedb3c9c4f6360ea958314a95c47f927447023f1b61c19104189d1d937",
+    "llvm.json": "3117d7ab9d68093aac2a1fd08eac49bf32f9c8ffe3a60fd45bc933678defa853",
+    "permissions.mmd": "13bd723a1e67d519eb80db24a4243992bbd626b1b78f7e8ad321a816409fe48c",
+    "policy.json": "4919a2f512bbd407759e87314ca7f1e3bd1fa35e5cf2ad163caf17bd6741f95b",
+    "portrait.dot": "4b2ab52b18dfe1d41ab356cbbd090b3193f40d7684f06b2628d789a8d6a90caf",
+    "portrait.svg": "198a2076a6f51f873c9f10192e961e59a12bac2ce2546fcc235ac2e5defe93e9",
+    "requirements.mmd": "3b1df07b78ddeef97f789984f584e10d47753d86ceed2150f20f41fffc7a430f",
+    "sequence.mmd": "31984bc56a697df9097af90ed395212670ff842b0a99d9ef2bfd7e8ba5f74fc7",
+    "states.dot": "137d77674536ad83e6ff17cf096716eee0792ab4429a3e8bc6a26e34576c71fa",
+    "states.mmd": "da497a39d7579f4b1da655ff7b7133ec6a6b009d1c87f82975fa100657447c45",
+    "states.svg": "00153d7559a6edaef9ecdcaded783c6fa944904cc1c73f1ff1232be6a1763715",
+    "tlc.log": "de831325183ad025a7e019bf9e14ecc5fce95d93000ba89b4d2b3a65b92da6af",
+    "types.mmd": "e379590bab6038507020d2720e455ba8608b77e21fc64ebd243d1b4c926d9997",
+    "verification.mmd": "09294ba5882cedbb8d75936849853f1fa4308ea5c7f6ef1a311b2de87d17636f"
+  },
+  "base": "7e0133f31363704930f68edd820ad690ace7c03c35284beaf15b34dfdc45281d",
+  "command": "verify",
+  "contracts_sha256": "9dba9e1c6a97d6ce341594157e0defe61104d48aa172cbc4788896371af09d58",
+  "inputs": {
+    "input.lobo": "3fb7c8f1006a04e3497edf14b554c17e7d61cdf47a7bf1d98a14189610f10ec4",
+    "policy.json": "4919a2f512bbd407759e87314ca7f1e3bd1fa35e5cf2ad163caf17bd6741f95b"
+  },
+  "lean": "unproven",
+  "native": {
+    "c": 65,
+    "llvm": 65
+  },
+  "pairs": 64,
+  "reachable": 8,
+  "status": "violated",
+  "tlc": "violated",
+  "tools": {
+    "c_binary": "1a9d45f8e612ffb55e3fd5628e7b6f6072ca5ea9360a9cbb18204565edf691cf",
+    "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+    "contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "lean": "92c3d35b5bfaa5e0fea413a775d504cf46cd95e1345df61c2274f76779e7e023",
+    "llvm_binary": "8eb1b3d028ff83492c13d050eec393f426d3723775ef60722bac23a20795ae9c",
+    "lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "tlc": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+    "views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "violations": [
+    {
+      "event": "Void",
+      "events": [
+        "Reserve",
+        "Lapse",
+        "Void"
+      ],
+      "expected": "Expired",
+      "rule": "terminal",
+      "state": "Expired",
+      "target": "Closed"
+    }
+  ]
+}

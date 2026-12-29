@@ -1,0 +1,440 @@
+[
+  {
+    "event": null,
+    "model": "Draft",
+    "observed": "Draft",
+    "state": null
+  },
+  {
+    "event": "File",
+    "model": "Filed",
+    "observed": "Filed",
+    "state": "Draft"
+  },
+  {
+    "event": "Check",
+    "model": "Draft",
+    "observed": "Draft",
+    "state": "Draft"
+  },
+  {
+    "event": "Flag",
+    "model": "Draft",
+    "observed": "Draft",
+    "state": "Draft"
+  },
+  {
+    "event": "Approve",
+    "model": "Draft",
+    "observed": "Draft",
+    "state": "Draft"
+  },
+  {
+    "event": "Deny",
+    "model": "Draft",
+    "observed": "Draft",
+    "state": "Draft"
+  },
+  {
+    "event": "Export",
+    "model": "Draft",
+    "observed": "Draft",
+    "state": "Draft"
+  },
+  {
+    "event": "Settle",
+    "model": "Draft",
+    "observed": "Draft",
+    "state": "Draft"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Draft"
+  },
+  {
+    "event": "File",
+    "model": "Filed",
+    "observed": "Filed",
+    "state": "Filed"
+  },
+  {
+    "event": "Check",
+    "model": "Checked",
+    "observed": "Checked",
+    "state": "Filed"
+  },
+  {
+    "event": "Flag",
+    "model": "Escalated",
+    "observed": "Escalated",
+    "state": "Filed"
+  },
+  {
+    "event": "Approve",
+    "model": "Filed",
+    "observed": "Filed",
+    "state": "Filed"
+  },
+  {
+    "event": "Deny",
+    "model": "Filed",
+    "observed": "Filed",
+    "state": "Filed"
+  },
+  {
+    "event": "Export",
+    "model": "Filed",
+    "observed": "Filed",
+    "state": "Filed"
+  },
+  {
+    "event": "Settle",
+    "model": "Filed",
+    "observed": "Filed",
+    "state": "Filed"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Filed"
+  },
+  {
+    "event": "File",
+    "model": "Checked",
+    "observed": "Checked",
+    "state": "Checked"
+  },
+  {
+    "event": "Check",
+    "model": "Checked",
+    "observed": "Checked",
+    "state": "Checked"
+  },
+  {
+    "event": "Flag",
+    "model": "Escalated",
+    "observed": "Escalated",
+    "state": "Checked"
+  },
+  {
+    "event": "Approve",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Checked"
+  },
+  {
+    "event": "Deny",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Checked"
+  },
+  {
+    "event": "Export",
+    "model": "Checked",
+    "observed": "Checked",
+    "state": "Checked"
+  },
+  {
+    "event": "Settle",
+    "model": "Checked",
+    "observed": "Checked",
+    "state": "Checked"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Checked"
+  },
+  {
+    "event": "File",
+    "model": "Escalated",
+    "observed": "Escalated",
+    "state": "Escalated"
+  },
+  {
+    "event": "Check",
+    "model": "Escalated",
+    "observed": "Escalated",
+    "state": "Escalated"
+  },
+  {
+    "event": "Flag",
+    "model": "Escalated",
+    "observed": "Escalated",
+    "state": "Escalated"
+  },
+  {
+    "event": "Approve",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Escalated"
+  },
+  {
+    "event": "Deny",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Escalated"
+  },
+  {
+    "event": "Export",
+    "model": "Escalated",
+    "observed": "Escalated",
+    "state": "Escalated"
+  },
+  {
+    "event": "Settle",
+    "model": "Escalated",
+    "observed": "Escalated",
+    "state": "Escalated"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Escalated",
+    "observed": "Escalated",
+    "state": "Escalated"
+  },
+  {
+    "event": "File",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Check",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Flag",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Approve",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Deny",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Export",
+    "model": "Exported",
+    "observed": "Exported",
+    "state": "Approved"
+  },
+  {
+    "event": "Settle",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Approved",
+    "observed": "Approved",
+    "state": "Approved"
+  },
+  {
+    "event": "File",
+    "model": "Exported",
+    "observed": "Exported",
+    "state": "Exported"
+  },
+  {
+    "event": "Check",
+    "model": "Exported",
+    "observed": "Exported",
+    "state": "Exported"
+  },
+  {
+    "event": "Flag",
+    "model": "Exported",
+    "observed": "Exported",
+    "state": "Exported"
+  },
+  {
+    "event": "Approve",
+    "model": "Exported",
+    "observed": "Exported",
+    "state": "Exported"
+  },
+  {
+    "event": "Deny",
+    "model": "Exported",
+    "observed": "Exported",
+    "state": "Exported"
+  },
+  {
+    "event": "Export",
+    "model": "Exported",
+    "observed": "Exported",
+    "state": "Exported"
+  },
+  {
+    "event": "Settle",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Exported"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Exported",
+    "observed": "Exported",
+    "state": "Exported"
+  },
+  {
+    "event": "File",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Check",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Flag",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Approve",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Deny",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Export",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Settle",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Settled",
+    "observed": "Settled",
+    "state": "Settled"
+  },
+  {
+    "event": "File",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Refused"
+  },
+  {
+    "event": "Check",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Refused"
+  },
+  {
+    "event": "Flag",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Refused"
+  },
+  {
+    "event": "Approve",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Refused"
+  },
+  {
+    "event": "Deny",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Refused"
+  },
+  {
+    "event": "Export",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Refused"
+  },
+  {
+    "event": "Settle",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Refused"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Refused",
+    "observed": "Refused",
+    "state": "Refused"
+  },
+  {
+    "event": "File",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Withdrawn"
+  },
+  {
+    "event": "Check",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Withdrawn"
+  },
+  {
+    "event": "Flag",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Withdrawn"
+  },
+  {
+    "event": "Approve",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Withdrawn"
+  },
+  {
+    "event": "Deny",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Withdrawn"
+  },
+  {
+    "event": "Export",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Withdrawn"
+  },
+  {
+    "event": "Settle",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Withdrawn"
+  },
+  {
+    "event": "Withdraw",
+    "model": "Withdrawn",
+    "observed": "Withdrawn",
+    "state": "Withdrawn"
+  }
+]

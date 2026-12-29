@@ -1,0 +1,41 @@
+[
+  {
+    "samples": [
+      {
+        "event": "Reserve",
+        "expected": "Reserved",
+        "got": "Reserved",
+        "ok": true,
+        "state": "Available"
+      },
+      {
+        "event": "Collect",
+        "expected": "Out",
+        "got": "Out",
+        "ok": true,
+        "state": "Reserved"
+      },
+      {
+        "event": "Pack",
+        "expected": "Available",
+        "got": "Available",
+        "ok": true,
+        "state": "Available"
+      },
+      {
+        "event": "Void",
+        "expected": "Closed",
+        "got": "Closed",
+        "ok": true,
+        "state": "Reserved"
+      },
+      {
+        "event": "Void",
+        "expected": "Closed",
+        "got": "Closed",
+        "ok": true,
+        "state": "Packed"
+      }
+    ]
+  }
+]

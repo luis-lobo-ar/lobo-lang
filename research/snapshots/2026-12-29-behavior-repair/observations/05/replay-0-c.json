@@ -1,0 +1,32 @@
+[
+  {
+    "event": null,
+    "model": "Logged",
+    "observed": "Logged",
+    "state": null
+  },
+  {
+    "event": "Assign",
+    "model": "Assigned",
+    "observed": "Assigned",
+    "state": "Logged"
+  },
+  {
+    "event": "Inspect",
+    "model": "Diagnosed",
+    "observed": "Diagnosed",
+    "state": "Assigned"
+  },
+  {
+    "event": "Order",
+    "model": "Waiting",
+    "observed": "Waiting",
+    "state": "Diagnosed"
+  },
+  {
+    "event": "Fix",
+    "model": "Serviced",
+    "observed": "Serviced",
+    "state": "Waiting"
+  }
+]

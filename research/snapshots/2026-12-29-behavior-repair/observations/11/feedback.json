@@ -1,0 +1,41 @@
+[
+  {
+    "samples": [
+      {
+        "event": "Load",
+        "expected": "Loaded",
+        "got": "Loaded",
+        "ok": true,
+        "state": "Booked"
+      },
+      {
+        "event": "Release",
+        "expected": "Released",
+        "got": "Released",
+        "ok": true,
+        "state": "Held"
+      },
+      {
+        "event": "Depart",
+        "expected": "Booked",
+        "got": "Booked",
+        "ok": true,
+        "state": "Booked"
+      },
+      {
+        "event": "Return",
+        "expected": "Returned",
+        "got": "Returned",
+        "ok": true,
+        "state": "Arrived"
+      },
+      {
+        "event": "Return",
+        "expected": "Returned",
+        "got": "Returned",
+        "ok": true,
+        "state": "Inspected"
+      }
+    ]
+  }
+]

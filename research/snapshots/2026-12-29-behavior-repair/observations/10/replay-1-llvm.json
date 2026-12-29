@@ -1,0 +1,32 @@
+[
+  {
+    "event": null,
+    "model": "Booked",
+    "observed": "Booked",
+    "state": null
+  },
+  {
+    "event": "Load",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Booked"
+  },
+  {
+    "event": "Depart",
+    "model": "Moving",
+    "observed": "Moving",
+    "state": "Loaded"
+  },
+  {
+    "event": "Arrive",
+    "model": "Arrived",
+    "observed": "Arrived",
+    "state": "Moving"
+  },
+  {
+    "event": "Accept",
+    "model": "Accepted",
+    "observed": "Accepted",
+    "state": "Arrived"
+  }
+]

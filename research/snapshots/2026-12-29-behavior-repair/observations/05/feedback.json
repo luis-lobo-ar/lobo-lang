@@ -1,0 +1,155 @@
+[
+  {
+    "graph": {
+      "Assigned": {
+        "Inspect": "Diagnosed"
+      },
+      "Diagnosed": {
+        "Fix": "Serviced",
+        "Order": "Waiting",
+        "Scrap": "Scrapped"
+      },
+      "Logged": {
+        "Assign": "Assigned"
+      },
+      "Released": {},
+      "Scrapped": {},
+      "Serviced": {
+        "Scrap": "Scrapped",
+        "Test": "Tested"
+      },
+      "Stocked": {
+        "Fix": "Serviced",
+        "Scrap": "Scrapped"
+      },
+      "Tested": {
+        "Release": "Released"
+      },
+      "Waiting": {
+        "Fix": "Serviced",
+        "Receive": "Stocked",
+        "Scrap": "Scrapped"
+      }
+    },
+    "samples": [
+      {
+        "event": "Assign",
+        "expected": "Assigned",
+        "got": "Assigned",
+        "ok": true,
+        "state": "Logged"
+      },
+      {
+        "event": "Inspect",
+        "expected": "Diagnosed",
+        "got": "Diagnosed",
+        "ok": true,
+        "state": "Assigned"
+      },
+      {
+        "event": "Inspect",
+        "expected": "Logged",
+        "got": "Logged",
+        "ok": true,
+        "state": "Logged"
+      },
+      {
+        "event": "Scrap",
+        "expected": "Scrapped",
+        "got": "Scrapped",
+        "ok": true,
+        "state": "Waiting"
+      },
+      {
+        "event": "Scrap",
+        "expected": "Scrapped",
+        "got": "Scrapped",
+        "ok": true,
+        "state": "Serviced"
+      }
+    ],
+    "witness": {
+      "event": "Fix",
+      "events": [
+        "Assign",
+        "Inspect",
+        "Order",
+        "Fix"
+      ],
+      "expected": "Waiting",
+      "rule": "unchanged",
+      "state": "Waiting",
+      "target": "Serviced"
+    }
+  },
+  {
+    "graph": {
+      "Assigned": {
+        "Inspect": "Diagnosed"
+      },
+      "Diagnosed": {
+        "Fix": "Serviced",
+        "Order": "Waiting",
+        "Scrap": "Scrapped"
+      },
+      "Logged": {
+        "Assign": "Assigned"
+      },
+      "Released": {},
+      "Scrapped": {},
+      "Serviced": {
+        "Scrap": "Scrapped",
+        "Test": "Tested"
+      },
+      "Stocked": {
+        "Fix": "Serviced",
+        "Scrap": "Scrapped"
+      },
+      "Tested": {
+        "Release": "Released"
+      },
+      "Waiting": {
+        "Receive": "Stocked",
+        "Scrap": "Scrapped"
+      }
+    },
+    "samples": [
+      {
+        "event": "Assign",
+        "expected": "Assigned",
+        "got": "Assigned",
+        "ok": true,
+        "state": "Logged"
+      },
+      {
+        "event": "Inspect",
+        "expected": "Diagnosed",
+        "got": "Diagnosed",
+        "ok": true,
+        "state": "Assigned"
+      },
+      {
+        "event": "Inspect",
+        "expected": "Logged",
+        "got": "Logged",
+        "ok": true,
+        "state": "Logged"
+      },
+      {
+        "event": "Scrap",
+        "expected": "Scrapped",
+        "got": "Scrapped",
+        "ok": true,
+        "state": "Waiting"
+      },
+      {
+        "event": "Scrap",
+        "expected": "Scrapped",
+        "got": "Scrapped",
+        "ok": true,
+        "state": "Serviced"
+      }
+    ],
+    "witness": null
+  }
+]

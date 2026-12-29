@@ -1,0 +1,157 @@
+[
+  {
+    "graph": {
+      "Abandoned": {},
+      "Audited": {
+        "Abandon": "Abandoned",
+        "Grant": "Granted",
+        "Reject": "Rejected"
+      },
+      "Collected": {},
+      "Filed": {
+        "Abandon": "Abandoned",
+        "Reject": "Rejected",
+        "Screen": "Screened"
+      },
+      "Granted": {
+        "Print": "Printed"
+      },
+      "Printed": {
+        "Collect": "Collected"
+      },
+      "Proposed": {
+        "Abandon": "Abandoned",
+        "Submit": "Filed"
+      },
+      "Rejected": {
+        "Submit": "Filed"
+      },
+      "Screened": {
+        "Abandon": "Abandoned",
+        "Audit": "Audited",
+        "Grant": "Granted",
+        "Reject": "Rejected"
+      }
+    },
+    "samples": [
+      {
+        "event": "Submit",
+        "expected": "Filed",
+        "got": "Filed",
+        "ok": true,
+        "state": "Proposed"
+      },
+      {
+        "event": "Reject",
+        "expected": "Rejected",
+        "got": "Rejected",
+        "ok": true,
+        "state": "Filed"
+      },
+      {
+        "event": "Screen",
+        "expected": "Proposed",
+        "got": "Proposed",
+        "ok": true,
+        "state": "Proposed"
+      },
+      {
+        "event": "Abandon",
+        "expected": "Abandoned",
+        "got": "Abandoned",
+        "ok": true,
+        "state": "Screened"
+      },
+      {
+        "event": "Abandon",
+        "expected": "Abandoned",
+        "got": "Abandoned",
+        "ok": true,
+        "state": "Audited"
+      }
+    ],
+    "witness": {
+      "event": "Submit",
+      "events": [
+        "Submit",
+        "Reject",
+        "Submit"
+      ],
+      "expected": "Rejected",
+      "rule": "terminal",
+      "state": "Rejected",
+      "target": "Filed"
+    }
+  },
+  {
+    "graph": {
+      "Abandoned": {},
+      "Audited": {
+        "Abandon": "Abandoned",
+        "Grant": "Granted",
+        "Reject": "Rejected"
+      },
+      "Collected": {},
+      "Filed": {
+        "Abandon": "Abandoned",
+        "Reject": "Rejected",
+        "Screen": "Screened"
+      },
+      "Granted": {
+        "Print": "Printed"
+      },
+      "Printed": {
+        "Collect": "Collected"
+      },
+      "Proposed": {
+        "Abandon": "Abandoned",
+        "Submit": "Filed"
+      },
+      "Rejected": {},
+      "Screened": {
+        "Abandon": "Abandoned",
+        "Audit": "Audited",
+        "Grant": "Granted",
+        "Reject": "Rejected"
+      }
+    },
+    "samples": [
+      {
+        "event": "Submit",
+        "expected": "Filed",
+        "got": "Filed",
+        "ok": true,
+        "state": "Proposed"
+      },
+      {
+        "event": "Reject",
+        "expected": "Rejected",
+        "got": "Rejected",
+        "ok": true,
+        "state": "Filed"
+      },
+      {
+        "event": "Screen",
+        "expected": "Proposed",
+        "got": "Proposed",
+        "ok": true,
+        "state": "Proposed"
+      },
+      {
+        "event": "Abandon",
+        "expected": "Abandoned",
+        "got": "Abandoned",
+        "ok": true,
+        "state": "Screened"
+      },
+      {
+        "event": "Abandon",
+        "expected": "Abandoned",
+        "got": "Abandoned",
+        "ok": true,
+        "state": "Audited"
+      }
+    ],
+    "witness": null
+  }
+]

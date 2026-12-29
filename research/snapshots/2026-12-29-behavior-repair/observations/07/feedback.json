@@ -1,0 +1,41 @@
+[
+  {
+    "samples": [
+      {
+        "event": "Submit",
+        "expected": "Filed",
+        "got": "Filed",
+        "ok": true,
+        "state": "Proposed"
+      },
+      {
+        "event": "Reject",
+        "expected": "Rejected",
+        "got": "Rejected",
+        "ok": true,
+        "state": "Filed"
+      },
+      {
+        "event": "Screen",
+        "expected": "Proposed",
+        "got": "Proposed",
+        "ok": true,
+        "state": "Proposed"
+      },
+      {
+        "event": "Abandon",
+        "expected": "Abandoned",
+        "got": "Abandoned",
+        "ok": true,
+        "state": "Screened"
+      },
+      {
+        "event": "Abandon",
+        "expected": "Abandoned",
+        "got": "Abandoned",
+        "ok": true,
+        "state": "Audited"
+      }
+    ]
+  }
+]

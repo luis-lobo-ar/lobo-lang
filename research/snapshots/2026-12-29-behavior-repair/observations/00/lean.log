@@ -1,0 +1,9 @@
+Machine.lean:158:26: error: tactic 'rfl' failed, the left-hand side
+  step State.vExpired Event.vVoid
+is not definitionally equal to the right-hand side
+  expected State.vExpired Event.vVoid
+case vExpired.vVoid
+⊢ step State.vExpired Event.vVoid = expected State.vExpired Event.vVoid
+'Machine.start_ok' does not depend on any axioms
+'Machine.step_ok' depends on axioms: [sorryAx]
+'Machine.all_traces' depends on axioms: [sorryAx]

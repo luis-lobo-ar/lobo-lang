@@ -1,0 +1,392 @@
+[
+  {
+    "event": null,
+    "model": "Available",
+    "observed": "Available",
+    "state": null
+  },
+  {
+    "event": "Reserve",
+    "model": "Reserved",
+    "observed": "Reserved",
+    "state": "Available"
+  },
+  {
+    "event": "Pack",
+    "model": "Available",
+    "observed": "Available",
+    "state": "Available"
+  },
+  {
+    "event": "Collect",
+    "model": "Available",
+    "observed": "Available",
+    "state": "Available"
+  },
+  {
+    "event": "Drop",
+    "model": "Available",
+    "observed": "Available",
+    "state": "Available"
+  },
+  {
+    "event": "Inspect",
+    "model": "Available",
+    "observed": "Available",
+    "state": "Available"
+  },
+  {
+    "event": "Clear",
+    "model": "Available",
+    "observed": "Available",
+    "state": "Available"
+  },
+  {
+    "event": "Lapse",
+    "model": "Available",
+    "observed": "Available",
+    "state": "Available"
+  },
+  {
+    "event": "Void",
+    "model": "Available",
+    "observed": "Available",
+    "state": "Available"
+  },
+  {
+    "event": "Reserve",
+    "model": "Reserved",
+    "observed": "Reserved",
+    "state": "Reserved"
+  },
+  {
+    "event": "Pack",
+    "model": "Packed",
+    "observed": "Packed",
+    "state": "Reserved"
+  },
+  {
+    "event": "Collect",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Reserved"
+  },
+  {
+    "event": "Drop",
+    "model": "Reserved",
+    "observed": "Reserved",
+    "state": "Reserved"
+  },
+  {
+    "event": "Inspect",
+    "model": "Reserved",
+    "observed": "Reserved",
+    "state": "Reserved"
+  },
+  {
+    "event": "Clear",
+    "model": "Reserved",
+    "observed": "Reserved",
+    "state": "Reserved"
+  },
+  {
+    "event": "Lapse",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Reserved"
+  },
+  {
+    "event": "Void",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Reserved"
+  },
+  {
+    "event": "Reserve",
+    "model": "Packed",
+    "observed": "Packed",
+    "state": "Packed"
+  },
+  {
+    "event": "Pack",
+    "model": "Packed",
+    "observed": "Packed",
+    "state": "Packed"
+  },
+  {
+    "event": "Collect",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Packed"
+  },
+  {
+    "event": "Drop",
+    "model": "Packed",
+    "observed": "Packed",
+    "state": "Packed"
+  },
+  {
+    "event": "Inspect",
+    "model": "Packed",
+    "observed": "Packed",
+    "state": "Packed"
+  },
+  {
+    "event": "Clear",
+    "model": "Packed",
+    "observed": "Packed",
+    "state": "Packed"
+  },
+  {
+    "event": "Lapse",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Packed"
+  },
+  {
+    "event": "Void",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Packed"
+  },
+  {
+    "event": "Reserve",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Out"
+  },
+  {
+    "event": "Pack",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Out"
+  },
+  {
+    "event": "Collect",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Out"
+  },
+  {
+    "event": "Drop",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Out"
+  },
+  {
+    "event": "Inspect",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Out"
+  },
+  {
+    "event": "Clear",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Out"
+  },
+  {
+    "event": "Lapse",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Out"
+  },
+  {
+    "event": "Void",
+    "model": "Out",
+    "observed": "Out",
+    "state": "Out"
+  },
+  {
+    "event": "Reserve",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Pack",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Collect",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Drop",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Inspect",
+    "model": "Reviewing",
+    "observed": "Reviewing",
+    "state": "Returned"
+  },
+  {
+    "event": "Clear",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Lapse",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Void",
+    "model": "Returned",
+    "observed": "Returned",
+    "state": "Returned"
+  },
+  {
+    "event": "Reserve",
+    "model": "Reviewing",
+    "observed": "Reviewing",
+    "state": "Reviewing"
+  },
+  {
+    "event": "Pack",
+    "model": "Reviewing",
+    "observed": "Reviewing",
+    "state": "Reviewing"
+  },
+  {
+    "event": "Collect",
+    "model": "Reviewing",
+    "observed": "Reviewing",
+    "state": "Reviewing"
+  },
+  {
+    "event": "Drop",
+    "model": "Reviewing",
+    "observed": "Reviewing",
+    "state": "Reviewing"
+  },
+  {
+    "event": "Inspect",
+    "model": "Reviewing",
+    "observed": "Reviewing",
+    "state": "Reviewing"
+  },
+  {
+    "event": "Clear",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Reviewing"
+  },
+  {
+    "event": "Lapse",
+    "model": "Reviewing",
+    "observed": "Reviewing",
+    "state": "Reviewing"
+  },
+  {
+    "event": "Void",
+    "model": "Reviewing",
+    "observed": "Reviewing",
+    "state": "Reviewing"
+  },
+  {
+    "event": "Reserve",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Closed"
+  },
+  {
+    "event": "Pack",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Closed"
+  },
+  {
+    "event": "Collect",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Closed"
+  },
+  {
+    "event": "Drop",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Closed"
+  },
+  {
+    "event": "Inspect",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Closed"
+  },
+  {
+    "event": "Clear",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Closed"
+  },
+  {
+    "event": "Lapse",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Closed"
+  },
+  {
+    "event": "Void",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Closed"
+  },
+  {
+    "event": "Reserve",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Expired"
+  },
+  {
+    "event": "Pack",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Expired"
+  },
+  {
+    "event": "Collect",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Expired"
+  },
+  {
+    "event": "Drop",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Expired"
+  },
+  {
+    "event": "Inspect",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Expired"
+  },
+  {
+    "event": "Clear",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Expired"
+  },
+  {
+    "event": "Lapse",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Expired"
+  },
+  {
+    "event": "Void",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Expired"
+  }
+]

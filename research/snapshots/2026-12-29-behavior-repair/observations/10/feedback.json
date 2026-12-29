@@ -1,0 +1,249 @@
+[
+  {
+    "graph": {
+      "Accepted": {},
+      "Arrived": {
+        "Accept": "Accepted",
+        "Inspect": "Inspected",
+        "Return": "Returned"
+      },
+      "Booked": {
+        "Load": "Loaded"
+      },
+      "Held": {
+        "Release": "Released",
+        "Report": "Lost",
+        "Return": "Returned"
+      },
+      "Inspected": {
+        "Accept": "Accepted",
+        "Return": "Returned"
+      },
+      "Loaded": {
+        "Depart": "Moving",
+        "Report": "Lost",
+        "Return": "Returned"
+      },
+      "Lost": {},
+      "Moving": {
+        "Arrive": "Arrived",
+        "Hold": "Held",
+        "Report": "Lost"
+      },
+      "Released": {
+        "Arrive": "Arrived",
+        "Report": "Lost"
+      },
+      "Returned": {}
+    },
+    "samples": [
+      {
+        "event": "Load",
+        "expected": "Loaded",
+        "got": "Loaded",
+        "ok": true,
+        "state": "Booked"
+      },
+      {
+        "event": "Release",
+        "expected": "Released",
+        "got": "Released",
+        "ok": true,
+        "state": "Held"
+      },
+      {
+        "event": "Depart",
+        "expected": "Booked",
+        "got": "Booked",
+        "ok": true,
+        "state": "Booked"
+      },
+      {
+        "event": "Return",
+        "expected": "Returned",
+        "got": "Returned",
+        "ok": true,
+        "state": "Arrived"
+      },
+      {
+        "event": "Return",
+        "expected": "Returned",
+        "got": "Returned",
+        "ok": true,
+        "state": "Inspected"
+      }
+    ],
+    "witness": {
+      "event": "Report",
+      "events": [
+        "Load",
+        "Report"
+      ],
+      "expected": "Loaded",
+      "rule": "unchanged",
+      "state": "Loaded",
+      "target": "Lost"
+    }
+  },
+  {
+    "graph": {
+      "Accepted": {},
+      "Arrived": {
+        "Accept": "Accepted",
+        "Inspect": "Inspected",
+        "Return": "Returned"
+      },
+      "Booked": {
+        "Load": "Loaded"
+      },
+      "Held": {
+        "Release": "Released",
+        "Report": "Lost",
+        "Return": "Returned"
+      },
+      "Inspected": {
+        "Accept": "Accepted",
+        "Return": "Returned"
+      },
+      "Loaded": {
+        "Depart": "Moving",
+        "Return": "Returned"
+      },
+      "Lost": {},
+      "Moving": {
+        "Arrive": "Arrived",
+        "Hold": "Held",
+        "Report": "Lost"
+      },
+      "Released": {
+        "Arrive": "Arrived",
+        "Report": "Lost"
+      },
+      "Returned": {}
+    },
+    "samples": [
+      {
+        "event": "Load",
+        "expected": "Loaded",
+        "got": "Loaded",
+        "ok": true,
+        "state": "Booked"
+      },
+      {
+        "event": "Release",
+        "expected": "Released",
+        "got": "Released",
+        "ok": true,
+        "state": "Held"
+      },
+      {
+        "event": "Depart",
+        "expected": "Booked",
+        "got": "Booked",
+        "ok": true,
+        "state": "Booked"
+      },
+      {
+        "event": "Return",
+        "expected": "Returned",
+        "got": "Returned",
+        "ok": true,
+        "state": "Arrived"
+      },
+      {
+        "event": "Return",
+        "expected": "Returned",
+        "got": "Returned",
+        "ok": true,
+        "state": "Inspected"
+      }
+    ],
+    "witness": {
+      "event": "Accept",
+      "events": [
+        "Load",
+        "Depart",
+        "Arrive",
+        "Accept"
+      ],
+      "expected": "Arrived",
+      "rule": "unchanged",
+      "state": "Arrived",
+      "target": "Accepted"
+    }
+  },
+  {
+    "graph": {
+      "Accepted": {},
+      "Arrived": {
+        "Inspect": "Inspected",
+        "Return": "Returned"
+      },
+      "Booked": {
+        "Load": "Loaded"
+      },
+      "Held": {
+        "Release": "Released",
+        "Report": "Lost",
+        "Return": "Returned"
+      },
+      "Inspected": {
+        "Accept": "Accepted",
+        "Return": "Returned"
+      },
+      "Loaded": {
+        "Depart": "Moving",
+        "Return": "Returned"
+      },
+      "Lost": {},
+      "Moving": {
+        "Arrive": "Arrived",
+        "Hold": "Held",
+        "Report": "Lost"
+      },
+      "Released": {
+        "Arrive": "Arrived",
+        "Report": "Lost"
+      },
+      "Returned": {}
+    },
+    "samples": [
+      {
+        "event": "Load",
+        "expected": "Loaded",
+        "got": "Loaded",
+        "ok": true,
+        "state": "Booked"
+      },
+      {
+        "event": "Release",
+        "expected": "Released",
+        "got": "Released",
+        "ok": true,
+        "state": "Held"
+      },
+      {
+        "event": "Depart",
+        "expected": "Booked",
+        "got": "Booked",
+        "ok": true,
+        "state": "Booked"
+      },
+      {
+        "event": "Return",
+        "expected": "Returned",
+        "got": "Returned",
+        "ok": true,
+        "state": "Arrived"
+      },
+      {
+        "event": "Return",
+        "expected": "Returned",
+        "got": "Returned",
+        "ok": true,
+        "state": "Inspected"
+      }
+    ],
+    "witness": null
+  }
+]

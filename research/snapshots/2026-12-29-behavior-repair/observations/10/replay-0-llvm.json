@@ -1,0 +1,20 @@
+[
+  {
+    "event": null,
+    "model": "Booked",
+    "observed": "Booked",
+    "state": null
+  },
+  {
+    "event": "Load",
+    "model": "Loaded",
+    "observed": "Loaded",
+    "state": "Booked"
+  },
+  {
+    "event": "Report",
+    "model": "Lost",
+    "observed": "Lost",
+    "state": "Loaded"
+  }
+]

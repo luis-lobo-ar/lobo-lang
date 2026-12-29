@@ -1,0 +1,26 @@
+[
+  {
+    "event": null,
+    "model": "Available",
+    "observed": "Available",
+    "state": null
+  },
+  {
+    "event": "Reserve",
+    "model": "Reserved",
+    "observed": "Reserved",
+    "state": "Available"
+  },
+  {
+    "event": "Lapse",
+    "model": "Expired",
+    "observed": "Expired",
+    "state": "Reserved"
+  },
+  {
+    "event": "Void",
+    "model": "Closed",
+    "observed": "Closed",
+    "state": "Expired"
+  }
+]

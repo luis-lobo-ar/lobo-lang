@@ -1,5 +1,10 @@
 # Working on Lobo
 
+Decision 0080 completed the [matched behavior repair pilot](research/behavior-repair-2026-12-29.md).
+Preserve registration ddd1b52, 12 scored attempts, local-056, all previous evidence and frozen product.
+Use benchmarks/behavior-repair/evidence.py for offline checks. The graph and trace were bundled.
+A trace-only follow-up is a proposal. No additional model calls or language changes are selected.
+
 Decision 0079 validates the [native order service](verification/fulfillment/README.md) using the
 unchanged preview. Preserve [local-055](research/fulfillment-2026-12-28.md) and earlier receipts.
 Use fresh run directories. Check both the HTTP reply and the stored rows. The domain proof does

@@ -1,0 +1,17 @@
+module workflow;
+variant State { Proposed, Filed, Screened, Audited, Granted, Printed, Collected, Rejected, Abandoned }
+variant Event { Submit, Screen, Audit, Grant, Print, Collect, Reject, Abandon }
+fn initial() -> State { Proposed }
+fn step(state: State, event: Event) -> State {
+  match event {
+    Submit => if state == State::Rejected { Filed } else { if state == State::Proposed { Filed } else { state } },
+    Screen => if state == State::Filed { Screened } else { state },
+    Audit => if state == State::Screened { Audited } else { state },
+    Grant => if state == State::Audited { Granted } else { if state == State::Screened { Granted } else { state } },
+    Print => if state == State::Granted { Printed } else { state },
+    Collect => if state == State::Printed { Collected } else { state },
+    Reject => if state == State::Audited { Rejected } else { if state == State::Screened { Rejected } else { if state == State::Filed { Rejected } else { state } } },
+    Abandon => if state == State::Audited { Abandoned } else { if state == State::Screened { Abandoned } else { if state == State::Filed { Abandoned } else { if state == State::Proposed { Abandoned } else { state } } } }
+  }
+}
+identities { module: "pilot.workflow", State: "pilot.state", Event: "pilot.event", initial: "pilot.initial", step: "pilot.step" }

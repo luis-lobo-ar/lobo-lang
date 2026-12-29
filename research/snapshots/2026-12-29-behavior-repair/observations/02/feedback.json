@@ -1,0 +1,72 @@
+[
+  {
+    "graph": {
+      "Approved": {
+        "Export": "Exported"
+      },
+      "Checked": {
+        "Approve": "Approved",
+        "Deny": "Refused",
+        "Flag": "Escalated",
+        "Withdraw": "Withdrawn"
+      },
+      "Draft": {
+        "File": "Filed",
+        "Withdraw": "Withdrawn"
+      },
+      "Escalated": {
+        "Approve": "Approved",
+        "Deny": "Refused"
+      },
+      "Exported": {
+        "Settle": "Settled"
+      },
+      "Filed": {
+        "Check": "Checked",
+        "Flag": "Escalated",
+        "Withdraw": "Withdrawn"
+      },
+      "Refused": {},
+      "Settled": {},
+      "Withdrawn": {}
+    },
+    "samples": [
+      {
+        "event": "File",
+        "expected": "Filed",
+        "got": "Filed",
+        "ok": true,
+        "state": "Draft"
+      },
+      {
+        "event": "Flag",
+        "expected": "Escalated",
+        "got": "Escalated",
+        "ok": true,
+        "state": "Checked"
+      },
+      {
+        "event": "Check",
+        "expected": "Draft",
+        "got": "Draft",
+        "ok": true,
+        "state": "Draft"
+      },
+      {
+        "event": "Withdraw",
+        "expected": "Withdrawn",
+        "got": "Withdrawn",
+        "ok": true,
+        "state": "Filed"
+      },
+      {
+        "event": "Withdraw",
+        "expected": "Withdrawn",
+        "got": "Withdrawn",
+        "ok": true,
+        "state": "Checked"
+      }
+    ],
+    "witness": null
+  }
+]

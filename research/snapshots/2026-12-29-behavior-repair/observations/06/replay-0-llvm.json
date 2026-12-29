@@ -1,0 +1,26 @@
+[
+  {
+    "event": null,
+    "model": "Proposed",
+    "observed": "Proposed",
+    "state": null
+  },
+  {
+    "event": "Submit",
+    "model": "Filed",
+    "observed": "Filed",
+    "state": "Proposed"
+  },
+  {
+    "event": "Reject",
+    "model": "Rejected",
+    "observed": "Rejected",
+    "state": "Filed"
+  },
+  {
+    "event": "Submit",
+    "model": "Filed",
+    "observed": "Filed",
+    "state": "Rejected"
+  }
+]
