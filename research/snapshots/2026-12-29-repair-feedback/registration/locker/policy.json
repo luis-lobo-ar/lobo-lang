@@ -1,0 +1,61 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Vacant",
+  "step": "pilot.step",
+  "terminal": [
+    "Released"
+  ],
+  "transitions": {
+    "Allocated_Revoke": [
+      "Allocated",
+      "Revoke",
+      "Released"
+    ],
+    "Allocated_Store": [
+      "Allocated",
+      "Store",
+      "Deposited"
+    ],
+    "Collected_Release": [
+      "Collected",
+      "Release",
+      "Released"
+    ],
+    "Deposited_Collect": [
+      "Deposited",
+      "Collect",
+      "Collected"
+    ],
+    "Deposited_Notify": [
+      "Deposited",
+      "Notify",
+      "Notified"
+    ],
+    "Notified_Collect": [
+      "Notified",
+      "Collect",
+      "Collected"
+    ],
+    "Notified_Timeout": [
+      "Notified",
+      "Timeout",
+      "Overdue"
+    ],
+    "Overdue_Remove": [
+      "Overdue",
+      "Remove",
+      "Removed"
+    ],
+    "Removed_Release": [
+      "Removed",
+      "Release",
+      "Released"
+    ],
+    "Vacant_Allocate": [
+      "Vacant",
+      "Allocate",
+      "Allocated"
+    ]
+  }
+}

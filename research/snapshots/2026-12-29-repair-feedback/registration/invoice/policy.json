@@ -1,0 +1,78 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Prepared",
+  "step": "pilot.step",
+  "terminal": [
+    "WrittenOff",
+    "Voided",
+    "Credited"
+  ],
+  "transitions": {
+    "Confirmed_Deposit": [
+      "Confirmed",
+      "Deposit",
+      "Partial"
+    ],
+    "Confirmed_Settle": [
+      "Confirmed",
+      "Settle",
+      "Settled"
+    ],
+    "Confirmed_WriteOff": [
+      "Confirmed",
+      "WriteOff",
+      "WrittenOff"
+    ],
+    "Disputed_Confirm": [
+      "Disputed",
+      "Confirm",
+      "Confirmed"
+    ],
+    "Disputed_Void": [
+      "Disputed",
+      "Void",
+      "Voided"
+    ],
+    "Issued_Confirm": [
+      "Issued",
+      "Confirm",
+      "Confirmed"
+    ],
+    "Issued_Contest": [
+      "Issued",
+      "Contest",
+      "Disputed"
+    ],
+    "Issued_Void": [
+      "Issued",
+      "Void",
+      "Voided"
+    ],
+    "Partial_Settle": [
+      "Partial",
+      "Settle",
+      "Settled"
+    ],
+    "Partial_WriteOff": [
+      "Partial",
+      "WriteOff",
+      "WrittenOff"
+    ],
+    "Prepared_Issue": [
+      "Prepared",
+      "Issue",
+      "Issued"
+    ],
+    "Prepared_Void": [
+      "Prepared",
+      "Void",
+      "Voided"
+    ],
+    "Settled_Credit": [
+      "Settled",
+      "Credit",
+      "Credited"
+    ]
+  }
+}

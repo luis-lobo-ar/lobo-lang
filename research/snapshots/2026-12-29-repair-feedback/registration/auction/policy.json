@@ -1,0 +1,68 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Planned",
+  "step": "pilot.step",
+  "terminal": [
+    "Unsold",
+    "HandedOver",
+    "Cancelled"
+  ],
+  "transitions": {
+    "Awarded_Default": [
+      "Awarded",
+      "Default",
+      "Unsold"
+    ],
+    "Awarded_Invoice": [
+      "Awarded",
+      "Invoice",
+      "Invoiced"
+    ],
+    "Bidding_End": [
+      "Bidding",
+      "End",
+      "Awarded"
+    ],
+    "Invoiced_Default": [
+      "Invoiced",
+      "Default",
+      "Unsold"
+    ],
+    "Invoiced_Pay": [
+      "Invoiced",
+      "Pay",
+      "Paid"
+    ],
+    "Open_Bid": [
+      "Open",
+      "Bid",
+      "Bidding"
+    ],
+    "Open_Cancel": [
+      "Open",
+      "Cancel",
+      "Cancelled"
+    ],
+    "Open_End": [
+      "Open",
+      "End",
+      "Unsold"
+    ],
+    "Paid_Handover": [
+      "Paid",
+      "Handover",
+      "HandedOver"
+    ],
+    "Planned_Cancel": [
+      "Planned",
+      "Cancel",
+      "Cancelled"
+    ],
+    "Planned_Start": [
+      "Planned",
+      "Start",
+      "Open"
+    ]
+  }
+}

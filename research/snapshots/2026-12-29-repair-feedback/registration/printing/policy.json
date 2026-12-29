@@ -1,0 +1,88 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Received",
+  "step": "pilot.step",
+  "terminal": [
+    "Dispatched",
+    "Destroyed",
+    "Rejected"
+  ],
+  "transitions": {
+    "Approved_Queue": [
+      "Approved",
+      "Queue",
+      "Queued"
+    ],
+    "Bound_Destroy": [
+      "Bound",
+      "Destroy",
+      "Destroyed"
+    ],
+    "Bound_Dispatch": [
+      "Bound",
+      "Dispatch",
+      "Dispatched"
+    ],
+    "Printing_Bind": [
+      "Printing",
+      "Bind",
+      "Bound"
+    ],
+    "Printing_Destroy": [
+      "Printing",
+      "Destroy",
+      "Destroyed"
+    ],
+    "Printing_Dispatch": [
+      "Printing",
+      "Dispatch",
+      "Dispatched"
+    ],
+    "Proofing_Approve": [
+      "Proofing",
+      "Approve",
+      "Approved"
+    ],
+    "Proofing_Reject": [
+      "Proofing",
+      "Reject",
+      "Rejected"
+    ],
+    "Proofing_Revise": [
+      "Proofing",
+      "Revise",
+      "Revised"
+    ],
+    "Queued_Destroy": [
+      "Queued",
+      "Destroy",
+      "Destroyed"
+    ],
+    "Queued_Print": [
+      "Queued",
+      "Print",
+      "Printing"
+    ],
+    "Received_Proof": [
+      "Received",
+      "Proof",
+      "Proofing"
+    ],
+    "Received_Reject": [
+      "Received",
+      "Reject",
+      "Rejected"
+    ],
+    "Revised_Approve": [
+      "Revised",
+      "Approve",
+      "Approved"
+    ],
+    "Revised_Reject": [
+      "Revised",
+      "Reject",
+      "Rejected"
+    ]
+  }
+}

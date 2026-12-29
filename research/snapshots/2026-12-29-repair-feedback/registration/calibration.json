@@ -1,0 +1,664 @@
+[
+  {
+    "base": "ca45232c78dea6f9a62b269a0e0248d0d1ca7def660b8ce83854a1bcbeda197a",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 65,
+      "llvm": 65
+    },
+    "passed": {
+      "c": 59,
+      "llvm": 59
+    },
+    "status": "violated",
+    "task": "locker",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Collect",
+        "events": [
+          "Allocate",
+          "Store",
+          "Collect"
+        ],
+        "expected": "Collected",
+        "rule": "Deposited_Collect",
+        "state": "Deposited",
+        "target": "Deposited"
+      },
+      {
+        "event": "Timeout",
+        "events": [
+          "Allocate",
+          "Store",
+          "Timeout"
+        ],
+        "expected": "Deposited",
+        "rule": "unchanged",
+        "state": "Deposited",
+        "target": "Overdue"
+      },
+      {
+        "event": "Allocate",
+        "events": [
+          "Allocate",
+          "Revoke",
+          "Allocate"
+        ],
+        "expected": "Released",
+        "rule": "terminal",
+        "state": "Released",
+        "target": "Allocated"
+      },
+      {
+        "event": "Collect",
+        "events": [
+          "Allocate",
+          "Store",
+          "Timeout",
+          "Collect"
+        ],
+        "expected": "Overdue",
+        "rule": "unchanged",
+        "state": "Overdue",
+        "target": "Collected"
+      },
+      {
+        "event": "Revoke",
+        "events": [
+          "Allocate",
+          "Store",
+          "Notify",
+          "Collect",
+          "Revoke"
+        ],
+        "expected": "Collected",
+        "rule": "unchanged",
+        "state": "Collected",
+        "target": "Released"
+      },
+      {
+        "event": "Release",
+        "events": [
+          "Allocate",
+          "Store",
+          "Timeout",
+          "Remove",
+          "Release"
+        ],
+        "expected": "Released",
+        "rule": "Removed_Release",
+        "state": "Removed",
+        "target": "Removed"
+      }
+    ]
+  },
+  {
+    "base": "afeaa29589ddca8b56d4c5d15510d6845c49530f44223e98bb657f843c787fc6",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 65,
+      "llvm": 65
+    },
+    "passed": {
+      "c": 65,
+      "llvm": 65
+    },
+    "status": "passed",
+    "task": "locker",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "be4b970ea2f18b7ae0a82422e169697700854f39a0024dd4bf47e8a3d26a81d6",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 68,
+      "llvm": 68
+    },
+    "status": "violated",
+    "task": "auction",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "End",
+        "events": [
+          "Start",
+          "End"
+        ],
+        "expected": "Unsold",
+        "rule": "Open_End",
+        "state": "Open",
+        "target": "Awarded"
+      },
+      {
+        "event": "Cancel",
+        "events": [
+          "Start",
+          "Bid",
+          "Cancel"
+        ],
+        "expected": "Bidding",
+        "rule": "unchanged",
+        "state": "Bidding",
+        "target": "Cancelled"
+      },
+      {
+        "event": "Pay",
+        "events": [
+          "Start",
+          "End",
+          "Pay"
+        ],
+        "expected": "Awarded",
+        "rule": "unchanged",
+        "state": "Awarded",
+        "target": "Paid"
+      },
+      {
+        "event": "Start",
+        "events": [
+          "Start",
+          "End",
+          "Default",
+          "Start"
+        ],
+        "expected": "Unsold",
+        "rule": "terminal",
+        "state": "Unsold",
+        "target": "Open"
+      },
+      {
+        "event": "Default",
+        "events": [
+          "Start",
+          "End",
+          "Invoice",
+          "Default"
+        ],
+        "expected": "Unsold",
+        "rule": "Invoiced_Default",
+        "state": "Invoiced",
+        "target": "Cancelled"
+      }
+    ]
+  },
+  {
+    "base": "22f1bfd423ec74138bffafce10696e73d25223fbf6b0501cdad4d6083f779d01",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 73,
+      "llvm": 73
+    },
+    "status": "passed",
+    "task": "auction",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "289d6953704a2c5b6947e10215721890996fdf6f4d16c31273b73e17ec12624f",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 68,
+      "llvm": 68
+    },
+    "status": "violated",
+    "task": "course",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Accept",
+        "events": [
+          "Accept"
+        ],
+        "expected": "Applied",
+        "rule": "unchanged",
+        "state": "Applied",
+        "target": "Enrolled"
+      },
+      {
+        "event": "Offer",
+        "events": [
+          "Queue",
+          "Offer"
+        ],
+        "expected": "Offered",
+        "rule": "Waitlisted_Offer",
+        "state": "Waitlisted",
+        "target": "Waitlisted"
+      },
+      {
+        "event": "Reject",
+        "events": [
+          "Offer",
+          "Reject"
+        ],
+        "expected": "Offered",
+        "rule": "unchanged",
+        "state": "Offered",
+        "target": "Denied"
+      },
+      {
+        "event": "Drop",
+        "events": [
+          "Accept",
+          "Attend",
+          "Drop"
+        ],
+        "expected": "Dropped",
+        "rule": "Attending_Drop",
+        "state": "Attending",
+        "target": "Attending"
+      },
+      {
+        "event": "Drop",
+        "events": [
+          "Accept",
+          "Attend",
+          "Finish",
+          "Drop"
+        ],
+        "expected": "Completed",
+        "rule": "terminal",
+        "state": "Completed",
+        "target": "Dropped"
+      }
+    ]
+  },
+  {
+    "base": "dfdb1e726620d6e7c944e027ea1de9eb9e5989382ea188e7a281b4f6fa0b61f9",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 73,
+      "llvm": 73
+    },
+    "status": "passed",
+    "task": "course",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "a9ec43269fbeadb93b4b853fc2c064b047f1b4badb3e18eecc56f8ca9e3687cc",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 67,
+      "llvm": 67
+    },
+    "status": "violated",
+    "task": "invoice",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Deposit",
+        "events": [
+          "Issue",
+          "Deposit"
+        ],
+        "expected": "Issued",
+        "rule": "unchanged",
+        "state": "Issued",
+        "target": "Partial"
+      },
+      {
+        "event": "Confirm",
+        "events": [
+          "Issue",
+          "Contest",
+          "Confirm"
+        ],
+        "expected": "Confirmed",
+        "rule": "Disputed_Confirm",
+        "state": "Disputed",
+        "target": "Issued"
+      },
+      {
+        "event": "WriteOff",
+        "events": [
+          "Issue",
+          "Contest",
+          "WriteOff"
+        ],
+        "expected": "Disputed",
+        "rule": "unchanged",
+        "state": "Disputed",
+        "target": "WrittenOff"
+      },
+      {
+        "event": "Void",
+        "events": [
+          "Issue",
+          "Deposit",
+          "Void"
+        ],
+        "expected": "Partial",
+        "rule": "unchanged",
+        "state": "Partial",
+        "target": "Voided"
+      },
+      {
+        "event": "Credit",
+        "events": [
+          "Issue",
+          "Confirm",
+          "Settle",
+          "Credit"
+        ],
+        "expected": "Credited",
+        "rule": "Settled_Credit",
+        "state": "Settled",
+        "target": "Settled"
+      },
+      {
+        "event": "Contest",
+        "events": null,
+        "expected": "Credited",
+        "rule": "terminal",
+        "state": "Credited",
+        "target": "Disputed"
+      },
+      {
+        "events": null,
+        "rule": "reachability",
+        "state": "Credited"
+      }
+    ]
+  },
+  {
+    "base": "4f14d87fbe8078326f32b8eb0ff7969471d760c099e3ab470a0487624cee12de",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 73,
+      "llvm": 73
+    },
+    "passed": {
+      "c": 73,
+      "llvm": 73
+    },
+    "status": "passed",
+    "task": "invoice",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "0ac40a047b9515100587ff3e0dc57d7edfece8beae598daa550942493a8afcab",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 91,
+      "llvm": 91
+    },
+    "passed": {
+      "c": 84,
+      "llvm": 84
+    },
+    "status": "violated",
+    "task": "printing",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Queue",
+        "events": [
+          "Queue"
+        ],
+        "expected": "Received",
+        "rule": "unchanged",
+        "state": "Received",
+        "target": "Queued"
+      },
+      {
+        "event": "Approve",
+        "events": [
+          "Proof",
+          "Approve"
+        ],
+        "expected": "Approved",
+        "rule": "Proofing_Approve",
+        "state": "Proofing",
+        "target": "Proofing"
+      },
+      {
+        "event": "Reject",
+        "events": [
+          "Proof",
+          "Revise",
+          "Reject"
+        ],
+        "expected": "Rejected",
+        "rule": "Revised_Reject",
+        "state": "Revised",
+        "target": "Destroyed"
+      },
+      {
+        "event": "Dispatch",
+        "events": [
+          "Queue",
+          "Print",
+          "Dispatch"
+        ],
+        "expected": "Dispatched",
+        "rule": "Printing_Dispatch",
+        "state": "Printing",
+        "target": "Bound"
+      },
+      {
+        "event": "Destroy",
+        "events": [
+          "Proof",
+          "Revise",
+          "Approve",
+          "Destroy"
+        ],
+        "expected": "Approved",
+        "rule": "unchanged",
+        "state": "Approved",
+        "target": "Destroyed"
+      },
+      {
+        "event": "Destroy",
+        "events": [
+          "Queue",
+          "Print",
+          "Bind",
+          "Destroy"
+        ],
+        "expected": "Destroyed",
+        "rule": "Bound_Destroy",
+        "state": "Bound",
+        "target": "Bound"
+      },
+      {
+        "event": "Bind",
+        "events": [
+          "Queue",
+          "Print",
+          "Bind",
+          "Dispatch",
+          "Bind"
+        ],
+        "expected": "Dispatched",
+        "rule": "terminal",
+        "state": "Dispatched",
+        "target": "Bound"
+      }
+    ]
+  },
+  {
+    "base": "7135af1665e14e1148a7480e34ba56fa0d07ea040c7986c9153fff6a83f5023c",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 91,
+      "llvm": 91
+    },
+    "passed": {
+      "c": 91,
+      "llvm": 91
+    },
+    "status": "passed",
+    "task": "printing",
+    "tlc": "exhausted",
+    "violations": []
+  },
+  {
+    "base": "d8408907e7a6ba6a60a8afaafd1b41d887d23095c9ea45ef26b27da887747f62",
+    "broken": true,
+    "correct": false,
+    "error": null,
+    "lean": "unproven",
+    "native": {
+      "c": 91,
+      "llvm": 91
+    },
+    "passed": {
+      "c": 85,
+      "llvm": 85
+    },
+    "status": "violated",
+    "task": "catering",
+    "tlc": "violated",
+    "violations": [
+      {
+        "event": "Cancel",
+        "events": [
+          "Cancel"
+        ],
+        "expected": "Inquiry",
+        "rule": "unchanged",
+        "state": "Inquiry",
+        "target": "Cancelled"
+      },
+      {
+        "event": "Book",
+        "events": [
+          "Quote",
+          "Book"
+        ],
+        "expected": "Booked",
+        "rule": "Quoted_Book",
+        "state": "Quoted",
+        "target": "Quoted"
+      },
+      {
+        "event": "Decline",
+        "events": [
+          "Quote",
+          "Taste",
+          "Decline"
+        ],
+        "expected": "Declined",
+        "rule": "Tasted_Decline",
+        "state": "Tasted",
+        "target": "Cancelled"
+      },
+      {
+        "event": "Cook",
+        "events": [
+          "Quote",
+          "Taste",
+          "Book",
+          "Finalize",
+          "Cook"
+        ],
+        "expected": "Cooking",
+        "rule": "Finalized_Cook",
+        "state": "Finalized",
+        "target": "Served"
+      },
+      {
+        "event": "Cancel",
+        "events": [
+          "Quote",
+          "Taste",
+          "Book",
+          "Finalize",
+          "Cook",
+          "Cancel"
+        ],
+        "expected": "Served",
+        "rule": "unchanged",
+        "state": "Served",
+        "target": "Cancelled"
+      },
+      {
+        "event": "Cancel",
+        "events": null,
+        "expected": "Cancelled",
+        "rule": "Cooking_Cancel",
+        "state": "Cooking",
+        "target": "Cooking"
+      },
+      {
+        "events": null,
+        "rule": "reachability",
+        "state": "Cooking"
+      }
+    ]
+  },
+  {
+    "base": "36f13b0214528a936cc630f3624c85c6b4c434e40bc9c06b1642960e70728c14",
+    "broken": false,
+    "correct": true,
+    "error": null,
+    "lean": "proved",
+    "native": {
+      "c": 91,
+      "llvm": 91
+    },
+    "passed": {
+      "c": 91,
+      "llvm": 91
+    },
+    "status": "passed",
+    "task": "catering",
+    "tlc": "exhausted",
+    "violations": []
+  }
+]

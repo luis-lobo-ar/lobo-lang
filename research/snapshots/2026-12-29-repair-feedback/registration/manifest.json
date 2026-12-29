@@ -1,0 +1,170 @@
+{
+  "baseline": "763056a242475901884bb15cfe044a2f223a7b41",
+  "cli": "601d7a778446c76f8d1df3521d5a72b4a302fd758785f07d533e6ae185230b40",
+  "commands": 16,
+  "compiler": "38605748ea28691e28c9e696d30569c0575c0c4b51d543fb98d715b42ea1d7f8",
+  "format": "lobo.repair.feedback/1",
+  "hard_token_cap": null,
+  "inputs": {
+    "benchmarks/behavior-repair/report.py": "6eb9b66184cf94b03174171efeb139711824bfa0d7092e4e4524457588be6030",
+    "benchmarks/behavior-repair/study.py": "2749e3bfa554f8a446ee09686a64eed1b11bed1bb1c1c725c1501786f74b3b2e",
+    "benchmarks/behavior-repair/test_study.py": "b30f91539e4045454eb5081bde7698a97e96f397748b5aded26d757f1e51d95b",
+    "benchmarks/repair-feedback/test_trial.py": "902bd1df92acc913ae0ddfdd87dae2adc2f323b58c066fb4b4521ffb9a692d23",
+    "benchmarks/repair-feedback/trial.py": "43402b071075614f5925bf161dcc3510f4efe91f438ddf4914475683b75c7c73",
+    "decisions/0080-behavior-repair.md": "0fc0e2db94c590e79b725c5b8170435109faad6c466852a3d0237cab408513af",
+    "decisions/0081-repair-feedback.md": "462e60ef645c5f3b610473fcf24052b56df0d3cc07adfc69640b1573b1a15eec",
+    "research/snapshots/2026-12-29-repair-feedback/registration/auction/control.txt": "20d919ee6947409abf2318a4b8d45de6cd45cb8daf92e2dbe94ffe62d157d340",
+    "research/snapshots/2026-12-29-repair-feedback/registration/auction/graph.txt": "884cb81ea927067e87f5111651c35e796c89a4e76e49eeeb9a70a474c78a79c5",
+    "research/snapshots/2026-12-29-repair-feedback/registration/auction/policy.json": "10da630ed5a667ea2727d5bde2800d0064301e25e3bb87622075bf7c2c512162",
+    "research/snapshots/2026-12-29-repair-feedback/registration/auction/reference.lobo": "dd8693e8ea12c4300ff90a48a661ee2df87190fde33b17b4fc52b08beba890bc",
+    "research/snapshots/2026-12-29-repair-feedback/registration/auction/starter.lobo": "d37c2b49cdf76d61bcbe8f0fb061ba389077c9f70bec41920d59584498f863ed",
+    "research/snapshots/2026-12-29-repair-feedback/registration/auction/trace.txt": "20d919ee6947409abf2318a4b8d45de6cd45cb8daf92e2dbe94ffe62d157d340",
+    "research/snapshots/2026-12-29-repair-feedback/registration/calibration.json": "1db62de379f09c3f60f0414d086acc5f86470d47d1be496ca0e9361a77eae0e2",
+    "research/snapshots/2026-12-29-repair-feedback/registration/catering/control.txt": "3a751dded040976857aad581cd9ebbb54c94e48e8269f6093eb8af5ac7e835fa",
+    "research/snapshots/2026-12-29-repair-feedback/registration/catering/graph.txt": "4f760a21eab802e488928dff092a218ec01746db5cf94a85576cf4b862cf6630",
+    "research/snapshots/2026-12-29-repair-feedback/registration/catering/policy.json": "28c2c718a8646b1e0ee0a68a91f96b482469f5de70c532df0d449c57b106bf6f",
+    "research/snapshots/2026-12-29-repair-feedback/registration/catering/reference.lobo": "4bf952b928556f115f323809ee323ff018cd82275e8bda342133e4a4b66c6252",
+    "research/snapshots/2026-12-29-repair-feedback/registration/catering/starter.lobo": "e2718c880d51d79778ff10b203dc77d3e8f28878e4e4ef696323d61ffbb59655",
+    "research/snapshots/2026-12-29-repair-feedback/registration/catering/trace.txt": "3a751dded040976857aad581cd9ebbb54c94e48e8269f6093eb8af5ac7e835fa",
+    "research/snapshots/2026-12-29-repair-feedback/registration/check.py": "2e740ba7058afcc7e0b14568bcabf0eb361a4e90196ad2059a52d951c922d2d6",
+    "research/snapshots/2026-12-29-repair-feedback/registration/course/control.txt": "cbb6dad142424d736fd407a3c0b90fe40d6bf16e61ef35156e8a2c85431515f7",
+    "research/snapshots/2026-12-29-repair-feedback/registration/course/graph.txt": "be9825229a8eb61e9f2311f1fad7993030117e6eba620e2e3ad781c2ff7e4df1",
+    "research/snapshots/2026-12-29-repair-feedback/registration/course/policy.json": "1df5b81e95f82be38f630673f59d181366ae72ef1789dd609cb441671140d987",
+    "research/snapshots/2026-12-29-repair-feedback/registration/course/reference.lobo": "b0019df0ae088f1c0227b777b2f151da9cefe00ecf51d9dd9275550d7edf5b4d",
+    "research/snapshots/2026-12-29-repair-feedback/registration/course/starter.lobo": "d15f9ac0047f047aff582f5f1698266451c6f56c833de768c69c10b50e91cff8",
+    "research/snapshots/2026-12-29-repair-feedback/registration/course/trace.txt": "cbb6dad142424d736fd407a3c0b90fe40d6bf16e61ef35156e8a2c85431515f7",
+    "research/snapshots/2026-12-29-repair-feedback/registration/invoice/control.txt": "3ff1eb991eae1b79c51e5723805fba1f3ad770b52c0ab2f24579933fd0f50366",
+    "research/snapshots/2026-12-29-repair-feedback/registration/invoice/graph.txt": "7cf608edc52fcca7bcf207c4680e4abb2686b548c22e08df0a64e380efb9941a",
+    "research/snapshots/2026-12-29-repair-feedback/registration/invoice/policy.json": "b9c7aeebfb3d9b254e2863f8aa328325f7874418f1953653b3a362ed72d394ba",
+    "research/snapshots/2026-12-29-repair-feedback/registration/invoice/reference.lobo": "952a28dc828541eaeb18d07aa0b582c08ac0752bbce248c57494a897aa4ad651",
+    "research/snapshots/2026-12-29-repair-feedback/registration/invoice/starter.lobo": "04f0d4eabcb877b24dc25b0d9fb5c65b83ce26c47b5ed63fcf17e680f03f4073",
+    "research/snapshots/2026-12-29-repair-feedback/registration/invoice/trace.txt": "3ff1eb991eae1b79c51e5723805fba1f3ad770b52c0ab2f24579933fd0f50366",
+    "research/snapshots/2026-12-29-repair-feedback/registration/locker/control.txt": "7b175fc3005d785e09d2c992827075375bcc29b84b9fdec25ab09995a509ffee",
+    "research/snapshots/2026-12-29-repair-feedback/registration/locker/graph.txt": "836a5f30bd3d4a256f11bc371e8326eac20ea77699112b29382c023df1e257ff",
+    "research/snapshots/2026-12-29-repair-feedback/registration/locker/policy.json": "1fca06de789201603d91e98b82f9e163e88512e8a9521bd021b9dce32335a7f3",
+    "research/snapshots/2026-12-29-repair-feedback/registration/locker/reference.lobo": "2233a7af768801c7abe7458c56c3025279f56803f5a36d3f3318fe9e2f627132",
+    "research/snapshots/2026-12-29-repair-feedback/registration/locker/starter.lobo": "4cd38b72ee155287795b764ddb7319b8a40fc07a4d4345422d53f5bca6728001",
+    "research/snapshots/2026-12-29-repair-feedback/registration/locker/trace.txt": "7b175fc3005d785e09d2c992827075375bcc29b84b9fdec25ab09995a509ffee",
+    "research/snapshots/2026-12-29-repair-feedback/registration/preflight.json": "e9c5831a8c8120defa508574736881ee6fb5b4886e6d40625ab02be95a5a82dd",
+    "research/snapshots/2026-12-29-repair-feedback/registration/printing/control.txt": "c14adf09bdc8bc2429cd35da0c8c1796618cfdbbe38370c57c5fc0af0e422725",
+    "research/snapshots/2026-12-29-repair-feedback/registration/printing/graph.txt": "abd216803dca01123d9c758701ffddf06cc13bef1d90943b0b4c40079794f7d6",
+    "research/snapshots/2026-12-29-repair-feedback/registration/printing/policy.json": "f3e135438a6deb4f1209282f9137f2092bcc85f7e2eecf4520bde3dc4a0f93dc",
+    "research/snapshots/2026-12-29-repair-feedback/registration/printing/reference.lobo": "bd531791bb35c2b13c1ddd7acc2757886e0b6da0293282abe120e17cffc4e908",
+    "research/snapshots/2026-12-29-repair-feedback/registration/printing/starter.lobo": "825395f2ff68581c457f92ff3ddba10c5346efc0f1795717032650d49d693d4d",
+    "research/snapshots/2026-12-29-repair-feedback/registration/printing/trace.txt": "c14adf09bdc8bc2429cd35da0c8c1796618cfdbbe38370c57c5fc0af0e422725",
+    "verification/behavior/contracts.py": "895c23819d84ab44e82b7340676d312d2870360e4004244ecf5703547c7bbc8e",
+    "verification/behavior/explorer.html.in": "dc4372aa5ccb25411c20a78dc12bc66602ed1c82a8a9686c2768a84dc8f87d09",
+    "verification/behavior/generate.py": "053336f1b6bbfddb65bb28f804e3cee8725af254382a2949e77376ca08de8ac4",
+    "verification/behavior/lobo-verify": "29578dfacefd7d971bebc5963b915ffa13ca5c8b71b5c6b01ab2d04f1a499f63",
+    "verification/behavior/machine.py": "c3c33e5af92917d9235d4a6007ecafeeca7cc631e67ecd7a9c19d3805d42ecb3",
+    "verification/behavior/test_behavior.py": "d253b7ed62458fa37506badc4fc398405305bd42f5ae21deb124de94dea5b169",
+    "verification/behavior/test_typestate.py": "6093be8bd1291ecc884a3170db0a468f6864e9b8d692981ffcec17fa078ec80c",
+    "verification/behavior/views.py": "851c076077bccc3f5732fc87b48c321b18f748a67e4bda007ca17f77740fcce7"
+  },
+  "invocation": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "--skip-git-repo-check",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "multi_agent_v2",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "memories",
+    "-m",
+    "gpt-5.6-luna",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-"
+  ],
+  "model": "gpt-5.6-luna",
+  "prior_protected": 264,
+  "reasoning": "high",
+  "schedule": [
+    {
+      "arm": "control",
+      "task": "locker"
+    },
+    {
+      "arm": "graph",
+      "task": "locker"
+    },
+    {
+      "arm": "trace",
+      "task": "locker"
+    },
+    {
+      "arm": "control",
+      "task": "auction"
+    },
+    {
+      "arm": "trace",
+      "task": "auction"
+    },
+    {
+      "arm": "graph",
+      "task": "auction"
+    },
+    {
+      "arm": "graph",
+      "task": "course"
+    },
+    {
+      "arm": "control",
+      "task": "course"
+    },
+    {
+      "arm": "trace",
+      "task": "course"
+    },
+    {
+      "arm": "graph",
+      "task": "invoice"
+    },
+    {
+      "arm": "trace",
+      "task": "invoice"
+    },
+    {
+      "arm": "control",
+      "task": "invoice"
+    },
+    {
+      "arm": "trace",
+      "task": "printing"
+    },
+    {
+      "arm": "control",
+      "task": "printing"
+    },
+    {
+      "arm": "graph",
+      "task": "printing"
+    },
+    {
+      "arm": "trace",
+      "task": "catering"
+    },
+    {
+      "arm": "graph",
+      "task": "catering"
+    },
+    {
+      "arm": "control",
+      "task": "catering"
+    }
+  ],
+  "seconds": 120,
+  "submissions": 6
+}

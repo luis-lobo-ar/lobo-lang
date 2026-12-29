@@ -1,0 +1,84 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Applied",
+  "step": "pilot.step",
+  "terminal": [
+    "Completed",
+    "Dropped",
+    "Denied",
+    "Lapsed"
+  ],
+  "transitions": {
+    "Applied_Drop": [
+      "Applied",
+      "Drop",
+      "Dropped"
+    ],
+    "Applied_Offer": [
+      "Applied",
+      "Offer",
+      "Offered"
+    ],
+    "Applied_Queue": [
+      "Applied",
+      "Queue",
+      "Waitlisted"
+    ],
+    "Applied_Reject": [
+      "Applied",
+      "Reject",
+      "Denied"
+    ],
+    "Attending_Drop": [
+      "Attending",
+      "Drop",
+      "Dropped"
+    ],
+    "Attending_Finish": [
+      "Attending",
+      "Finish",
+      "Completed"
+    ],
+    "Enrolled_Attend": [
+      "Enrolled",
+      "Attend",
+      "Attending"
+    ],
+    "Enrolled_Drop": [
+      "Enrolled",
+      "Drop",
+      "Dropped"
+    ],
+    "Offered_Accept": [
+      "Offered",
+      "Accept",
+      "Enrolled"
+    ],
+    "Offered_Drop": [
+      "Offered",
+      "Drop",
+      "Dropped"
+    ],
+    "Offered_Expire": [
+      "Offered",
+      "Expire",
+      "Lapsed"
+    ],
+    "Waitlisted_Drop": [
+      "Waitlisted",
+      "Drop",
+      "Dropped"
+    ],
+    "Waitlisted_Offer": [
+      "Waitlisted",
+      "Offer",
+      "Offered"
+    ],
+    "Waitlisted_Reject": [
+      "Waitlisted",
+      "Reject",
+      "Denied"
+    ]
+  }
+}

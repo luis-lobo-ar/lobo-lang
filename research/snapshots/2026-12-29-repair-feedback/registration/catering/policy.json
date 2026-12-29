@@ -1,0 +1,83 @@
+{
+  "format": "lobo.machine/1",
+  "initial": "pilot.initial",
+  "start": "Inquiry",
+  "step": "pilot.step",
+  "terminal": [
+    "Cleared",
+    "Declined",
+    "Cancelled"
+  ],
+  "transitions": {
+    "Booked_Cancel": [
+      "Booked",
+      "Cancel",
+      "Cancelled"
+    ],
+    "Booked_Finalize": [
+      "Booked",
+      "Finalize",
+      "Finalized"
+    ],
+    "Cooking_Cancel": [
+      "Cooking",
+      "Cancel",
+      "Cancelled"
+    ],
+    "Cooking_Serve": [
+      "Cooking",
+      "Serve",
+      "Served"
+    ],
+    "Finalized_Cancel": [
+      "Finalized",
+      "Cancel",
+      "Cancelled"
+    ],
+    "Finalized_Cook": [
+      "Finalized",
+      "Cook",
+      "Cooking"
+    ],
+    "Inquiry_Decline": [
+      "Inquiry",
+      "Decline",
+      "Declined"
+    ],
+    "Inquiry_Quote": [
+      "Inquiry",
+      "Quote",
+      "Quoted"
+    ],
+    "Quoted_Book": [
+      "Quoted",
+      "Book",
+      "Booked"
+    ],
+    "Quoted_Decline": [
+      "Quoted",
+      "Decline",
+      "Declined"
+    ],
+    "Quoted_Taste": [
+      "Quoted",
+      "Taste",
+      "Tasted"
+    ],
+    "Served_Clear": [
+      "Served",
+      "Clear",
+      "Cleared"
+    ],
+    "Tasted_Book": [
+      "Tasted",
+      "Book",
+      "Booked"
+    ],
+    "Tasted_Decline": [
+      "Tasted",
+      "Decline",
+      "Declined"
+    ]
+  }
+}
