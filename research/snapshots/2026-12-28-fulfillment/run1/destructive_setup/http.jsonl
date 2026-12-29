@@ -1,0 +1,14 @@
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_restart_and_retry"}
+{"body": "{\"id\":\"42\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/42", "status": 201, "test": "test_restart_and_retry"}
+{"actual_head": [42, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_restart_and_retry"}
+{"body": "{\"id\":\"42\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/42/pay", "status": 200, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_restart_and_retry"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/42/pay", "status": 409, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"after": "Paid", "before": "Paid", "event": "Pay", "test": "test_restart_and_retry"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/42", "status": 409, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"completed": 4, "test": "test_restart_and_retry"}
+{"actual_head": null, "entries": 2, "rows": 0, "test": "test_restart_and_retry"}

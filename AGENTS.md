@@ -1,5 +1,10 @@
 # Working on Lobo
 
+Decision 0079 validates the [native order service](verification/fulfillment/README.md) using the
+unchanged preview. Preserve [local-055](research/fulfillment-2026-12-28.md) and earlier receipts.
+Use fresh run directories. Check both the HTTP reply and the stored rows. The domain proof does
+not establish routing, transaction or persistence correctness. Keep the pinned root README intact.
+
 Decision 0078 authorizes the [standalone verification preview](verification/behavior/README.md) on the
 experimental branch. Use its demo and tests with pinned tools and new output directories. Keep the
 [behavior evidence](research/behavioral-verification-2026-12-28.md), prior research and tested skills intact.

@@ -1,0 +1,12 @@
+{
+  "base": "43fd176445a9c05d6590d25ab91c4171a6cca1e164bf71ebecf5c9c144577743",
+  "event": "Ship",
+  "events": [
+    "Pay",
+    "Ship"
+  ],
+  "expected": "Shipped",
+  "rule": "paid_shipping",
+  "state": "Paid",
+  "target": "Delivered"
+}

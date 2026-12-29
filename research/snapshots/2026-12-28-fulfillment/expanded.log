@@ -1,0 +1,42 @@
+test_all_pairs (__main__.Orders.test_all_pairs) ... ok
+test_audit_write_failure_rolls_back (__main__.Orders.test_audit_write_failure_rolls_back) ... ok
+test_commit_blocked_by_reader (__main__.Orders.test_commit_blocked_by_reader) ... ok
+test_corrupt_state (__main__.Orders.test_corrupt_state) ... ok
+test_http_boundaries (__main__.Orders.test_http_boundaries) ... FAIL
+test_isolation (__main__.Orders.test_isolation) ... ok
+test_paid_shipping (__main__.Orders.test_paid_shipping) ... ok
+test_read_grant_does_not_authorize_server (__main__.Orders.test_read_grant_does_not_authorize_server) ... ok
+test_restart_and_retry (__main__.Orders.test_restart_and_retry) ... ok
+test_retry_after_unread_reply (__main__.Orders.test_retry_after_unread_reply) ... ok
+test_unknown_or_read_never_mutates (__main__.Orders.test_unknown_or_read_never_mutates) ... FAIL
+
+======================================================================
+FAIL: test_http_boundaries (__main__.Orders.test_http_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 236, in test_http_boundaries
+    self.request("HEAD",path+"/ship",405)
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 120, in request
+    self.assertEqual(response.getheader("Allow"),"POST" if path.count("/")==3 else "GET, HEAD, POST")
+AssertionError: 'GET, HEAD, POST' != 'POST'
+- GET, HEAD, POST
++ POST
+
+
+======================================================================
+FAIL: test_unknown_or_read_never_mutates (__main__.Orders.test_unknown_or_read_never_mutates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 244, in test_unknown_or_read_never_mutates
+    self.request("GET","/orders/1/pay",405)
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 120, in request
+    self.assertEqual(response.getheader("Allow"),"POST" if path.count("/")==3 else "GET, HEAD, POST")
+AssertionError: 'GET, HEAD, POST' != 'POST'
+- GET, HEAD, POST
++ POST
+
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.301s
+
+FAILED (failures=2)

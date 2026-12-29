@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order fulfillment | Lobo verification</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#153245;background:#f8fafc;margin:0}
+main{margin:auto;max-width:1080px;padding:2rem 4vw 4rem}small,header{font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#4c6578;font-size:12px}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #cfdee8;padding-bottom:1rem}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.13;margin:1.2rem 0 .6rem}
+p{margin:.45rem 0;color:#4c6578}svg{display:block;width:100%;height:auto;max-height:280px}
+.active path,.active polygon{fill:#114d5b;stroke:#114d5b}.active text{fill:white}
+.edge.route path{stroke:#d5640b;stroke-width:3}.edge.route text{fill:#a84302;font-weight:bold}
+.edge.route polygon{fill:#d5640b;stroke:#d5640b}.portrait{display:none}
+section{border:1px solid #cbdce6;background:white;border-radius:13px;padding:1.3rem;margin:1.1rem 0}
+h2{font-size:1.25rem;margin:.1rem 0 .75rem}button,select{font:inherit;color:#144354;background:white;border:1px solid #a1bdca;border-radius:7px;padding:.4rem .85rem;cursor:pointer}
+button.chosen{color:white;background:#114d5b}button:focus-visible,select:focus-visible{outline:3px solid #e99241}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:.9rem;margin:1.2rem 0 .3rem}
+strong{display:block;font-size:1.28rem}code{font:14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.output{background:#edf4f7;border-radius:6px;padding:.7rem}summary{cursor:pointer;font-weight:600}
+li{padding:.4rem}li::marker{color:#138167}
+@media(max-width:740px){.portrait{display:block}.states{display:none}svg{max-height:315px}main{padding-top:1rem}
+.grid{grid-template-columns:1fr 1fr}.grid div:first-child{grid-column:1/-1}section{padding:1rem}#body{white-space:pre-wrap}button{padding:.45rem .64rem}select{width:100%}header{font-size:10px}strong{font-size:1.1rem}}
+</style>
+<main>
+<header><span>Lobo / Verification</span><span>Native C + LLVM</span></header>
+<h1>Order fulfillment</h1>
+<p id="totals"></p>
+<div class="states"><svg width="699pt" height="213pt"
+ viewBox="0.00 0.00 699.00 213.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="states-graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 188.2)">
+<title>Machine</title>
+<polygon fill="#f8fafc" stroke="transparent" points="-25.2,25.2 -25.2,-188.2 673.8,-188.2 673.8,25.2 -25.2,25.2"/>
+<!-- __init -->
+<g id="states-node1" class="node">
+<title>__init</title>
+<ellipse fill="#e1f4fa" stroke="#235569" cx="1.8" cy="-50" rx="1.8" ry="1.8"/>
+</g>
+<!-- Pending -->
+<g id="states-node2" class="node">
+<title>Pending</title>
+<path fill="#e1f4fa" stroke="#235569" d="M99.6,-68C99.6,-68 52.6,-68 52.6,-68 46.6,-68 40.6,-62 40.6,-56 40.6,-56 40.6,-44 40.6,-44 40.6,-38 46.6,-32 52.6,-32 52.6,-32 99.6,-32 99.6,-32 105.6,-32 111.6,-38 111.6,-44 111.6,-44 111.6,-56 111.6,-56 111.6,-62 105.6,-68 99.6,-68"/>
+<text text-anchor="middle" x="76.1" y="-46.3" font-family="sans-serif" font-size="14.00">Pending</text>
+</g>
+<!-- __init&#45;&gt;Pending -->
+<g id="states-edge1" class="edge">
+<title>__init&#45;&gt;Pending</title>
+<path fill="none" stroke="#235569" d="M3.61,-50C6.62,-50 17.63,-50 30.13,-50"/>
+<polygon fill="#235569" stroke="#235569" points="30.35,-53.5 40.35,-50 30.35,-46.5 30.35,-53.5"/>
+</g>
+<!-- Paid -->
+<g id="states-node3" class="node">
+<title>Paid</title>
+<path fill="#e1f4fa" stroke="#235569" d="M259.1,-116C259.1,-116 229.1,-116 229.1,-116 223.1,-116 217.1,-110 217.1,-104 217.1,-104 217.1,-92 217.1,-92 217.1,-86 223.1,-80 229.1,-80 229.1,-80 259.1,-80 259.1,-80 265.1,-80 271.1,-86 271.1,-92 271.1,-92 271.1,-104 271.1,-104 271.1,-110 265.1,-116 259.1,-116"/>
+<text text-anchor="middle" x="244.1" y="-94.3" font-family="sans-serif" font-size="14.00">Paid</text>
+</g>
+<!-- Pending&#45;&gt;Paid -->
+<g id="states-edge2" class="edge">
+<title>Pending&#45;&gt;Paid</title>
+<path fill="none" stroke="#235569" d="M111.9,-60.06C139.84,-68.14 178.94,-79.45 207.17,-87.61"/>
+<polygon fill="#235569" stroke="#235569" points="206.47,-91.05 217.04,-90.47 208.41,-84.33 206.47,-91.05"/>
+<text text-anchor="middle" x="155.6" y="-82.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Pay </text>
+</g>
+<!-- Cancelled -->
+<g id="states-node4" class="node">
+<title>Cancelled</title>
+<path fill="#daf5e3" stroke="#235569" d="M272.6,-40C272.6,-40 215.6,-40 215.6,-40 209.6,-40 203.6,-34 203.6,-28 203.6,-28 203.6,-16 203.6,-16 203.6,-10 209.6,-4 215.6,-4 215.6,-4 272.6,-4 272.6,-4 278.6,-4 284.6,-10 284.6,-16 284.6,-16 284.6,-28 284.6,-28 284.6,-34 278.6,-40 272.6,-40"/>
+<path fill="none" stroke="#235569" d="M276.6,-44C276.6,-44 211.6,-44 211.6,-44 205.6,-44 199.6,-38 199.6,-32 199.6,-32 199.6,-12 199.6,-12 199.6,-6 205.6,0 211.6,0 211.6,0 276.6,0 276.6,0 282.6,0 288.6,-6 288.6,-12 288.6,-12 288.6,-32 288.6,-32 288.6,-38 282.6,-44 276.6,-44"/>
+<text text-anchor="middle" x="244.1" y="-18.3" font-family="sans-serif" font-size="14.00">Cancelled</text>
+</g>
+<!-- Pending&#45;&gt;Cancelled -->
+<g id="states-edge3" class="edge">
+<title>Pending&#45;&gt;Cancelled</title>
+<path fill="none" stroke="#235569" d="M111.85,-33.49C117.67,-31.3 123.72,-29.34 129.6,-28 148.84,-23.6 170.37,-21.72 189.47,-21.07"/>
+<polygon fill="#235569" stroke="#235569" points="189.59,-24.57 199.5,-20.83 189.42,-17.57 189.59,-24.57"/>
+<text text-anchor="middle" x="155.6" y="-31.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Cancel </text>
+</g>
+<!-- Shipped -->
+<g id="states-node5" class="node">
+<title>Shipped</title>
+<path fill="#e1f4fa" stroke="#235569" d="M448.1,-159C448.1,-159 402.1,-159 402.1,-159 396.1,-159 390.1,-153 390.1,-147 390.1,-147 390.1,-135 390.1,-135 390.1,-129 396.1,-123 402.1,-123 402.1,-123 448.1,-123 448.1,-123 454.1,-123 460.1,-129 460.1,-135 460.1,-135 460.1,-147 460.1,-147 460.1,-153 454.1,-159 448.1,-159"/>
+<text text-anchor="middle" x="425.1" y="-137.3" font-family="sans-serif" font-size="14.00">Shipped</text>
+</g>
+<!-- Paid&#45;&gt;Shipped -->
+<g id="states-edge4" class="edge">
+<title>Paid&#45;&gt;Shipped</title>
+<path fill="none" stroke="#235569" d="M271.13,-104.25C299.72,-111.12 346.12,-122.27 380.33,-130.49"/>
+<polygon fill="#235569" stroke="#235569" points="379.54,-133.89 390.08,-132.83 381.17,-127.09 379.54,-133.89"/>
+<text text-anchor="middle" x="334.6" y="-128.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Ship </text>
+</g>
+<!-- Refunded -->
+<g id="states-node6" class="node">
+<title>Refunded</title>
+<path fill="#daf5e3" stroke="#235569" d="M453.6,-83C453.6,-83 396.6,-83 396.6,-83 390.6,-83 384.6,-77 384.6,-71 384.6,-71 384.6,-59 384.6,-59 384.6,-53 390.6,-47 396.6,-47 396.6,-47 453.6,-47 453.6,-47 459.6,-47 465.6,-53 465.6,-59 465.6,-59 465.6,-71 465.6,-71 465.6,-77 459.6,-83 453.6,-83"/>
+<path fill="none" stroke="#235569" d="M457.6,-87C457.6,-87 392.6,-87 392.6,-87 386.6,-87 380.6,-81 380.6,-75 380.6,-75 380.6,-55 380.6,-55 380.6,-49 386.6,-43 392.6,-43 392.6,-43 457.6,-43 457.6,-43 463.6,-43 469.6,-49 469.6,-55 469.6,-55 469.6,-75 469.6,-75 469.6,-81 463.6,-87 457.6,-87"/>
+<text text-anchor="middle" x="425.1" y="-61.3" font-family="sans-serif" font-size="14.00">Refunded</text>
+</g>
+<!-- Paid&#45;&gt;Refunded -->
+<g id="states-edge5" class="edge">
+<title>Paid&#45;&gt;Refunded</title>
+<path fill="none" stroke="#235569" d="M271.31,-83.99C281.96,-78.96 294.57,-73.85 306.6,-71 327,-66.17 349.92,-64.25 370.07,-63.68"/>
+<polygon fill="#235569" stroke="#235569" points="370.39,-67.18 380.32,-63.5 370.26,-60.18 370.39,-67.18"/>
+<text text-anchor="middle" x="334.6" y="-74.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Refund </text>
+</g>
+<!-- Delivered -->
+<g id="states-node7" class="node">
+<title>Delivered</title>
+<path fill="#daf5e3" stroke="#235569" d="M632.6,-159C632.6,-159 576.6,-159 576.6,-159 570.6,-159 564.6,-153 564.6,-147 564.6,-147 564.6,-135 564.6,-135 564.6,-129 570.6,-123 576.6,-123 576.6,-123 632.6,-123 632.6,-123 638.6,-123 644.6,-129 644.6,-135 644.6,-135 644.6,-147 644.6,-147 644.6,-153 638.6,-159 632.6,-159"/>
+<path fill="none" stroke="#235569" d="M636.6,-163C636.6,-163 572.6,-163 572.6,-163 566.6,-163 560.6,-157 560.6,-151 560.6,-151 560.6,-131 560.6,-131 560.6,-125 566.6,-119 572.6,-119 572.6,-119 636.6,-119 636.6,-119 642.6,-119 648.6,-125 648.6,-131 648.6,-131 648.6,-151 648.6,-151 648.6,-157 642.6,-163 636.6,-163"/>
+<text text-anchor="middle" x="604.6" y="-137.3" font-family="sans-serif" font-size="14.00">Delivered</text>
+</g>
+<!-- Shipped&#45;&gt;Delivered -->
+<g id="states-edge6" class="edge">
+<title>Shipped&#45;&gt;Delivered</title>
+<path fill="none" stroke="#235569" d="M460.32,-141C485.83,-141 521.14,-141 550.32,-141"/>
+<polygon fill="#235569" stroke="#235569" points="550.36,-144.5 560.36,-141 550.36,-137.5 550.36,-144.5"/>
+<text text-anchor="middle" x="515.1" y="-144.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Deliver </text>
+</g>
+</g>
+</svg>
+</div><div class="portrait"><svg width="305pt" height="412pt"
+ viewBox="0.00 0.00 304.90 412.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="portrait-graph0" class="graph" transform="scale(1 1) rotate(0) translate(25.2 386.8)">
+<title>Machine</title>
+<polygon fill="#f8fafc" stroke="transparent" points="-25.2,25.2 -25.2,-386.8 279.7,-386.8 279.7,25.2 -25.2,25.2"/>
+<!-- __init -->
+<g id="portrait-node1" class="node">
+<title>__init</title>
+<ellipse fill="#e1f4fa" stroke="#235569" cx="156" cy="-359.8" rx="1.8" ry="1.8"/>
+</g>
+<!-- Pending -->
+<g id="portrait-node2" class="node">
+<title>Pending</title>
+<path fill="#e1f4fa" stroke="#235569" d="M179.5,-321C179.5,-321 132.5,-321 132.5,-321 126.5,-321 120.5,-315 120.5,-309 120.5,-309 120.5,-297 120.5,-297 120.5,-291 126.5,-285 132.5,-285 132.5,-285 179.5,-285 179.5,-285 185.5,-285 191.5,-291 191.5,-297 191.5,-297 191.5,-309 191.5,-309 191.5,-315 185.5,-321 179.5,-321"/>
+<text text-anchor="middle" x="156" y="-299.3" font-family="sans-serif" font-size="14.00">Pending</text>
+</g>
+<!-- __init&#45;&gt;Pending -->
+<g id="portrait-edge1" class="edge">
+<title>__init&#45;&gt;Pending</title>
+<path fill="none" stroke="#235569" d="M156,-357.85C156,-354.49 156,-342.73 156,-331.05"/>
+<polygon fill="#235569" stroke="#235569" points="159.5,-331.02 156,-321.02 152.5,-331.02 159.5,-331.02"/>
+</g>
+<!-- Paid -->
+<g id="portrait-node3" class="node">
+<title>Paid</title>
+<path fill="#e1f4fa" stroke="#235569" d="M117,-230C117,-230 87,-230 87,-230 81,-230 75,-224 75,-218 75,-218 75,-206 75,-206 75,-200 81,-194 87,-194 87,-194 117,-194 117,-194 123,-194 129,-200 129,-206 129,-206 129,-218 129,-218 129,-224 123,-230 117,-230"/>
+<text text-anchor="middle" x="102" y="-208.3" font-family="sans-serif" font-size="14.00">Paid</text>
+</g>
+<!-- Pending&#45;&gt;Paid -->
+<g id="portrait-edge2" class="edge">
+<title>Pending&#45;&gt;Paid</title>
+<path fill="none" stroke="#235569" d="M145.17,-284.97C141.58,-279.27 137.59,-272.88 134,-267 128.44,-257.89 122.45,-247.84 117.17,-238.91"/>
+<polygon fill="#235569" stroke="#235569" points="120.07,-236.93 111.97,-230.09 114.03,-240.49 120.07,-236.93"/>
+<text text-anchor="middle" x="149.5" y="-255.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Pay </text>
+</g>
+<!-- Cancelled -->
+<g id="portrait-node4" class="node">
+<title>Cancelled</title>
+<path fill="#daf5e3" stroke="#235569" d="M238.5,-230C238.5,-230 181.5,-230 181.5,-230 175.5,-230 169.5,-224 169.5,-218 169.5,-218 169.5,-206 169.5,-206 169.5,-200 175.5,-194 181.5,-194 181.5,-194 238.5,-194 238.5,-194 244.5,-194 250.5,-200 250.5,-206 250.5,-206 250.5,-218 250.5,-218 250.5,-224 244.5,-230 238.5,-230"/>
+<path fill="none" stroke="#235569" d="M242.5,-234C242.5,-234 177.5,-234 177.5,-234 171.5,-234 165.5,-228 165.5,-222 165.5,-222 165.5,-202 165.5,-202 165.5,-196 171.5,-190 177.5,-190 177.5,-190 242.5,-190 242.5,-190 248.5,-190 254.5,-196 254.5,-202 254.5,-202 254.5,-222 254.5,-222 254.5,-228 248.5,-234 242.5,-234"/>
+<text text-anchor="middle" x="210" y="-208.3" font-family="sans-serif" font-size="14.00">Cancelled</text>
+</g>
+<!-- Pending&#45;&gt;Cancelled -->
+<g id="portrait-edge3" class="edge">
+<title>Pending&#45;&gt;Cancelled</title>
+<path fill="none" stroke="#235569" d="M166.41,-284.84C173.6,-272.99 183.35,-256.92 191.81,-242.98"/>
+<polygon fill="#235569" stroke="#235569" points="194.95,-244.56 197.14,-234.19 188.96,-240.92 194.95,-244.56"/>
+<text text-anchor="middle" x="213" y="-255.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Cancel </text>
+</g>
+<!-- Shipped -->
+<g id="portrait-node5" class="node">
+<title>Shipped</title>
+<path fill="#e1f4fa" stroke="#235569" d="M67,-135C67,-135 21,-135 21,-135 15,-135 9,-129 9,-123 9,-123 9,-111 9,-111 9,-105 15,-99 21,-99 21,-99 67,-99 67,-99 73,-99 79,-105 79,-111 79,-111 79,-123 79,-123 79,-129 73,-135 67,-135"/>
+<text text-anchor="middle" x="44" y="-113.3" font-family="sans-serif" font-size="14.00">Shipped</text>
+</g>
+<!-- Paid&#45;&gt;Shipped -->
+<g id="portrait-edge4" class="edge">
+<title>Paid&#45;&gt;Shipped</title>
+<path fill="none" stroke="#235569" d="M91.36,-193.94C82.67,-180 70.24,-160.07 60.29,-144.12"/>
+<polygon fill="#235569" stroke="#235569" points="63.03,-141.9 54.77,-135.26 57.09,-145.6 63.03,-141.9"/>
+<text text-anchor="middle" x="95.5" y="-160.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Ship </text>
+</g>
+<!-- Refunded -->
+<g id="portrait-node6" class="node">
+<title>Refunded</title>
+<path fill="#daf5e3" stroke="#235569" d="M188.5,-135C188.5,-135 131.5,-135 131.5,-135 125.5,-135 119.5,-129 119.5,-123 119.5,-123 119.5,-111 119.5,-111 119.5,-105 125.5,-99 131.5,-99 131.5,-99 188.5,-99 188.5,-99 194.5,-99 200.5,-105 200.5,-111 200.5,-111 200.5,-123 200.5,-123 200.5,-129 194.5,-135 188.5,-135"/>
+<path fill="none" stroke="#235569" d="M192.5,-139C192.5,-139 127.5,-139 127.5,-139 121.5,-139 115.5,-133 115.5,-127 115.5,-127 115.5,-107 115.5,-107 115.5,-101 121.5,-95 127.5,-95 127.5,-95 192.5,-95 192.5,-95 198.5,-95 204.5,-101 204.5,-107 204.5,-107 204.5,-127 204.5,-127 204.5,-133 198.5,-139 192.5,-139"/>
+<text text-anchor="middle" x="160" y="-113.3" font-family="sans-serif" font-size="14.00">Refunded</text>
+</g>
+<!-- Paid&#45;&gt;Refunded -->
+<g id="portrait-edge5" class="edge">
+<title>Paid&#45;&gt;Refunded</title>
+<path fill="none" stroke="#235569" d="M112.64,-193.94C120.68,-181.05 131.91,-163.04 141.42,-147.79"/>
+<polygon fill="#235569" stroke="#235569" points="144.46,-149.53 146.78,-139.19 138.52,-145.83 144.46,-149.53"/>
+<text text-anchor="middle" x="163" y="-160.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Refund </text>
+</g>
+<!-- Delivered -->
+<g id="portrait-node7" class="node">
+<title>Delivered</title>
+<path fill="#daf5e3" stroke="#235569" d="M72,-40C72,-40 16,-40 16,-40 10,-40 4,-34 4,-28 4,-28 4,-16 4,-16 4,-10 10,-4 16,-4 16,-4 72,-4 72,-4 78,-4 84,-10 84,-16 84,-16 84,-28 84,-28 84,-34 78,-40 72,-40"/>
+<path fill="none" stroke="#235569" d="M76,-44C76,-44 12,-44 12,-44 6,-44 0,-38 0,-32 0,-32 0,-12 0,-12 0,-6 6,0 12,0 12,0 76,0 76,0 82,0 88,-6 88,-12 88,-12 88,-32 88,-32 88,-38 82,-44 76,-44"/>
+<text text-anchor="middle" x="44" y="-18.3" font-family="sans-serif" font-size="14.00">Delivered</text>
+</g>
+<!-- Shipped&#45;&gt;Delivered -->
+<g id="portrait-edge6" class="edge">
+<title>Shipped&#45;&gt;Delivered</title>
+<path fill="none" stroke="#235569" d="M44,-98.94C44,-86.54 44,-69.38 44,-54.51"/>
+<polygon fill="#235569" stroke="#235569" points="47.5,-54.19 44,-44.19 40.5,-54.19 47.5,-54.19"/>
+<text text-anchor="middle" x="71.5" y="-65.8" font-family="sans-serif" font-size="14.00" fill="#235569"> Deliver </text>
+</g>
+</g>
+</svg>
+</div>
+<section>
+<h2>Inspect a recorded request</h2>
+<nav><select id="start" aria-label="Starting state"></select><span id="events" style="display:contents"></span></nav>
+<div aria-live="polite">
+<div class="grid">
+<div><small>HTTP request</small><strong id="status"></strong><code id="path"></code></div>
+<div><small>Model prediction</small><strong id="model"></strong><code id="rule"></code></div>
+<div><small>SQLite readback</small><strong id="stored"></strong><code id="version"></code></div>
+</div>
+<div class="output"><code id="body"></code></div>
+</div>
+<p>Each selection shows an independent test order. A conflict leaves its state and history unchanged.</p>
+</section>
+<section><h2>Which faults did we catch?</h2>
+<p>The formal checks cover the order rules. HTTP assertions and separate database reads cover the rest.</p>
+<ul id="faults"></ul>
+<details><summary>Scope and evidence</summary><p id="scope"></p><code id="base"></code></details>
+</section>
+</main>
+<script>
+const data={"cases": [{"observed": "Paid", "pair": ["Pending", "Pay"], "test": "test_all_pairs", "version": 1, "body": "{\"id\":\"100\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/100/pay", "status": 200}, {"observed": "Pending", "pair": ["Pending", "Ship"], "test": "test_all_pairs", "version": 0, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/101/ship", "status": 409}, {"observed": "Pending", "pair": ["Pending", "Deliver"], "test": "test_all_pairs", "version": 0, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/102/deliver", "status": 409}, {"observed": "Cancelled", "pair": ["Pending", "Cancel"], "test": "test_all_pairs", "version": 1, "body": "{\"id\":\"103\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/103/cancel", "status": 200}, {"observed": "Pending", "pair": ["Pending", "Refund"], "test": "test_all_pairs", "version": 0, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/104/refund", "status": 409}, {"observed": "Paid", "pair": ["Paid", "Pay"], "test": "test_all_pairs", "version": 1, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/105/pay", "status": 409}, {"observed": "Shipped", "pair": ["Paid", "Ship"], "test": "test_all_pairs", "version": 2, "body": "{\"id\":\"106\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/106/ship", "status": 200}, {"observed": "Paid", "pair": ["Paid", "Deliver"], "test": "test_all_pairs", "version": 1, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/107/deliver", "status": 409}, {"observed": "Paid", "pair": ["Paid", "Cancel"], "test": "test_all_pairs", "version": 1, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/108/cancel", "status": 409}, {"observed": "Refunded", "pair": ["Paid", "Refund"], "test": "test_all_pairs", "version": 2, "body": "{\"id\":\"109\",\"state\":\"Refunded\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/109/refund", "status": 200}, {"observed": "Cancelled", "pair": ["Cancelled", "Pay"], "test": "test_all_pairs", "version": 1, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/110/pay", "status": 409}, {"observed": "Cancelled", "pair": ["Cancelled", "Ship"], "test": "test_all_pairs", "version": 1, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/111/ship", "status": 409}, {"observed": "Cancelled", "pair": ["Cancelled", "Deliver"], "test": "test_all_pairs", "version": 1, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/112/deliver", "status": 409}, {"observed": "Cancelled", "pair": ["Cancelled", "Cancel"], "test": "test_all_pairs", "version": 1, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/113/cancel", "status": 409}, {"observed": "Cancelled", "pair": ["Cancelled", "Refund"], "test": "test_all_pairs", "version": 1, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/114/refund", "status": 409}, {"observed": "Refunded", "pair": ["Refunded", "Pay"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/115/pay", "status": 409}, {"observed": "Refunded", "pair": ["Refunded", "Ship"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/116/ship", "status": 409}, {"observed": "Refunded", "pair": ["Refunded", "Deliver"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/117/deliver", "status": 409}, {"observed": "Refunded", "pair": ["Refunded", "Cancel"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/118/cancel", "status": 409}, {"observed": "Refunded", "pair": ["Refunded", "Refund"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/119/refund", "status": 409}, {"observed": "Shipped", "pair": ["Shipped", "Pay"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/120/pay", "status": 409}, {"observed": "Shipped", "pair": ["Shipped", "Ship"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/121/ship", "status": 409}, {"observed": "Delivered", "pair": ["Shipped", "Deliver"], "test": "test_all_pairs", "version": 3, "body": "{\"id\":\"122\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "POST", "path": "/orders/122/deliver", "status": 200}, {"observed": "Shipped", "pair": ["Shipped", "Cancel"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/123/cancel", "status": 409}, {"observed": "Shipped", "pair": ["Shipped", "Refund"], "test": "test_all_pairs", "version": 2, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/124/refund", "status": 409}, {"observed": "Delivered", "pair": ["Delivered", "Pay"], "test": "test_all_pairs", "version": 3, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/125/pay", "status": 409}, {"observed": "Delivered", "pair": ["Delivered", "Ship"], "test": "test_all_pairs", "version": 3, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/126/ship", "status": 409}, {"observed": "Delivered", "pair": ["Delivered", "Deliver"], "test": "test_all_pairs", "version": 3, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/127/deliver", "status": 409}, {"observed": "Delivered", "pair": ["Delivered", "Cancel"], "test": "test_all_pairs", "version": 3, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/128/cancel", "status": 409}, {"observed": "Delivered", "pair": ["Delivered", "Refund"], "test": "test_all_pairs", "version": 3, "body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/129/refund", "status": 409}], "graph": {"actions": [], "edges": [{"event": "Pay", "expected": "Paid", "rule": "payment", "state": "Pending", "target": "Paid"}, {"event": "Cancel", "expected": "Cancelled", "rule": "cancellation", "state": "Pending", "target": "Cancelled"}, {"event": "Ship", "expected": "Pending", "rule": "unchanged", "state": "Pending", "target": "Pending"}, {"event": "Refund", "expected": "Pending", "rule": "unchanged", "state": "Pending", "target": "Pending"}, {"event": "Deliver", "expected": "Pending", "rule": "unchanged", "state": "Pending", "target": "Pending"}, {"event": "Pay", "expected": "Paid", "rule": "unchanged", "state": "Paid", "target": "Paid"}, {"event": "Cancel", "expected": "Paid", "rule": "unchanged", "state": "Paid", "target": "Paid"}, {"event": "Ship", "expected": "Shipped", "rule": "paid_shipping", "state": "Paid", "target": "Shipped"}, {"event": "Refund", "expected": "Refunded", "rule": "paid_refund", "state": "Paid", "target": "Refunded"}, {"event": "Deliver", "expected": "Paid", "rule": "unchanged", "state": "Paid", "target": "Paid"}, {"event": "Pay", "expected": "Shipped", "rule": "unchanged", "state": "Shipped", "target": "Shipped"}, {"event": "Cancel", "expected": "Shipped", "rule": "unchanged", "state": "Shipped", "target": "Shipped"}, {"event": "Ship", "expected": "Shipped", "rule": "unchanged", "state": "Shipped", "target": "Shipped"}, {"event": "Refund", "expected": "Shipped", "rule": "unchanged", "state": "Shipped", "target": "Shipped"}, {"event": "Deliver", "expected": "Delivered", "rule": "delivery", "state": "Shipped", "target": "Delivered"}, {"event": "Pay", "expected": "Delivered", "rule": "terminal", "state": "Delivered", "target": "Delivered"}, {"event": "Cancel", "expected": "Delivered", "rule": "terminal", "state": "Delivered", "target": "Delivered"}, {"event": "Ship", "expected": "Delivered", "rule": "terminal", "state": "Delivered", "target": "Delivered"}, {"event": "Refund", "expected": "Delivered", "rule": "terminal", "state": "Delivered", "target": "Delivered"}, {"event": "Deliver", "expected": "Delivered", "rule": "terminal", "state": "Delivered", "target": "Delivered"}, {"event": "Pay", "expected": "Cancelled", "rule": "terminal", "state": "Cancelled", "target": "Cancelled"}, {"event": "Cancel", "expected": "Cancelled", "rule": "terminal", "state": "Cancelled", "target": "Cancelled"}, {"event": "Ship", "expected": "Cancelled", "rule": "terminal", "state": "Cancelled", "target": "Cancelled"}, {"event": "Refund", "expected": "Cancelled", "rule": "terminal", "state": "Cancelled", "target": "Cancelled"}, {"event": "Deliver", "expected": "Cancelled", "rule": "terminal", "state": "Cancelled", "target": "Cancelled"}, {"event": "Pay", "expected": "Refunded", "rule": "terminal", "state": "Refunded", "target": "Refunded"}, {"event": "Cancel", "expected": "Refunded", "rule": "terminal", "state": "Refunded", "target": "Refunded"}, {"event": "Ship", "expected": "Refunded", "rule": "terminal", "state": "Refunded", "target": "Refunded"}, {"event": "Refund", "expected": "Refunded", "rule": "terminal", "state": "Refunded", "target": "Refunded"}, {"event": "Deliver", "expected": "Refunded", "rule": "terminal", "state": "Refunded", "target": "Refunded"}], "event_type": "shop.event", "events": ["Pay", "Cancel", "Ship", "Refund", "Deliver"], "format": "lobo.behavior.graph/1", "initial": "shop.initial", "paths": {"Cancelled": ["Cancel"], "Delivered": ["Pay", "Ship", "Deliver"], "Paid": ["Pay"], "Pending": [], "Refunded": ["Pay", "Refund"], "Shipped": ["Pay", "Ship"]}, "permissions": [], "start": "Pending", "state_type": "shop.order", "states": ["Pending", "Paid", "Shipped", "Delivered", "Cancelled", "Refunded"], "step": "shop.step", "terminal": ["Delivered", "Cancelled", "Refunded"]}, "proof": "6b0424d85b81036b4d9e729bc39d4f5ef7da3a86384cb50b455edd84f620cfc8", "builds": {"c": {"bytes": 1469424, "pairs": 30, "replies": 156, "requests": 157, "sha256": "4d5ce55e7e9afdaf8c31cdb53c1406c8b19c07537000134d81372ac849c6a322", "storage_checks": 180}, "llvm": {"bytes": 1428472, "pairs": 30, "replies": 156, "requests": 157, "sha256": "13d43418c8ff1793d15c667c315f81a0ba0ea1f895f3b327b36ab7e481ed7a64", "storage_checks": 180}}, "faults": {"commit_on_error": {"binary": "5fa71d71c029b135c57e3b7a3de99a83c4cb3084b8f18542f869eadd24cd4200", "candidate": "6d03d3cf6132b4b9e6f3fd4112bc5df81b7f999dd90f336994a2c8d5891e3f20", "checked": "9c5195f77120f97144f9a3774ffcd6ba979e9b104c67fa619f8dba7c202f63a8", "domain": "unchanged", "exit": 1, "new": "try commit(db); Err(error)", "old": "try rollback(db); Err(error)", "reason": "persisted order mismatch", "rejected": true, "target": "storage.lobo", "test": "audit_write_failure_rolls_back"}, "cross_order": {"binary": "9f51a7c8f7e03b5bb639e5296c66c591bca8c10cf02354842d390c56fd1cd40c", "candidate": "8e8b9a2063e53be71a7a06a7336819569548b3c6d127a7c4e1b3b3636b131b40", "checked": "1bc03945048ec2b0db03f30f13b1644c554efd4c3efe9f9a5848690d74937507", "domain": "unchanged", "exit": 1, "new": "version=version+1 WHERE id>=?1", "old": "version=version+1 WHERE id=?1", "reason": "persisted order mismatch", "rejected": true, "target": "storage.lobo", "test": "isolation"}, "destructive_setup": {"binary": "33cb7414c95444ba843dd1c9ed40e67e2a3aeb111fa91c67468b1485d649720f", "candidate": "bdff6e613a0dd79f4f972d39f3bc0ed60efc4a77a2bca2b7aa56282851829836", "checked": "058238e4fa47e993d4976e03b31518d5cbabb00b66697c0bf9263150d7a317c5", "domain": "unchanged", "exit": 1, "new": "try execute(db, \"DELETE FROM orders\", no_params());\n  commit(db)\n}", "old": "commit(db)\n}", "reason": "persisted order mismatch", "rejected": true, "target": "storage.lobo", "test": "restart_and_retry"}, "duplicate_write": {"binary": "0cfb88464b6fa586882cbcbc181f044b680c8eb219a85f43e5677a5ee09679fb", "candidate": "424c4f1bf92c7c1867c875baaebe4baf246d0fd0e9355154fa54aad9fd14f8d5", "checked": "3194fe20f2c90918efe872421d9724fecc44b89f559b0f3b358c5d1ff5e3e690", "domain": "unchanged", "exit": 1, "new": "if false", "old": "if next == current.state", "reason": "HTTP status mismatch", "rejected": true, "target": "storage.lobo", "test": "restart_and_retry"}, "no_history": {"binary": "f7d8e92f8b97510db1cd4c9c61fa0f53826a60af6c401fed46ddba010bba81e7", "candidate": "9252b771b7272717226700d26ec5b5a22750a9bb25d19d47faefc18a3492c23b", "checked": "d424fcfced459c02eda2af97b5f69606d0c5e65e290adf22423653a1bbe04193", "domain": "unchanged", "exit": 1, "new": "SELECT id,version,state FROM orders WHERE id=?1 AND version=0", "old": "SELECT id,version,state FROM orders WHERE id=?1", "reason": "audit history mismatch", "rejected": true, "target": "storage.lobo", "test": "paid_shipping"}, "skip_shipment": {"binary": "87af9be46f8f7e886202c134aaa620d821741e1653992eac4a50fc45350a582c", "candidate": "4fa1ad06206cd57fa093e15f091132de2456ee77c8ebe65af1d8d546f1f380f1", "checked": "e74148b1122e2badb369d44f6c8b8e06ce1cfff823356fbb0c85b638307b5216", "domain": "rejected", "exit": 1, "new": "{ Delivered }", "old": "{ Shipped }", "reason": "response projection mismatch", "rejected": true, "target": "order.lobo", "test": "paid_shipping"}, "wrong_event": {"binary": "2332d95bba1dfe099f0e4b378d26e8d707477950192ae4093998b128aa3115a6", "candidate": "a157ef96d5f24be88a8c9386f0dcdd51e982b01b383c163cc106f8ce4ad5aa84", "checked": "b2fc382819fc2d511e19b42492f886a3d54b49998e942da5ff4ac83cadc7d57d", "domain": "unchanged", "exit": 1, "new": "Apply(Cancel)", "old": "Apply(Pay)", "reason": "response projection mismatch", "rejected": true, "target": "controller.lobo", "test": "paid_shipping"}, "wrong_version": {"binary": "e9bd8edc00b904211bd4b44af07397d76de2df449882eadf424c4a5c11e9c238", "candidate": "eb4f7858f1ed7c0bf4af05b777cea8ef15723404394795219c386e8deba3ed8d", "checked": "c8b956cb3f086d5df994ce5708438543ae2e398cd1dc15ecf83f040a93d24a47", "domain": "unchanged", "exit": 1, "new": "current.version", "old": "current.version + 1", "reason": "response projection mismatch", "rejected": true, "target": "storage.lobo", "test": "paid_shipping"}}};
+const get=id=>document.getElementById(id);
+const set=(id,text)=>{get(id).textContent=text};
+const {graph,builds,cases}=data;
+set('totals',cases.length+' state and event pairs · '+(builds.c.requests+builds.llvm.requests)+' HTTP requests · '+(builds.c.storage_checks+builds.llvm.storage_checks)+' SQLite checks');
+for(const state of graph.states)get('start').add(new Option(state,state));
+get('start').value='Paid';
+function choose(event){
+  const state=get('start').value;
+  const entry=cases.find(row=>row.pair[0]===state&&row.pair[1]===event);
+  const edge=graph.edges.find(row=>row.state===state&&row.event===event);
+  set('status','POST · '+entry.status);
+  set('path',entry.path);set('body',JSON.stringify(JSON.parse(entry.body),null,window.innerWidth<590?2:0));
+  set('model',edge.target);set('rule',edge.rule);
+  set('stored',entry.observed);set('version','version '+entry.version);
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('active',n.querySelector('title').textContent===state));
+  document.querySelectorAll('.edge').forEach(n=>n.classList.toggle('route',n.querySelector('title').textContent===state+'->'+edge.target&&n.querySelector('text')?.textContent.trim()===event));
+  document.querySelectorAll('button').forEach(b=>{b.classList.toggle('chosen',b.textContent===event);b.setAttribute('aria-pressed',String(b.textContent===event))});
+}
+for(const event of graph.events){
+ const button=document.createElement('button');button.textContent=event;button.onclick=()=>choose(event);get('events').append(button);
+}
+get('start').onchange=()=>choose(document.querySelector('.chosen').textContent);
+choose('Ship');
+for(const [name,caseInfo] of Object.entries(data.faults)){
+ const li=document.createElement('li');li.textContent=name.replaceAll('_',' ')+' — '+caseInfo.reason+(caseInfo.domain==='rejected'?' · Lean and TLC also flagged the model':'');get('faults').append(li);
+}
+set('scope','The two optimized binaries produced identical traces. One client deliberately ignored its reply per backend. Fault controls used separate unoptimized native builds. This view reads saved observations and never contacts a server.');
+set('base','Model revision '+data.proof);
+</script>
+</html>

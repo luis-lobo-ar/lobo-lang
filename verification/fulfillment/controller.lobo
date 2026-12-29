@@ -1,0 +1,94 @@
+module fulfillment_controller;
+
+use http { Request, json_response, find_byte };
+use helpers { Response, PathMatch, strip_prefix };
+use json { Json, integer_text };
+use storage { Snapshot, Decision, Command, dispatch, label };
+use orders { Event };
+use sql { SqlResult };
+
+fn error(status: I64, message: Text) -> Response {
+  json_response(status, json { "error": message })
+}
+
+fn order_id(text: Text) -> I64 {
+  let bytes = Text::bytes(text);
+  let size = Bytes::length(bytes);
+  if size == 0 || size > 9 || Bytes::at(bytes, 0) == 48 { 0 } else {
+    fold(i in size, n: I64 = 0) {
+      let digit = Bytes::at(bytes, i) - 48;
+      if digit < 0 || digit > 9 || n < 0 { -1 } else { n * 10 + digit }
+    }
+  }
+}
+
+fn respond(cap: Native::SqliteCapability, id: I64, command: Command) -> Response
+actions { db.open, db.transaction, db.execute, db.read, db.close }
+{
+  match dispatch(cap, id, command) {
+    Err(fault) => error(500, "storage"),
+    Ok(answer) => match answer {
+      Invalid => error(500, "invalid order"),
+      Conflict => error(409, "transition unavailable"),
+      Missing => error(404, "missing order"),
+      Found(row) => {
+        let status = match command { Create => 201, Inspect => 200, Apply(event) => 200 };
+        json_response(status, json { "id": integer_text(id), "state": label(row.state),
+          "version": integer_text(row.version) })
+      }
+    }
+  }
+}
+
+fn route(cap: Native::SqliteCapability, method: Text, suffix: Text) -> Response
+actions { db.open, db.transaction, db.execute, db.read, db.close }
+{
+  let bytes = Text::bytes(suffix);
+  let size = Bytes::length(bytes);
+  let end = find_byte(bytes, 0, size, 47);
+  let id = order_id(Text::from_bytes(Bytes::slice(bytes, 0, end)));
+  let tail = Text::from_bytes(Bytes::slice(bytes, end, size - end));
+  if id <= 0 { error(404, "invalid id") } else {
+    if tail == "" && (method == "GET" || method == "HEAD") { respond(cap, id, Inspect) } else {
+      if method != "POST" { error(405, "method") } else {
+        if tail == "" { respond(cap, id, Create) } else {
+        if tail == "/pay" { respond(cap, id, Apply(Pay)) } else {
+        if tail == "/ship" { respond(cap, id, Apply(Ship)) } else {
+        if tail == "/deliver" { respond(cap, id, Apply(Deliver)) } else {
+        if tail == "/cancel" { respond(cap, id, Apply(Cancel)) } else {
+        if tail == "/refund" { respond(cap, id, Apply(Refund)) } else {
+          error(404, "unknown event")
+        }}}}}}
+      }
+    }
+  }
+}
+
+fn handle(cap: Native::SqliteCapability, request: Request) -> Response
+actions { db.open, db.transaction, db.execute, db.read, db.close }
+{
+  match strip_prefix(request.path, "/orders/") {
+    NoMatch => error(404, "unknown route"),
+    Matched(suffix) => route(cap, request.method, suffix)
+  }
+}
+
+// The standard read-only responder does not advertise POST or these statuses.
+fn encode(response: Response, request: Request) -> Bytes {
+  let status = response.status;
+  let reason = if status == 200 { "OK" } else {
+    if status == 201 { "Created" } else {
+    if status == 404 { "Not Found" } else {
+    if status == 405 { "Method Not Allowed" } else {
+    if status == 409 { "Conflict" } else { "Internal Server Error" }}}}};
+  let allow = if status == 405 {
+    let path = Text::bytes(request.path);
+    let size = Bytes::length(path);
+    let event = find_byte(path, Text::length("/orders/"), size, 47) < size;
+    if event { "Allow: POST\r\n" } else { "Allow: GET, HEAD, POST\r\n" }
+  } else { "" };
+  Text::bytes("HTTP/1.1 " + integer_text(status) + " " + reason +
+    "\r\nContent-Type: application/json\r\nContent-Length: " +
+    integer_text(Bytes::length(Text::bytes(response.body))) +
+    "\r\nConnection: close\r\n" + allow + "\r\n" + if request.method == "HEAD" { "" } else { response.body })
+}

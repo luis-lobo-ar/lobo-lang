@@ -1,0 +1,4 @@
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_paid_shipping"}
+{"body": "{\"id\":\"3\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/3", "status": 201, "test": "test_paid_shipping"}
+{"actual_head": [3, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_paid_shipping"}
+{"body": "{\"id\":\"3\",\"state\":\"Paid\",\"version\":\"0\"}", "expected": 200, "method": "POST", "path": "/orders/3/pay", "status": 200, "test": "test_paid_shipping"}

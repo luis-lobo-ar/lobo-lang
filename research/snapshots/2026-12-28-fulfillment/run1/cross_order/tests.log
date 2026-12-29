@@ -1,0 +1,31 @@
+test_isolation (__main__.Orders.test_isolation) ... FAIL
+
+======================================================================
+FAIL: test_isolation (__main__.Orders.test_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 320, in test_isolation
+    self.apply(1, "Cancel")
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 217, in apply
+    self.request(
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 200, in request
+    self.storage()
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 110, in storage
+    self.assertEqual(
+AssertionError: Lists differ: [(1, 1, 'Cancelled'), (2, 2, 'Cancelled')] != [(1, 1, 'Cancelled'), (2, 1, 'Paid')]
+
+First differing element 1:
+(2, 2, 'Cancelled')
+(2, 1, 'Paid')
+
+- [(1, 1, 'Cancelled'), (2, 2, 'Cancelled')]
+?                           ^   ^ ^^^^^^
+
++ [(1, 1, 'Cancelled'), (2, 1, 'Paid')]
+?                           ^   ^ ^
+ : persisted order mismatch
+
+----------------------------------------------------------------------
+Ran 1 test in 0.046s
+
+FAILED (failures=1)

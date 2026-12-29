@@ -1,0 +1,259 @@
+{
+  "actions": [],
+  "edges": [
+    {
+      "event": "Pay",
+      "expected": "Paid",
+      "rule": "payment",
+      "state": "Pending",
+      "target": "Paid"
+    },
+    {
+      "event": "Cancel",
+      "expected": "Cancelled",
+      "rule": "cancellation",
+      "state": "Pending",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Ship",
+      "expected": "Pending",
+      "rule": "unchanged",
+      "state": "Pending",
+      "target": "Pending"
+    },
+    {
+      "event": "Refund",
+      "expected": "Pending",
+      "rule": "unchanged",
+      "state": "Pending",
+      "target": "Pending"
+    },
+    {
+      "event": "Deliver",
+      "expected": "Pending",
+      "rule": "unchanged",
+      "state": "Pending",
+      "target": "Pending"
+    },
+    {
+      "event": "Pay",
+      "expected": "Paid",
+      "rule": "unchanged",
+      "state": "Paid",
+      "target": "Paid"
+    },
+    {
+      "event": "Cancel",
+      "expected": "Paid",
+      "rule": "unchanged",
+      "state": "Paid",
+      "target": "Paid"
+    },
+    {
+      "event": "Ship",
+      "expected": "Shipped",
+      "rule": "paid_shipping",
+      "state": "Paid",
+      "target": "Delivered"
+    },
+    {
+      "event": "Refund",
+      "expected": "Refunded",
+      "rule": "paid_refund",
+      "state": "Paid",
+      "target": "Refunded"
+    },
+    {
+      "event": "Deliver",
+      "expected": "Paid",
+      "rule": "unchanged",
+      "state": "Paid",
+      "target": "Paid"
+    },
+    {
+      "event": "Pay",
+      "expected": "Shipped",
+      "rule": "unchanged",
+      "state": "Shipped",
+      "target": "Shipped"
+    },
+    {
+      "event": "Cancel",
+      "expected": "Shipped",
+      "rule": "unchanged",
+      "state": "Shipped",
+      "target": "Shipped"
+    },
+    {
+      "event": "Ship",
+      "expected": "Shipped",
+      "rule": "unchanged",
+      "state": "Shipped",
+      "target": "Shipped"
+    },
+    {
+      "event": "Refund",
+      "expected": "Shipped",
+      "rule": "unchanged",
+      "state": "Shipped",
+      "target": "Shipped"
+    },
+    {
+      "event": "Deliver",
+      "expected": "Delivered",
+      "rule": "delivery",
+      "state": "Shipped",
+      "target": "Delivered"
+    },
+    {
+      "event": "Pay",
+      "expected": "Delivered",
+      "rule": "terminal",
+      "state": "Delivered",
+      "target": "Delivered"
+    },
+    {
+      "event": "Cancel",
+      "expected": "Delivered",
+      "rule": "terminal",
+      "state": "Delivered",
+      "target": "Delivered"
+    },
+    {
+      "event": "Ship",
+      "expected": "Delivered",
+      "rule": "terminal",
+      "state": "Delivered",
+      "target": "Delivered"
+    },
+    {
+      "event": "Refund",
+      "expected": "Delivered",
+      "rule": "terminal",
+      "state": "Delivered",
+      "target": "Delivered"
+    },
+    {
+      "event": "Deliver",
+      "expected": "Delivered",
+      "rule": "terminal",
+      "state": "Delivered",
+      "target": "Delivered"
+    },
+    {
+      "event": "Pay",
+      "expected": "Cancelled",
+      "rule": "terminal",
+      "state": "Cancelled",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Cancel",
+      "expected": "Cancelled",
+      "rule": "terminal",
+      "state": "Cancelled",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Ship",
+      "expected": "Cancelled",
+      "rule": "terminal",
+      "state": "Cancelled",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Refund",
+      "expected": "Cancelled",
+      "rule": "terminal",
+      "state": "Cancelled",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Deliver",
+      "expected": "Cancelled",
+      "rule": "terminal",
+      "state": "Cancelled",
+      "target": "Cancelled"
+    },
+    {
+      "event": "Pay",
+      "expected": "Refunded",
+      "rule": "terminal",
+      "state": "Refunded",
+      "target": "Refunded"
+    },
+    {
+      "event": "Cancel",
+      "expected": "Refunded",
+      "rule": "terminal",
+      "state": "Refunded",
+      "target": "Refunded"
+    },
+    {
+      "event": "Ship",
+      "expected": "Refunded",
+      "rule": "terminal",
+      "state": "Refunded",
+      "target": "Refunded"
+    },
+    {
+      "event": "Refund",
+      "expected": "Refunded",
+      "rule": "terminal",
+      "state": "Refunded",
+      "target": "Refunded"
+    },
+    {
+      "event": "Deliver",
+      "expected": "Refunded",
+      "rule": "terminal",
+      "state": "Refunded",
+      "target": "Refunded"
+    }
+  ],
+  "event_type": "shop.event",
+  "events": [
+    "Pay",
+    "Cancel",
+    "Ship",
+    "Refund",
+    "Deliver"
+  ],
+  "format": "lobo.behavior.graph/1",
+  "initial": "shop.initial",
+  "paths": {
+    "Cancelled": [
+      "Cancel"
+    ],
+    "Delivered": [
+      "Pay",
+      "Ship"
+    ],
+    "Paid": [
+      "Pay"
+    ],
+    "Pending": [],
+    "Refunded": [
+      "Pay",
+      "Refund"
+    ]
+  },
+  "permissions": [],
+  "start": "Pending",
+  "state_type": "shop.order",
+  "states": [
+    "Pending",
+    "Paid",
+    "Shipped",
+    "Delivered",
+    "Cancelled",
+    "Refunded"
+  ],
+  "step": "shop.step",
+  "terminal": [
+    "Delivered",
+    "Cancelled",
+    "Refunded"
+  ]
+}

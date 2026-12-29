@@ -1,0 +1,5 @@
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_audit_write_failure_rolls_back"}
+{"body": "{\"id\":\"7\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/7", "status": 201, "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": [7, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_audit_write_failure_rolls_back"}
+{"body": "{\"error\":\"storage\"}", "expected": 500, "method": "POST", "path": "/orders/7/pay", "status": 500, "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": [7, 1, "Paid"], "entries": 1, "rows": 1, "test": "test_audit_write_failure_rolls_back"}

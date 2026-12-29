@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order fulfillment | Lobo verification</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;color:#153245;background:#f8fafc;margin:0}
+main{margin:auto;max-width:1080px;padding:2rem 4vw 4rem}small,header{font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#4c6578;font-size:12px}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #cfdee8;padding-bottom:1rem}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;line-height:1.13;margin:1.2rem 0 .6rem}
+p{margin:.45rem 0;color:#4c6578}svg{display:block;width:100%;height:auto;max-height:280px}
+.active path,.active polygon{fill:#114d5b;stroke:#114d5b}.active text{fill:white}
+.edge.route path{stroke:#d5640b;stroke-width:3}.edge.route text{fill:#a84302;font-weight:bold}
+.edge.route polygon{fill:#d5640b;stroke:#d5640b}.portrait{display:none}
+section{border:1px solid #cbdce6;background:white;border-radius:13px;padding:1.3rem;margin:1.1rem 0}
+h2{font-size:1.25rem;margin:.1rem 0 .75rem}button,select{font:inherit;color:#144354;background:white;border:1px solid #a1bdca;border-radius:7px;padding:.4rem .85rem;cursor:pointer}
+button.chosen{color:white;background:#114d5b}button:focus-visible,select:focus-visible{outline:3px solid #e99241}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:.9rem;margin:1.2rem 0 .3rem}
+strong{display:block;font-size:1.28rem}code{font:14px/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.output{background:#edf4f7;border-radius:6px;padding:.7rem}summary{cursor:pointer;font-weight:600}
+li{padding:.4rem}li::marker{color:#138167}
+@media(max-width:740px){.portrait{display:block}.states{display:none}svg{max-height:315px}main{padding-top:1rem}
+.grid{grid-template-columns:1fr 1fr}.grid div:first-child{grid-column:1/-1}section{padding:1rem}#body{white-space:pre-wrap}button{padding:.45rem .64rem}select{width:100%}header{font-size:10px}strong{font-size:1.1rem}}
+</style>
+<main>
+<header><span>Lobo / Verification</span><span>Native C + LLVM</span></header>
+<h1>Order fulfillment</h1>
+<p id="totals"></p>
+<div class="states"><!--states--></div><div class="portrait"><!--portrait--></div>
+<section>
+<h2>Inspect a recorded request</h2>
+<nav><select id="start" aria-label="Starting state"></select><span id="events" style="display:contents"></span></nav>
+<div aria-live="polite">
+<div class="grid">
+<div><small>HTTP request</small><strong id="status"></strong><code id="path"></code></div>
+<div><small>Model prediction</small><strong id="model"></strong><code id="rule"></code></div>
+<div><small>SQLite readback</small><strong id="stored"></strong><code id="version"></code></div>
+</div>
+<div class="output"><code id="body"></code></div>
+</div>
+<p>Each selection shows an independent test order. A conflict leaves its state and history unchanged.</p>
+</section>
+<section><h2>Which faults did we catch?</h2>
+<p>The formal checks cover the order rules. HTTP assertions and separate database reads cover the rest.</p>
+<ul id="faults"></ul>
+<details><summary>Scope and evidence</summary><p id="scope"></p><code id="base"></code></details>
+</section>
+</main>
+<script>
+const data=/*DATA*/;
+const get=id=>document.getElementById(id);
+const set=(id,text)=>{get(id).textContent=text};
+const {graph,builds,cases}=data;
+set('totals',cases.length+' state and event pairs · '+(builds.c.requests+builds.llvm.requests)+' HTTP requests · '+(builds.c.storage_checks+builds.llvm.storage_checks)+' SQLite checks');
+for(const state of graph.states)get('start').add(new Option(state,state));
+get('start').value='Paid';
+function choose(event){
+  const state=get('start').value;
+  const entry=cases.find(row=>row.pair[0]===state&&row.pair[1]===event);
+  const edge=graph.edges.find(row=>row.state===state&&row.event===event);
+  set('status','POST · '+entry.status);
+  set('path',entry.path);set('body',JSON.stringify(JSON.parse(entry.body),null,window.innerWidth<590?2:0));
+  set('model',edge.target);set('rule',edge.rule);
+  set('stored',entry.observed);set('version','version '+entry.version);
+  document.querySelectorAll('.node').forEach(n=>n.classList.toggle('active',n.querySelector('title').textContent===state));
+  document.querySelectorAll('.edge').forEach(n=>n.classList.toggle('route',n.querySelector('title').textContent===state+'->'+edge.target&&n.querySelector('text')?.textContent.trim()===event));
+  document.querySelectorAll('button').forEach(b=>{b.classList.toggle('chosen',b.textContent===event);b.setAttribute('aria-pressed',String(b.textContent===event))});
+}
+for(const event of graph.events){
+ const button=document.createElement('button');button.textContent=event;button.onclick=()=>choose(event);get('events').append(button);
+}
+get('start').onchange=()=>choose(document.querySelector('.chosen').textContent);
+choose('Ship');
+for(const [name,caseInfo] of Object.entries(data.faults)){
+ const li=document.createElement('li');li.textContent=name.replaceAll('_',' ')+' — '+caseInfo.reason+(caseInfo.domain==='rejected'?' · Lean and TLC also flagged the model':'');get('faults').append(li);
+}
+set('scope','The two optimized binaries produced identical traces. One client deliberately ignored its reply per backend. Fault controls used separate unoptimized native builds. This view reads saved observations and never contacts a server.');
+set('base','Model revision '+data.proof);
+</script>
+</html>

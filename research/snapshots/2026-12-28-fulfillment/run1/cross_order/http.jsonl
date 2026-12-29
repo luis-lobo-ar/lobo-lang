@@ -1,0 +1,10 @@
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_isolation"}
+{"body": "{\"id\":\"1\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/1", "status": 201, "test": "test_isolation"}
+{"actual_head": [1, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_isolation"}
+{"body": "{\"id\":\"2\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/2", "status": 201, "test": "test_isolation"}
+{"actual_head": [2, 0, "Pending"], "entries": 2, "rows": 2, "test": "test_isolation"}
+{"body": "{\"id\":\"2\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/2/pay", "status": 200, "test": "test_isolation"}
+{"actual_head": [2, 1, "Paid"], "entries": 3, "rows": 2, "test": "test_isolation"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_isolation"}
+{"body": "{\"id\":\"1\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/1/cancel", "status": 200, "test": "test_isolation"}
+{"actual_head": [2, 2, "Cancelled"], "entries": 4, "rows": 2, "test": "test_isolation"}

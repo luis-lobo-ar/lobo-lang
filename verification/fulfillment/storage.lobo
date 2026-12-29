@@ -1,0 +1,122 @@
+module fulfillment_storage;
+
+use orders { Order, Event, initial, step };
+use sql { SqlResult, Row, Cell, query, execute, begin, commit, rollback, open, close,
+  params1, params2, no_params, integer_at, text_at, expect_columns };
+
+record Snapshot { state: Order, version: I64 }
+variant Decision { Found(Snapshot), Missing, Conflict, Invalid }
+variant Command { Inspect, Create, Apply(Event) }
+
+fn schema(db: Native::Database) -> SqlResult<Bool>
+actions { db.transaction, db.execute, db.read, db.close }
+{
+  try begin(db);
+  try execute(db, "CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY, state TEXT NOT NULL, version INTEGER NOT NULL)", no_params());
+  try execute(db, "CREATE TABLE IF NOT EXISTS history(order_id INTEGER NOT NULL, version INTEGER NOT NULL, state TEXT NOT NULL, PRIMARY KEY(order_id,version))", no_params());
+  commit(db)
+}
+
+fn setup() -> SqlResult<Bool>
+actions { native.authorize, db.open, db.transaction, db.execute, db.read, db.close }
+{
+  let db = try open(Native::sqlite_capability());
+  let outcome = schema(db);
+  try close(db);
+  outcome
+}
+
+fn label(state: Order) -> Text {
+  match state {
+    Pending => "Pending", Paid => "Paid", Shipped => "Shipped",
+    Delivered => "Delivered", Cancelled => "Cancelled", Refunded => "Refunded"
+  }
+}
+
+fn decode(row: Row) -> SqlResult<Decision> {
+  try expect_columns(row, 2);
+  let text = try text_at(row, 0);
+  let version = try integer_at(row, 1);
+  let state: Order =
+    if text == "Paid" { Paid } else {
+    if text == "Shipped" { Shipped } else {
+    if text == "Delivered" { Delivered } else {
+    if text == "Refunded" { Refunded } else {
+    if text == "Cancelled" { Cancelled } else { Pending }}}}};
+  if label(state) != text || version < 0 || version == 9223372036854775807 {
+    Ok(Invalid)
+  } else {
+    Ok(Found(Snapshot { state: state, version: version }))
+  }
+}
+
+fn load(db: Native::Database, id: I64) -> SqlResult<Decision>
+actions { db.execute, db.read, db.close }
+{
+  let rows = try query(db, "SELECT state,version FROM orders WHERE id=?1", params1(Integer(id)));
+  if List::length(rows) == 0 { Ok(Missing) } else { decode(List::head(rows)) }
+}
+
+fn record_state(db: Native::Database, id: I64, next: Snapshot) -> SqlResult<Decision>
+actions { db.execute, db.read, db.close }
+{
+  try execute(db, "INSERT INTO history(order_id,version,state) SELECT id,version,state FROM orders WHERE id=?1", params1(Integer(id)));
+  Ok(Found(next))
+}
+
+fn change(db: Native::Database, id: I64, command: Command) -> SqlResult<Decision>
+actions { db.execute, db.read, db.close }
+{
+  let prior = try load(db, id);
+  match prior {
+    Invalid => Ok(Invalid),
+    Conflict => Ok(Conflict),
+    Missing => match command {
+      Inspect => Ok(Missing),
+      Apply(event) => Ok(Missing),
+      Create => {
+        let start = orders.initial();
+        try execute(db, "INSERT INTO orders(id,state,version) VALUES(?1,?2,0)", params2(Integer(id), String(label(start))));
+        record_state(db, id, Snapshot { state: start, version: 0 })
+      }
+    },
+    Found(current) => match command {
+      Inspect => Ok(Found(current)),
+      Create => Ok(Conflict),
+      Apply(event) => {
+        let next = orders.step(current.state, event);
+        if next == current.state {
+          Ok(Conflict)
+        } else {
+          try execute(db, "UPDATE orders SET state=?2,version=version+1 WHERE id=?1", params2(Integer(id), String(label(next))));
+          record_state(db, id, Snapshot { state: next, version: current.version + 1 })
+        }
+      }
+    }
+  }
+}
+
+// Each request owns its database. Close also rolls back a failed commit.
+fn transaction(db: Native::Database, id: I64, command: Command) -> SqlResult<Decision>
+actions { db.transaction, db.execute, db.read, db.close }
+{
+  try begin(db);
+  let outcome = change(db, id, command);
+  match outcome {
+    Err(error) => { try rollback(db); Err(error) },
+    Ok(answer) => { try commit(db); Ok(answer) }
+  }
+}
+
+fn dispatch(cap: Native::SqliteCapability, id: I64, command: Command) -> SqlResult<Decision>
+actions { db.open, db.transaction, db.execute, db.read, db.close }
+{
+  let db = try open(cap);
+  let outcome = match command {
+    Inspect => load(db, id),
+    Create => transaction(db, id, command),
+    Apply(event) => transaction(db, id, command)
+  };
+  try close(db);
+  outcome
+}

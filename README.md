@@ -6,10 +6,6 @@ Lobo is an experimental programming language and development environment designe
 Its primary abstraction is not a source file. It is a versioned semantic workspace containing program
 structure, contracts, actions, evidence, history, and explicit uncertainty.
 
-The [behavioral verification preview](verification/behavior/README.md) generates external Lean 4 proofs,
-TLA+ models and interactive state diagrams from supported native Lobo programs. Try the
-[order explorer](research/snapshots/2026-12-28-behavior/order/explorer.html) locally in a browser.
-
 Lobo explores a specific hypothesis:
 
 > Agents will produce more reliable software when they can query and change a program through typed,

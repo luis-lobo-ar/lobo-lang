@@ -1,0 +1,25 @@
+test_audit_write_failure_rolls_back (__main__.Orders.test_audit_write_failure_rolls_back) ... FAIL
+
+======================================================================
+FAIL: test_audit_write_failure_rolls_back (__main__.Orders.test_audit_write_failure_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 329, in test_audit_write_failure_rolls_back
+    self.request("POST", "/orders/7/pay", 500)
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 200, in request
+    self.storage()
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 110, in storage
+    self.assertEqual(
+AssertionError: Lists differ: [(7, 1, 'Paid')] != [(7, 0, 'Pending')]
+
+First differing element 0:
+(7, 1, 'Paid')
+(7, 0, 'Pending')
+
+- [(7, 1, 'Paid')]
++ [(7, 0, 'Pending')] : persisted order mismatch
+
+----------------------------------------------------------------------
+Ran 1 test in 0.040s
+
+FAILED (failures=1)

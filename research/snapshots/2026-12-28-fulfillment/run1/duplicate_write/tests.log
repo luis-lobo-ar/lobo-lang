@@ -1,0 +1,18 @@
+test_restart_and_retry (__main__.Orders.test_restart_and_retry) ... FAIL
+
+======================================================================
+FAIL: test_restart_and_retry (__main__.Orders.test_restart_and_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 305, in test_restart_and_retry
+    self.apply(42, "Pay")
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 217, in apply
+    self.request(
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 177, in request
+    self.assertEqual(
+AssertionError: 200 != 409 : HTTP status mismatch for POST /orders/42/pay: b'{"id":"42","state":"Paid","version":"2"}'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+FAILED (failures=1)

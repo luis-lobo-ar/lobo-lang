@@ -1,0 +1,467 @@
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_all_pairs"}
+{"body": "{\"id\":\"100\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/100", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [100, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_all_pairs"}
+{"body": "{\"id\":\"100\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/100/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [100, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"observed": "Paid", "pair": ["Pending", "Pay"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"101\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/101", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [101, 0, "Pending"], "entries": 3, "rows": 2, "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/101/ship", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [101, 0, "Pending"], "entries": 3, "rows": 2, "test": "test_all_pairs"}
+{"after": "Pending", "before": "Pending", "event": "Ship", "test": "test_all_pairs"}
+{"observed": "Pending", "pair": ["Pending", "Ship"], "test": "test_all_pairs", "version": 0}
+{"body": "{\"id\":\"102\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/102", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [102, 0, "Pending"], "entries": 4, "rows": 3, "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/102/deliver", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [102, 0, "Pending"], "entries": 4, "rows": 3, "test": "test_all_pairs"}
+{"after": "Pending", "before": "Pending", "event": "Deliver", "test": "test_all_pairs"}
+{"observed": "Pending", "pair": ["Pending", "Deliver"], "test": "test_all_pairs", "version": 0}
+{"body": "{\"id\":\"103\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/103", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [103, 0, "Pending"], "entries": 5, "rows": 4, "test": "test_all_pairs"}
+{"body": "{\"id\":\"103\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/103/cancel", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [103, 1, "Cancelled"], "entries": 6, "rows": 4, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Pending", "event": "Cancel", "test": "test_all_pairs"}
+{"observed": "Cancelled", "pair": ["Pending", "Cancel"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"104\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/104", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [104, 0, "Pending"], "entries": 7, "rows": 5, "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/104/refund", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [104, 0, "Pending"], "entries": 7, "rows": 5, "test": "test_all_pairs"}
+{"after": "Pending", "before": "Pending", "event": "Refund", "test": "test_all_pairs"}
+{"observed": "Pending", "pair": ["Pending", "Refund"], "test": "test_all_pairs", "version": 0}
+{"body": "{\"id\":\"105\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/105", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [105, 0, "Pending"], "entries": 8, "rows": 6, "test": "test_all_pairs"}
+{"body": "{\"id\":\"105\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/105/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [105, 1, "Paid"], "entries": 9, "rows": 6, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/105/pay", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [105, 1, "Paid"], "entries": 9, "rows": 6, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Paid", "event": "Pay", "test": "test_all_pairs"}
+{"observed": "Paid", "pair": ["Paid", "Pay"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"106\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/106", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [106, 0, "Pending"], "entries": 10, "rows": 7, "test": "test_all_pairs"}
+{"body": "{\"id\":\"106\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/106/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [106, 1, "Paid"], "entries": 11, "rows": 7, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"106\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/106/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [106, 2, "Shipped"], "entries": 12, "rows": 7, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"observed": "Shipped", "pair": ["Paid", "Ship"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"107\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/107", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [107, 0, "Pending"], "entries": 13, "rows": 8, "test": "test_all_pairs"}
+{"body": "{\"id\":\"107\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/107/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [107, 1, "Paid"], "entries": 14, "rows": 8, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/107/deliver", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [107, 1, "Paid"], "entries": 14, "rows": 8, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Paid", "event": "Deliver", "test": "test_all_pairs"}
+{"observed": "Paid", "pair": ["Paid", "Deliver"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"108\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/108", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [108, 0, "Pending"], "entries": 15, "rows": 9, "test": "test_all_pairs"}
+{"body": "{\"id\":\"108\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/108/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [108, 1, "Paid"], "entries": 16, "rows": 9, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/108/cancel", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [108, 1, "Paid"], "entries": 16, "rows": 9, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Paid", "event": "Cancel", "test": "test_all_pairs"}
+{"observed": "Paid", "pair": ["Paid", "Cancel"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"109\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/109", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [109, 0, "Pending"], "entries": 17, "rows": 10, "test": "test_all_pairs"}
+{"body": "{\"id\":\"109\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/109/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [109, 1, "Paid"], "entries": 18, "rows": 10, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"109\",\"state\":\"Refunded\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/109/refund", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [109, 2, "Refunded"], "entries": 19, "rows": 10, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Paid", "event": "Refund", "test": "test_all_pairs"}
+{"observed": "Refunded", "pair": ["Paid", "Refund"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"110\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/110", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [110, 0, "Pending"], "entries": 20, "rows": 11, "test": "test_all_pairs"}
+{"body": "{\"id\":\"110\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/110/cancel", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [110, 1, "Cancelled"], "entries": 21, "rows": 11, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Pending", "event": "Cancel", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/110/pay", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [110, 1, "Cancelled"], "entries": 21, "rows": 11, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Cancelled", "event": "Pay", "test": "test_all_pairs"}
+{"observed": "Cancelled", "pair": ["Cancelled", "Pay"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"111\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/111", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [111, 0, "Pending"], "entries": 22, "rows": 12, "test": "test_all_pairs"}
+{"body": "{\"id\":\"111\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/111/cancel", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [111, 1, "Cancelled"], "entries": 23, "rows": 12, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Pending", "event": "Cancel", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/111/ship", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [111, 1, "Cancelled"], "entries": 23, "rows": 12, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Cancelled", "event": "Ship", "test": "test_all_pairs"}
+{"observed": "Cancelled", "pair": ["Cancelled", "Ship"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"112\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/112", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [112, 0, "Pending"], "entries": 24, "rows": 13, "test": "test_all_pairs"}
+{"body": "{\"id\":\"112\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/112/cancel", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [112, 1, "Cancelled"], "entries": 25, "rows": 13, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Pending", "event": "Cancel", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/112/deliver", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [112, 1, "Cancelled"], "entries": 25, "rows": 13, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Cancelled", "event": "Deliver", "test": "test_all_pairs"}
+{"observed": "Cancelled", "pair": ["Cancelled", "Deliver"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"113\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/113", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [113, 0, "Pending"], "entries": 26, "rows": 14, "test": "test_all_pairs"}
+{"body": "{\"id\":\"113\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/113/cancel", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [113, 1, "Cancelled"], "entries": 27, "rows": 14, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Pending", "event": "Cancel", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/113/cancel", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [113, 1, "Cancelled"], "entries": 27, "rows": 14, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Cancelled", "event": "Cancel", "test": "test_all_pairs"}
+{"observed": "Cancelled", "pair": ["Cancelled", "Cancel"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"114\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/114", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [114, 0, "Pending"], "entries": 28, "rows": 15, "test": "test_all_pairs"}
+{"body": "{\"id\":\"114\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/114/cancel", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [114, 1, "Cancelled"], "entries": 29, "rows": 15, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Pending", "event": "Cancel", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/114/refund", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [114, 1, "Cancelled"], "entries": 29, "rows": 15, "test": "test_all_pairs"}
+{"after": "Cancelled", "before": "Cancelled", "event": "Refund", "test": "test_all_pairs"}
+{"observed": "Cancelled", "pair": ["Cancelled", "Refund"], "test": "test_all_pairs", "version": 1}
+{"body": "{\"id\":\"115\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/115", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [115, 0, "Pending"], "entries": 30, "rows": 16, "test": "test_all_pairs"}
+{"body": "{\"id\":\"115\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/115/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [115, 1, "Paid"], "entries": 31, "rows": 16, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"115\",\"state\":\"Refunded\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/115/refund", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [115, 2, "Refunded"], "entries": 32, "rows": 16, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Paid", "event": "Refund", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/115/pay", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [115, 2, "Refunded"], "entries": 32, "rows": 16, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Refunded", "event": "Pay", "test": "test_all_pairs"}
+{"observed": "Refunded", "pair": ["Refunded", "Pay"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"116\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/116", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [116, 0, "Pending"], "entries": 33, "rows": 17, "test": "test_all_pairs"}
+{"body": "{\"id\":\"116\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/116/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [116, 1, "Paid"], "entries": 34, "rows": 17, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"116\",\"state\":\"Refunded\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/116/refund", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [116, 2, "Refunded"], "entries": 35, "rows": 17, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Paid", "event": "Refund", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/116/ship", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [116, 2, "Refunded"], "entries": 35, "rows": 17, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Refunded", "event": "Ship", "test": "test_all_pairs"}
+{"observed": "Refunded", "pair": ["Refunded", "Ship"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"117\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/117", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [117, 0, "Pending"], "entries": 36, "rows": 18, "test": "test_all_pairs"}
+{"body": "{\"id\":\"117\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/117/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [117, 1, "Paid"], "entries": 37, "rows": 18, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"117\",\"state\":\"Refunded\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/117/refund", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [117, 2, "Refunded"], "entries": 38, "rows": 18, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Paid", "event": "Refund", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/117/deliver", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [117, 2, "Refunded"], "entries": 38, "rows": 18, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Refunded", "event": "Deliver", "test": "test_all_pairs"}
+{"observed": "Refunded", "pair": ["Refunded", "Deliver"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"118\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/118", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [118, 0, "Pending"], "entries": 39, "rows": 19, "test": "test_all_pairs"}
+{"body": "{\"id\":\"118\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/118/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [118, 1, "Paid"], "entries": 40, "rows": 19, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"118\",\"state\":\"Refunded\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/118/refund", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [118, 2, "Refunded"], "entries": 41, "rows": 19, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Paid", "event": "Refund", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/118/cancel", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [118, 2, "Refunded"], "entries": 41, "rows": 19, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Refunded", "event": "Cancel", "test": "test_all_pairs"}
+{"observed": "Refunded", "pair": ["Refunded", "Cancel"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"119\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/119", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [119, 0, "Pending"], "entries": 42, "rows": 20, "test": "test_all_pairs"}
+{"body": "{\"id\":\"119\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/119/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [119, 1, "Paid"], "entries": 43, "rows": 20, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"119\",\"state\":\"Refunded\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/119/refund", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [119, 2, "Refunded"], "entries": 44, "rows": 20, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Paid", "event": "Refund", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/119/refund", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [119, 2, "Refunded"], "entries": 44, "rows": 20, "test": "test_all_pairs"}
+{"after": "Refunded", "before": "Refunded", "event": "Refund", "test": "test_all_pairs"}
+{"observed": "Refunded", "pair": ["Refunded", "Refund"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"120\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/120", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [120, 0, "Pending"], "entries": 45, "rows": 21, "test": "test_all_pairs"}
+{"body": "{\"id\":\"120\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/120/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [120, 1, "Paid"], "entries": 46, "rows": 21, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"120\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/120/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [120, 2, "Shipped"], "entries": 47, "rows": 21, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/120/pay", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [120, 2, "Shipped"], "entries": 47, "rows": 21, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Shipped", "event": "Pay", "test": "test_all_pairs"}
+{"observed": "Shipped", "pair": ["Shipped", "Pay"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"121\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/121", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [121, 0, "Pending"], "entries": 48, "rows": 22, "test": "test_all_pairs"}
+{"body": "{\"id\":\"121\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/121/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [121, 1, "Paid"], "entries": 49, "rows": 22, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"121\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/121/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [121, 2, "Shipped"], "entries": 50, "rows": 22, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/121/ship", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [121, 2, "Shipped"], "entries": 50, "rows": 22, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Shipped", "event": "Ship", "test": "test_all_pairs"}
+{"observed": "Shipped", "pair": ["Shipped", "Ship"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"122\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/122", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [122, 0, "Pending"], "entries": 51, "rows": 23, "test": "test_all_pairs"}
+{"body": "{\"id\":\"122\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/122/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [122, 1, "Paid"], "entries": 52, "rows": 23, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"122\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/122/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [122, 2, "Shipped"], "entries": 53, "rows": 23, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"id\":\"122\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "POST", "path": "/orders/122/deliver", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [122, 3, "Delivered"], "entries": 54, "rows": 23, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Shipped", "event": "Deliver", "test": "test_all_pairs"}
+{"observed": "Delivered", "pair": ["Shipped", "Deliver"], "test": "test_all_pairs", "version": 3}
+{"body": "{\"id\":\"123\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/123", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [123, 0, "Pending"], "entries": 55, "rows": 24, "test": "test_all_pairs"}
+{"body": "{\"id\":\"123\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/123/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [123, 1, "Paid"], "entries": 56, "rows": 24, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"123\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/123/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [123, 2, "Shipped"], "entries": 57, "rows": 24, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/123/cancel", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [123, 2, "Shipped"], "entries": 57, "rows": 24, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Shipped", "event": "Cancel", "test": "test_all_pairs"}
+{"observed": "Shipped", "pair": ["Shipped", "Cancel"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"124\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/124", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [124, 0, "Pending"], "entries": 58, "rows": 25, "test": "test_all_pairs"}
+{"body": "{\"id\":\"124\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/124/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [124, 1, "Paid"], "entries": 59, "rows": 25, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"124\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/124/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [124, 2, "Shipped"], "entries": 60, "rows": 25, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/124/refund", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [124, 2, "Shipped"], "entries": 60, "rows": 25, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Shipped", "event": "Refund", "test": "test_all_pairs"}
+{"observed": "Shipped", "pair": ["Shipped", "Refund"], "test": "test_all_pairs", "version": 2}
+{"body": "{\"id\":\"125\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/125", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [125, 0, "Pending"], "entries": 61, "rows": 26, "test": "test_all_pairs"}
+{"body": "{\"id\":\"125\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/125/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [125, 1, "Paid"], "entries": 62, "rows": 26, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"125\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/125/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [125, 2, "Shipped"], "entries": 63, "rows": 26, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"id\":\"125\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "POST", "path": "/orders/125/deliver", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [125, 3, "Delivered"], "entries": 64, "rows": 26, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Shipped", "event": "Deliver", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/125/pay", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [125, 3, "Delivered"], "entries": 64, "rows": 26, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Delivered", "event": "Pay", "test": "test_all_pairs"}
+{"observed": "Delivered", "pair": ["Delivered", "Pay"], "test": "test_all_pairs", "version": 3}
+{"body": "{\"id\":\"126\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/126", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [126, 0, "Pending"], "entries": 65, "rows": 27, "test": "test_all_pairs"}
+{"body": "{\"id\":\"126\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/126/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [126, 1, "Paid"], "entries": 66, "rows": 27, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"126\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/126/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [126, 2, "Shipped"], "entries": 67, "rows": 27, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"id\":\"126\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "POST", "path": "/orders/126/deliver", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [126, 3, "Delivered"], "entries": 68, "rows": 27, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Shipped", "event": "Deliver", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/126/ship", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [126, 3, "Delivered"], "entries": 68, "rows": 27, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Delivered", "event": "Ship", "test": "test_all_pairs"}
+{"observed": "Delivered", "pair": ["Delivered", "Ship"], "test": "test_all_pairs", "version": 3}
+{"body": "{\"id\":\"127\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/127", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [127, 0, "Pending"], "entries": 69, "rows": 28, "test": "test_all_pairs"}
+{"body": "{\"id\":\"127\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/127/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [127, 1, "Paid"], "entries": 70, "rows": 28, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"127\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/127/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [127, 2, "Shipped"], "entries": 71, "rows": 28, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"id\":\"127\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "POST", "path": "/orders/127/deliver", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [127, 3, "Delivered"], "entries": 72, "rows": 28, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Shipped", "event": "Deliver", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/127/deliver", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [127, 3, "Delivered"], "entries": 72, "rows": 28, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Delivered", "event": "Deliver", "test": "test_all_pairs"}
+{"observed": "Delivered", "pair": ["Delivered", "Deliver"], "test": "test_all_pairs", "version": 3}
+{"body": "{\"id\":\"128\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/128", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [128, 0, "Pending"], "entries": 73, "rows": 29, "test": "test_all_pairs"}
+{"body": "{\"id\":\"128\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/128/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [128, 1, "Paid"], "entries": 74, "rows": 29, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"128\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/128/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [128, 2, "Shipped"], "entries": 75, "rows": 29, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"id\":\"128\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "POST", "path": "/orders/128/deliver", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [128, 3, "Delivered"], "entries": 76, "rows": 29, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Shipped", "event": "Deliver", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/128/cancel", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [128, 3, "Delivered"], "entries": 76, "rows": 29, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Delivered", "event": "Cancel", "test": "test_all_pairs"}
+{"observed": "Delivered", "pair": ["Delivered", "Cancel"], "test": "test_all_pairs", "version": 3}
+{"body": "{\"id\":\"129\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/129", "status": 201, "test": "test_all_pairs"}
+{"actual_head": [129, 0, "Pending"], "entries": 77, "rows": 30, "test": "test_all_pairs"}
+{"body": "{\"id\":\"129\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/129/pay", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [129, 1, "Paid"], "entries": 78, "rows": 30, "test": "test_all_pairs"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_all_pairs"}
+{"body": "{\"id\":\"129\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/129/ship", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [129, 2, "Shipped"], "entries": 79, "rows": 30, "test": "test_all_pairs"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_all_pairs"}
+{"body": "{\"id\":\"129\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "POST", "path": "/orders/129/deliver", "status": 200, "test": "test_all_pairs"}
+{"actual_head": [129, 3, "Delivered"], "entries": 80, "rows": 30, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Shipped", "event": "Deliver", "test": "test_all_pairs"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/129/refund", "status": 409, "test": "test_all_pairs"}
+{"actual_head": [129, 3, "Delivered"], "entries": 80, "rows": 30, "test": "test_all_pairs"}
+{"after": "Delivered", "before": "Delivered", "event": "Refund", "test": "test_all_pairs"}
+{"observed": "Delivered", "pair": ["Delivered", "Refund"], "test": "test_all_pairs", "version": 3}
+{"actual_head": [129, 3, "Delivered"], "entries": 80, "rows": 30, "test": "test_all_pairs"}
+{"completed": 105, "test": "test_all_pairs"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_audit_write_failure_rolls_back"}
+{"body": "{\"id\":\"7\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/7", "status": 201, "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": [7, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_audit_write_failure_rolls_back"}
+{"body": "{\"error\":\"storage\"}", "expected": 500, "method": "POST", "path": "/orders/7/pay", "status": 500, "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": [7, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_audit_write_failure_rolls_back"}
+{"body": "{\"id\":\"7\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 200, "method": "GET", "path": "/orders/7", "status": 200, "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": [7, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_audit_write_failure_rolls_back"}
+{"body": "{\"id\":\"7\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/7/pay", "status": 200, "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": [7, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_audit_write_failure_rolls_back"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_audit_write_failure_rolls_back"}
+{"body": "{\"id\":\"7\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/7/ship", "status": 200, "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": [7, 2, "Shipped"], "entries": 3, "rows": 1, "test": "test_audit_write_failure_rolls_back"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": [7, 2, "Shipped"], "entries": 3, "rows": 1, "test": "test_audit_write_failure_rolls_back"}
+{"completed": 5, "test": "test_audit_write_failure_rolls_back"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_commit_blocked_by_reader"}
+{"body": "{\"id\":\"8\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/8", "status": 201, "test": "test_commit_blocked_by_reader"}
+{"actual_head": [8, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_commit_blocked_by_reader"}
+{"body": "{\"error\":\"storage\"}", "expected": 500, "method": "POST", "path": "/orders/8/pay", "status": 500, "test": "test_commit_blocked_by_reader"}
+{"actual_head": [8, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_commit_blocked_by_reader"}
+{"body": "{\"id\":\"8\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 200, "method": "GET", "path": "/orders/8", "status": 200, "test": "test_commit_blocked_by_reader"}
+{"actual_head": [8, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_commit_blocked_by_reader"}
+{"body": "{\"id\":\"8\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/8/pay", "status": 200, "test": "test_commit_blocked_by_reader"}
+{"actual_head": [8, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_commit_blocked_by_reader"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_commit_blocked_by_reader"}
+{"actual_head": [8, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_commit_blocked_by_reader"}
+{"completed": 4, "test": "test_commit_blocked_by_reader"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_corrupt_state"}
+{"body": "{\"id\":\"7\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/7", "status": 201, "test": "test_corrupt_state"}
+{"actual_head": [7, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_corrupt_state"}
+{"body": "{\"error\":\"invalid order\"}", "expected": 500, "method": "GET", "path": "/orders/7", "status": 500, "test": "test_corrupt_state"}
+{"actual_head": [7, 0, "Unknown"], "entries": 1, "rows": 1, "test": "test_corrupt_state"}
+{"body": "{\"error\":\"invalid order\"}", "expected": 500, "method": "POST", "path": "/orders/7/pay", "status": 500, "test": "test_corrupt_state"}
+{"actual_head": [7, 0, "Unknown"], "entries": 1, "rows": 1, "test": "test_corrupt_state"}
+{"actual_head": [7, 0, "Unknown"], "entries": 1, "rows": 1, "test": "test_corrupt_state"}
+{"completed": 3, "test": "test_corrupt_state"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"missing order\"}", "expected": 404, "method": "GET", "path": "/orders/9", "status": 404, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"missing order\"}", "expected": 404, "method": "POST", "path": "/orders/9/ship", "status": 404, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"invalid id\"}", "expected": 404, "method": "POST", "path": "/orders/", "status": 404, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"invalid id\"}", "expected": 404, "method": "POST", "path": "/orders/0", "status": 404, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"invalid id\"}", "expected": 404, "method": "POST", "path": "/orders/01", "status": 404, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"invalid id\"}", "expected": 404, "method": "POST", "path": "/orders/-1", "status": 404, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"invalid id\"}", "expected": 404, "method": "POST", "path": "/orders/9a", "status": 404, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"invalid id\"}", "expected": 404, "method": "POST", "path": "/orders/1000000000", "status": 404, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_http_boundaries"}
+{"body": "{\"id\":\"999999999\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/999999999", "status": 201, "test": "test_http_boundaries"}
+{"actual_head": [999999999, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"method\"}", "expected": 405, "method": "PUT", "path": "/orders/999999999", "status": 405, "test": "test_http_boundaries"}
+{"actual_head": [999999999, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_http_boundaries"}
+{"body": "", "expected": 405, "method": "HEAD", "path": "/orders/999999999/ship", "status": 405, "test": "test_http_boundaries"}
+{"actual_head": [999999999, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_http_boundaries"}
+{"body": "{\"error\":\"Content Too Large\"}", "expected": 413, "method": "POST", "path": "/orders/999999999/pay", "status": 413, "test": "test_http_boundaries"}
+{"actual_head": [999999999, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_http_boundaries"}
+{"body": "{\"id\":\"999999999\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 200, "method": "GET", "path": "/orders/999999999", "status": 200, "test": "test_http_boundaries"}
+{"actual_head": [999999999, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_http_boundaries"}
+{"body": "", "expected": 200, "method": "HEAD", "path": "/orders/999999999", "status": 200, "test": "test_http_boundaries"}
+{"actual_head": [999999999, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_http_boundaries"}
+{"actual_head": [999999999, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_http_boundaries"}
+{"completed": 14, "test": "test_http_boundaries"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_isolation"}
+{"body": "{\"id\":\"1\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/1", "status": 201, "test": "test_isolation"}
+{"actual_head": [1, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_isolation"}
+{"body": "{\"id\":\"2\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/2", "status": 201, "test": "test_isolation"}
+{"actual_head": [2, 0, "Pending"], "entries": 2, "rows": 2, "test": "test_isolation"}
+{"body": "{\"id\":\"2\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/2/pay", "status": 200, "test": "test_isolation"}
+{"actual_head": [2, 1, "Paid"], "entries": 3, "rows": 2, "test": "test_isolation"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_isolation"}
+{"body": "{\"id\":\"1\",\"state\":\"Cancelled\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/1/cancel", "status": 200, "test": "test_isolation"}
+{"actual_head": [2, 1, "Paid"], "entries": 4, "rows": 2, "test": "test_isolation"}
+{"after": "Cancelled", "before": "Pending", "event": "Cancel", "test": "test_isolation"}
+{"body": "{\"id\":\"2\",\"state\":\"Refunded\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/2/refund", "status": 200, "test": "test_isolation"}
+{"actual_head": [2, 2, "Refunded"], "entries": 5, "rows": 2, "test": "test_isolation"}
+{"after": "Refunded", "before": "Paid", "event": "Refund", "test": "test_isolation"}
+{"actual_head": [2, 2, "Refunded"], "entries": 5, "rows": 2, "test": "test_isolation"}
+{"completed": 5, "test": "test_isolation"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_paid_shipping"}
+{"body": "{\"id\":\"3\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/3", "status": 201, "test": "test_paid_shipping"}
+{"actual_head": [3, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_paid_shipping"}
+{"body": "{\"id\":\"3\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/3/pay", "status": 200, "test": "test_paid_shipping"}
+{"actual_head": [3, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_paid_shipping"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_paid_shipping"}
+{"body": "{\"id\":\"3\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/3/ship", "status": 200, "test": "test_paid_shipping"}
+{"actual_head": [3, 2, "Shipped"], "entries": 3, "rows": 1, "test": "test_paid_shipping"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_paid_shipping"}
+{"actual_head": [3, 2, "Shipped"], "entries": 3, "rows": 1, "test": "test_paid_shipping"}
+{"completed": 3, "test": "test_paid_shipping"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_read_grant_does_not_authorize_server"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_read_grant_does_not_authorize_server"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_restart_and_retry"}
+{"body": "{\"id\":\"42\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/42", "status": 201, "test": "test_restart_and_retry"}
+{"actual_head": [42, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_restart_and_retry"}
+{"body": "{\"id\":\"42\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "POST", "path": "/orders/42/pay", "status": 200, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"after": "Paid", "before": "Pending", "event": "Pay", "test": "test_restart_and_retry"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/42/pay", "status": 409, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"after": "Paid", "before": "Paid", "event": "Pay", "test": "test_restart_and_retry"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/42", "status": 409, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"completed": 4, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"body": "{\"id\":\"42\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "GET", "path": "/orders/42", "status": 200, "test": "test_restart_and_retry"}
+{"actual_head": [42, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_restart_and_retry"}
+{"body": "{\"id\":\"42\",\"state\":\"Shipped\",\"version\":\"2\"}", "expected": 200, "method": "POST", "path": "/orders/42/ship", "status": 200, "test": "test_restart_and_retry"}
+{"actual_head": [42, 2, "Shipped"], "entries": 3, "rows": 1, "test": "test_restart_and_retry"}
+{"after": "Shipped", "before": "Paid", "event": "Ship", "test": "test_restart_and_retry"}
+{"body": "{\"id\":\"42\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "POST", "path": "/orders/42/deliver", "status": 200, "test": "test_restart_and_retry"}
+{"actual_head": [42, 3, "Delivered"], "entries": 4, "rows": 1, "test": "test_restart_and_retry"}
+{"after": "Delivered", "before": "Shipped", "event": "Deliver", "test": "test_restart_and_retry"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/42/refund", "status": 409, "test": "test_restart_and_retry"}
+{"actual_head": [42, 3, "Delivered"], "entries": 4, "rows": 1, "test": "test_restart_and_retry"}
+{"after": "Delivered", "before": "Delivered", "event": "Refund", "test": "test_restart_and_retry"}
+{"body": "{\"id\":\"42\",\"state\":\"Delivered\",\"version\":\"3\"}", "expected": 200, "method": "GET", "path": "/orders/42", "status": 200, "test": "test_restart_and_retry"}
+{"actual_head": [42, 3, "Delivered"], "entries": 4, "rows": 1, "test": "test_restart_and_retry"}
+{"actual_head": [42, 3, "Delivered"], "entries": 4, "rows": 1, "test": "test_restart_and_retry"}
+{"completed": 5, "test": "test_restart_and_retry"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_retry_after_unread_reply"}
+{"body": "{\"id\":\"41\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/41", "status": 201, "test": "test_retry_after_unread_reply"}
+{"actual_head": [41, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_retry_after_unread_reply"}
+{"body": "{\"error\":\"transition unavailable\"}", "expected": 409, "method": "POST", "path": "/orders/41/pay", "status": 409, "test": "test_retry_after_unread_reply"}
+{"actual_head": [41, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_retry_after_unread_reply"}
+{"after": "Paid", "before": "Paid", "event": "Pay", "test": "test_retry_after_unread_reply"}
+{"body": "{\"id\":\"41\",\"state\":\"Paid\",\"version\":\"1\"}", "expected": 200, "method": "GET", "path": "/orders/41", "status": 200, "test": "test_retry_after_unread_reply"}
+{"actual_head": [41, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_retry_after_unread_reply"}
+{"test": "test_retry_after_unread_reply", "unread_reply": "POST /orders/41/pay"}
+{"actual_head": [41, 1, "Paid"], "entries": 2, "rows": 1, "test": "test_retry_after_unread_reply"}
+{"completed": 4, "test": "test_retry_after_unread_reply"}
+{"actual_head": null, "entries": 0, "rows": 0, "test": "test_unknown_or_read_never_mutates"}
+{"body": "{\"id\":\"1\",\"state\":\"Pending\",\"version\":\"0\"}", "expected": 201, "method": "POST", "path": "/orders/1", "status": 201, "test": "test_unknown_or_read_never_mutates"}
+{"actual_head": [1, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_unknown_or_read_never_mutates"}
+{"body": "{\"error\":\"method\"}", "expected": 405, "method": "GET", "path": "/orders/1/pay", "status": 405, "test": "test_unknown_or_read_never_mutates"}
+{"actual_head": [1, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_unknown_or_read_never_mutates"}
+{"body": "{\"error\":\"unknown event\"}", "expected": 404, "method": "POST", "path": "/orders/1/sell", "status": 404, "test": "test_unknown_or_read_never_mutates"}
+{"actual_head": [1, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_unknown_or_read_never_mutates"}
+{"body": "{\"error\":\"unknown event\"}", "expected": 404, "method": "POST", "path": "/orders/1/pay/extra", "status": 404, "test": "test_unknown_or_read_never_mutates"}
+{"actual_head": [1, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_unknown_or_read_never_mutates"}
+{"body": "{\"error\":\"unknown event\"}", "expected": 404, "method": "POST", "path": "/orders/1/", "status": 404, "test": "test_unknown_or_read_never_mutates"}
+{"actual_head": [1, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_unknown_or_read_never_mutates"}
+{"actual_head": [1, 0, "Pending"], "entries": 1, "rows": 1, "test": "test_unknown_or_read_never_mutates"}
+{"completed": 5, "test": "test_unknown_or_read_never_mutates"}

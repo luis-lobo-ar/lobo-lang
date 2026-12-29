@@ -1,0 +1,27 @@
+test_paid_shipping (__main__.Orders.test_paid_shipping) ... FAIL
+
+======================================================================
+FAIL: test_paid_shipping (__main__.Orders.test_paid_shipping)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 228, in test_paid_shipping
+    self.apply(3, "Pay")
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 217, in apply
+    self.request(
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 200, in request
+    self.storage()
+  File "/home/luis/dev/lobo-ar/lobo-lang/verification/fulfillment/test_service.py", line 115, in storage
+    self.assertEqual(history, expected, "audit history mismatch")
+AssertionError: Lists differ: [(3, 0, 'Pending')] != [(3, 0, 'Pending'), (3, 1, 'Paid')]
+
+Second list contains 1 additional elements.
+First extra element 1:
+(3, 1, 'Paid')
+
+- [(3, 0, 'Pending')]
++ [(3, 0, 'Pending'), (3, 1, 'Paid')] : audit history mismatch
+
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+FAILED (failures=1)

@@ -1,0 +1,33 @@
+test_ambiguous_rule_rejected (test_behavior.Behavior.test_ambiguous_rule_rejected) ... ok
+test_arithmetic_overflow_even_if_final_value_fits (test_behavior.Behavior.test_arithmetic_overflow_even_if_final_value_fits) ... ok
+test_artifacts (test_behavior.Behavior.test_artifacts) ... ok
+test_bundle_permissions_are_mentions (test_behavior.Behavior.test_bundle_permissions_are_mentions) ... ok
+test_cycle_passes_safety_but_fails_progress (test_behavior.Behavior.test_cycle_passes_safety_but_fails_progress) ... ok
+test_declared_actions_and_dependencies (test_behavior.Behavior.test_declared_actions_and_dependencies) ... ok
+test_evidence_projection (test_behavior.Behavior.test_evidence_projection) ... ok
+test_fee_breaks_postcondition (test_behavior.Behavior.test_fee_breaks_postcondition) ... ok
+test_illegal_shortcut (test_behavior.Behavior.test_illegal_shortcut) ... ok
+test_inconsistent_precondition (test_behavior.Behavior.test_inconsistent_precondition) ... ok
+test_never_advances (test_behavior.Behavior.test_never_advances) ... ok
+test_pin_contracts_but_allow_body_edits (test_behavior.Behavior.test_pin_contracts_but_allow_body_edits) ... ok
+test_precondition_underflow (test_behavior.Behavior.test_precondition_underflow) ... ok
+test_proofs_and_native (test_behavior.Behavior.test_proofs_and_native) ... ok
+test_prove_contracts (test_behavior.Behavior.test_prove_contracts) ... ok
+test_shortest_replay_with_wrong_initial (test_behavior.Behavior.test_shortest_replay_with_wrong_initial) ... ok
+test_standalone_explorer (test_behavior.Behavior.test_standalone_explorer) ... ok
+test_terminal_and_progress (test_behavior.Behavior.test_terminal_and_progress) ... ok
+test_unknown_obligation_fails_closed (test_behavior.Behavior.test_unknown_obligation_fails_closed) ... ok
+test_unsupported_arithmetic (test_behavior.Behavior.test_unsupported_arithmetic) ... ok
+test_unsupported_ast_rejected_even_on_unreachable_arm (test_behavior.Behavior.test_unsupported_ast_rejected_even_on_unreachable_arm) ... ok
+test_weakened_requirement_pin (test_behavior.Behavior.test_weakened_requirement_pin) ... ok
+test_wrong_jar_is_inconclusive (test_behavior.Behavior.test_wrong_jar_is_inconclusive) ... ok
+test_wrong_target_and_shortest_replay (test_behavior.Behavior.test_wrong_target_and_shortest_replay) ... ok
+test_inconsistent_marker_fails_the_runtime_guard (test_typestate.TypedOrder.test_inconsistent_marker_fails_the_runtime_guard) ... ok
+test_marker_alone_does_not_consume_the_order (test_typestate.TypedOrder.test_marker_alone_does_not_consume_the_order) ... ok
+test_paid_shipping_runs (test_typestate.TypedOrder.test_paid_shipping_runs) ... ok
+test_shipping_unpaid_fails_at_compile_time (test_typestate.TypedOrder.test_shipping_unpaid_fails_at_compile_time) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 26.273s
+
+OK

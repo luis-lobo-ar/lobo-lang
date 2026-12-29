@@ -1990,6 +1990,37 @@
         "Behavior of arbitrary programs or real concurrent actors",
         "Better agent productivity"
       ]
+    },
+    {
+      "id": "local-055",
+      "date": "2026-12-28",
+      "title": "Validating frozen order rules through HTTP and SQLite",
+      "evidence_kind": "Native application, independent observations, seeded faults and repetitions",
+      "status": "Experimental sidecar on Core 1.11, no agent trials",
+      "files": [
+        {
+          "path": "research/fulfillment-2026-12-28.md",
+          "sha256": "9fdd3b34b4dd9ffb44dd46f5f212058dc5e5116b40933e33c6938c8cf8d3edb9"
+        },
+        {
+          "path": "benchmarks/results/2026-12-28-fulfillment.json",
+          "sha256": "7706687df2908d744be2053c8ea172aa63bd792abec7d85180d47a602e10464c"
+        },
+        {
+          "path": "decisions/0079-fulfillment-validation.md",
+          "sha256": "3647a7930990c37114820bfaab61d9e76ee61e53c937045610b60908625089cf"
+        }
+      ],
+      "supports": [
+        "Matching observations for all 30 state and event pairs on both native backends",
+        "All eight targeted faults exposed with seven outside the proved domain",
+        "Database readback exposed an incorrect commit hidden behind the expected HTTP status"
+      ],
+      "does_not_establish": [
+        "Proof of the service, database or native compiler",
+        "Fault prevalence or general detection rate",
+        "Production readiness or improved agent performance"
+      ]
     }
   ],
   "backend_recommendation": {

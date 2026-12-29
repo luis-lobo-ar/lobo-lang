@@ -1,0 +1,254 @@
+flowchart LR
+    N0["fulfillment.exchange"]
+    N1["clock.read"]
+    N0 -->|actions| N1
+    N2["db.close"]
+    N0 -->|actions| N2
+    N3["db.execute"]
+    N0 -->|actions| N3
+    N4["db.open"]
+    N0 -->|actions| N4
+    N5["db.read"]
+    N0 -->|actions| N5
+    N6["db.transaction"]
+    N0 -->|actions| N6
+    N7["net.read"]
+    N0 -->|actions| N7
+    N8["net.write"]
+    N0 -->|actions| N8
+    N9["fulfillment.serve"]
+    N9 -->|actions| N1
+    N9 -->|actions| N2
+    N9 -->|actions| N3
+    N9 -->|actions| N4
+    N9 -->|actions| N5
+    N9 -->|actions| N6
+    N10["native.authorize"]
+    N9 -->|actions| N10
+    N11["net.accept"]
+    N9 -->|actions| N11
+    N12["net.close"]
+    N9 -->|actions| N12
+    N13["net.listen"]
+    N9 -->|actions| N13
+    N9 -->|actions| N7
+    N9 -->|actions| N8
+    N14["fulfillment.error"]
+    N15["fulfillment.order_id"]
+    N16["fulfillment.respond"]
+    N16 -->|actions| N2
+    N16 -->|actions| N3
+    N16 -->|actions| N4
+    N16 -->|actions| N5
+    N16 -->|actions| N6
+    N17["fulfillment.route"]
+    N17 -->|actions| N2
+    N17 -->|actions| N3
+    N17 -->|actions| N4
+    N17 -->|actions| N5
+    N17 -->|actions| N6
+    N18["fulfillment.handle"]
+    N18 -->|actions| N2
+    N18 -->|actions| N3
+    N18 -->|actions| N4
+    N18 -->|actions| N5
+    N18 -->|actions| N6
+    N19["fulfillment.encode"]
+    N20["fulfillment.schema"]
+    N20 -->|actions| N2
+    N20 -->|actions| N3
+    N20 -->|actions| N5
+    N20 -->|actions| N6
+    N21["fulfillment.setup"]
+    N21 -->|actions| N2
+    N21 -->|actions| N3
+    N21 -->|actions| N4
+    N21 -->|actions| N5
+    N21 -->|actions| N6
+    N21 -->|actions| N10
+    N22["fulfillment.label"]
+    N23["fulfillment.decode"]
+    N24["fulfillment.load"]
+    N24 -->|actions| N2
+    N24 -->|actions| N3
+    N24 -->|actions| N5
+    N25["fulfillment.record_state"]
+    N25 -->|actions| N2
+    N25 -->|actions| N3
+    N25 -->|actions| N5
+    N26["fulfillment.change"]
+    N26 -->|actions| N2
+    N26 -->|actions| N3
+    N26 -->|actions| N5
+    N27["fulfillment.transaction"]
+    N27 -->|actions| N2
+    N27 -->|actions| N3
+    N27 -->|actions| N5
+    N27 -->|actions| N6
+    N28["fulfillment.dispatch"]
+    N28 -->|actions| N2
+    N28 -->|actions| N3
+    N28 -->|actions| N4
+    N28 -->|actions| N5
+    N28 -->|actions| N6
+    N29["lobo.http.text_response"]
+    N30["lobo.http.json_document"]
+    N31["lobo.http.not_found"]
+    N32["lobo.http.method_not_allowed"]
+    N33["lobo.http.read_method"]
+    N34["lobo.http.strip_prefix"]
+    N35["lobo.http.quote_byte"]
+    N36["lobo.http.json_string"]
+    N37["lobo.http.server.line_end"]
+    N38["lobo.http.server.header_end"]
+    N39["lobo.http.server.find_byte"]
+    N40["lobo.http.server.token"]
+    N41["lobo.http.server.token_range"]
+    N42["lobo.http.server.lower"]
+    N43["lobo.http.server.header_name"]
+    N44["lobo.http.server.whitespace"]
+    N45["lobo.http.server.trim_start"]
+    N46["lobo.http.server.trim_end"]
+    N47["lobo.http.server.visible_value"]
+    N48["lobo.http.server.host_value"]
+    N49["lobo.http.server.length_value"]
+    N50["lobo.http.server.next_header"]
+    N51["lobo.http.server.parse"]
+    N52["lobo.http.server.reason"]
+    N53["lobo.http.server.json_response"]
+    N54["lobo.http.server.error_response"]
+    N55["lobo.http.server.wire"]
+    N56["lobo.http.server.respond"]
+    N57["lobo.http.transport.receive"]
+    N57 -->|actions| N1
+    N57 -->|actions| N7
+    N58["lobo.http.transport.send_all"]
+    N58 -->|actions| N1
+    N58 -->|actions| N8
+    N59["lobo.38aa8ce7f12ae34d85c2d13f0fd2e28c"]
+    N59 -->|actions| N1
+    N59 -->|actions| N7
+    N60["lobo.66f68b42c4adeae5acf0b3216b3eb9ce"]
+    N60 -->|actions| N1
+    N60 -->|actions| N8
+    N61["lobo.bcfd9ba61989fa8f4c6d0f7b03215317"]
+    N61 -->|actions| N12
+    N62["lobo.f56b0cbe0a96c4c9a372ea7f199aac15"]
+    N63["lobo.902d01e286cd89f72ff730d0e625215c"]
+    N64["lobo.292bec26a2e715e93a50f16e1abdca42"]
+    N65["lobo.bcae73410f94fbd16a9d5c65c3b8f724"]
+    N65 -->|actions| N11
+    N66["lobo.9208dfdc80f89314742515856200df08"]
+    N66 -->|actions| N1
+    N66 -->|actions| N7
+    N67["lobo.http.transport.serve_one"]
+    N67 -->|actions| N1
+    N67 -->|actions| N7
+    N67 -->|actions| N8
+    N68["lobo.http.transport.serve"]
+    N68 -->|actions| N1
+    N68 -->|actions| N11
+    N68 -->|actions| N12
+    N68 -->|actions| N7
+    N68 -->|actions| N8
+    N69["lobo.c53cea940d336abcf43be7003bfc003b"]
+    N69 -->|actions| N12
+    N70["lobo.852b35fdd21c1b3ce25a6ae27fbf6148"]
+    N70 -->|actions| N1
+    N70 -->|actions| N11
+    N70 -->|actions| N12
+    N70 -->|actions| N13
+    N70 -->|actions| N7
+    N70 -->|actions| N8
+    N71["lobo.0935a528ddd246a79a5f2cd965cced31"]
+    N72["lobo.json.object"]
+    N73["lobo.json.field"]
+    N74["lobo.json.array"]
+    N75["lobo.json.append"]
+    N76["lobo.json.has_key"]
+    N77["lobo.json.unique_fields"]
+    N78["lobo.json.skip_digits"]
+    N79["lobo.json.is_number"]
+    N80["lobo.json.number_token"]
+    N81["lobo.json.integer_text"]
+    N82["lobo.json.array_tasks"]
+    N83["lobo.json.object_tasks"]
+    N84["lobo.json.flatten"]
+    N85["lobo.json.stringify"]
+    N86["lobo.json.response"]
+    N87["lobo.permissions.none"]
+    N88["lobo.permissions.one"]
+    N89["lobo.permissions.allow"]
+    N90["lobo.permissions.abi_mask"]
+    N91["lobo.permissions.restrict"]
+    N91 -->|actions| N10
+    N92["lobo.66a2a8e53fd4163a2e038a2fe5b68546"]
+    N93["lobo.a066d2d1100c7d222d8c4c9a6891123a"]
+    N94["lobo.0c1ef938c6325139c192f42ef8b9870a"]
+    N95["lobo.51fecacad709be4603162cf590b4d26f"]
+    N96["lobo.sql.error_kind"]
+    N97["lobo.sql.error_details"]
+    N98["lobo.sql.bool_result"]
+    N99["lobo.sql.open"]
+    N99 -->|actions| N4
+    N100["lobo.sql.restrict"]
+    N100 -->|actions| N10
+    N101["lobo.886c4b0a3dabfb731412c11d8f6510e9"]
+    N101 -->|actions| N10
+    N102["lobo.fac29eae9b9d398b7a2658f35d3bc68c"]
+    N102 -->|actions| N10
+    N103["lobo.sql.close"]
+    N103 -->|actions| N2
+    N104["lobo.sql.begin"]
+    N104 -->|actions| N6
+    N105["lobo.sql.commit"]
+    N105 -->|actions| N6
+    N106["lobo.sql.rollback"]
+    N106 -->|actions| N6
+    N107["lobo.sql.no_params"]
+    N108["lobo.sql.params1"]
+    N109["lobo.sql.params2"]
+    N110["lobo.sql.bind_value"]
+    N110 -->|actions| N3
+    N111["lobo.sql.bind_all"]
+    N111 -->|actions| N3
+    N112["lobo.sql.read_value"]
+    N112 -->|actions| N5
+    N113["lobo.sql.read_row"]
+    N113 -->|actions| N5
+    N114["lobo.sql.read_rows"]
+    N114 -->|actions| N3
+    N114 -->|actions| N5
+    N115["lobo.sql.run_query"]
+    N115 -->|actions| N3
+    N115 -->|actions| N5
+    N116["lobo.sql.query_raw"]
+    N116 -->|actions| N2
+    N116 -->|actions| N3
+    N116 -->|actions| N5
+    N117["lobo.sql.query"]
+    N117 -->|actions| N2
+    N117 -->|actions| N3
+    N117 -->|actions| N5
+    N118["lobo.sql.run_execute"]
+    N118 -->|actions| N3
+    N118 -->|actions| N5
+    N119["lobo.sql.execute_raw"]
+    N119 -->|actions| N2
+    N119 -->|actions| N3
+    N119 -->|actions| N5
+    N120["lobo.sql.execute"]
+    N120 -->|actions| N2
+    N120 -->|actions| N3
+    N120 -->|actions| N5
+    N121["lobo.sql.error_code"]
+    N122["lobo.sql.expect_columns"]
+    N123["lobo.sql.cell_at"]
+    N124["lobo.sql.integer_at"]
+    N125["lobo.sql.decimal_at"]
+    N126["lobo.sql.text_at"]
+    N127["lobo.sql.bytes_at"]
+    N128["shop.initial"]
+    N129["shop.step"]
+    N130["lobo.generic.d4d68ac65536c25f9a8bb20c33abde90"]
+    N131["lobo.generic.e0a8dbd7134945c65b425e06c06f5862"]

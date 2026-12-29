@@ -1,0 +1,28 @@
+{
+  "format": "lobo-identities/0.1",
+  "identities": {
+    "exchange": "fulfillment.exchange",
+    "serve": "fulfillment.serve",
+    "module": "fulfillment.module.app",
+    "access.restrict": "lobo.permissions.restrict",
+    "sql.Permission": "lobo.5ef1f873f38ab1532a2039039c50d0a0",
+    "sql.allow": "lobo.0c1ef938c6325139c192f42ef8b9870a",
+    "sql.one": "lobo.a066d2d1100c7d222d8c4c9a6891123a",
+    "sql.restrict_native": "lobo.886c4b0a3dabfb731412c11d8f6510e9",
+    "io.AcceptState": "lobo.95e2173c2d0c2846576085c988e32742",
+    "io.Connection": "lobo.4ae4eeb53df6b7e522d75924dd21bbeb",
+    "io.Prepared": "lobo.62f85d01d8e51b0209eb2fafa443c5ae",
+    "io.ServeState": "lobo.http.transport.ServeState",
+    "io.server_permissions": "lobo.0935a528ddd246a79a5f2cd965cced31",
+    "io.prepare_request": "lobo.9208dfdc80f89314742515856200df08",
+    "io.send_response": "lobo.66f68b42c4adeae5acf0b3216b3eb9ce",
+    "io.finish_connection": "lobo.bcfd9ba61989fa8f4c6d0f7b03215317",
+    "io.next_connection": "lobo.bcae73410f94fbd16a9d5c65c3b8f724",
+    "io.serving": "lobo.902d01e286cd89f72ff730d0e625215c",
+    "io.finish_listener": "lobo.c53cea940d336abcf43be7003bfc003b",
+    "http.Request": "lobo.http.server.Request",
+    "helpers.Response": "example.web.response",
+    "controller.handle": "fulfillment.handle",
+    "controller.encode": "fulfillment.encode"
+  }
+}

@@ -1,0 +1,42 @@
+module fulfillment;
+
+use access { restrict };
+use sql { Permission, allow, one, restrict_native };
+use io { AcceptState, Connection, Prepared, ServeState, server_permissions, prepare_request,
+  send_response, finish_connection, next_connection, serving, finish_listener };
+use http { Request };
+use helpers { Response };
+use controller { handle, encode };
+
+fn exchange(stream: Native::Stream, cap: Native::Capability, store: Native::SqliteCapability) -> I64
+actions { clock.read, net.read, net.write, db.open, db.transaction, db.execute, db.read, db.close }
+{
+  match prepare_request(stream, cap) {
+    Failed(code) => code,
+    Respond(bytes) => send_response(stream, cap, bytes),
+    Handle(request) => {
+      let response = handle(store, request);
+      send_response(stream, cap, encode(response, request))
+    }
+  }
+}
+
+fn serve(port: I64, count: I64) -> Native::I64Result
+actions { native.authorize, clock.read, net.listen, net.accept, net.read, net.write, net.close,
+  db.open, db.transaction, db.execute, db.read, db.close }
+requires { port > 0 && port <= 65535 && count > 0 && count <= 128 }
+{
+  let cap = try restrict(Native::capability(), server_permissions());
+  let store = try restrict_native(Native::sqlite_capability(), allow(one(Read), Write));
+  let listener = try Native::listen(cap, port);
+  let final = while(state: ServeState = ServeState { handled: 0, polls: 0, error: 0 };
+    serving(state, count)) {
+    match next_connection(listener, state, count) {
+      Retry(stopped) => stopped,
+      Accepted(connection) => finish_connection(connection.stream,
+        exchange(connection.stream, cap, store), connection.state)
+    }
+  };
+  let outcome: Native::I64Result = if final.error != 0 { Err(final.error) } else { Ok(final.handled) };
+  finish_listener(listener, outcome)
+}

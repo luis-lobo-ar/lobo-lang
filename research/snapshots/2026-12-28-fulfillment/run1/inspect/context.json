@@ -1,0 +1,1562 @@
+{
+  "fulfillment.change": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.label",
+      "fulfillment.load",
+      "fulfillment.record_state",
+      "lobo.sql.execute",
+      "lobo.sql.params2",
+      "shop.initial",
+      "shop.step"
+    ],
+    "name": "change",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.decode": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.label",
+      "lobo.sql.expect_columns",
+      "lobo.sql.integer_at",
+      "lobo.sql.text_at"
+    ],
+    "name": "decode",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.dispatch": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.open",
+      "db.read",
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.load",
+      "fulfillment.transaction",
+      "lobo.sql.close",
+      "lobo.sql.open"
+    ],
+    "name": "dispatch",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.encode": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.find_byte",
+      "lobo.json.integer_text"
+    ],
+    "name": "encode",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.error": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.json_response",
+      "lobo.json.field",
+      "lobo.json.object"
+    ],
+    "name": "error",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.exchange": {
+    "actions": [
+      "clock.read",
+      "db.close",
+      "db.execute",
+      "db.open",
+      "db.read",
+      "db.transaction",
+      "net.read",
+      "net.write"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.encode",
+      "fulfillment.handle",
+      "lobo.66f68b42c4adeae5acf0b3216b3eb9ce",
+      "lobo.9208dfdc80f89314742515856200df08"
+    ],
+    "name": "exchange",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.handle": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.open",
+      "db.read",
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.error",
+      "fulfillment.route",
+      "lobo.http.strip_prefix"
+    ],
+    "name": "handle",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.label": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "label",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.load": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.decode",
+      "lobo.sql.params1",
+      "lobo.sql.query"
+    ],
+    "name": "load",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.order_id": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "order_id",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.record_state": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.execute",
+      "lobo.sql.params1"
+    ],
+    "name": "record_state",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.respond": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.open",
+      "db.read",
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.dispatch",
+      "fulfillment.error",
+      "fulfillment.label",
+      "lobo.http.server.json_response",
+      "lobo.json.field",
+      "lobo.json.integer_text",
+      "lobo.json.object"
+    ],
+    "name": "respond",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.route": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.open",
+      "db.read",
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.error",
+      "fulfillment.order_id",
+      "fulfillment.respond",
+      "lobo.http.server.find_byte"
+    ],
+    "name": "route",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.schema": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read",
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.begin",
+      "lobo.sql.commit",
+      "lobo.sql.execute",
+      "lobo.sql.no_params"
+    ],
+    "name": "schema",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.serve": {
+    "actions": [
+      "clock.read",
+      "db.close",
+      "db.execute",
+      "db.open",
+      "db.read",
+      "db.transaction",
+      "native.authorize",
+      "net.accept",
+      "net.close",
+      "net.listen",
+      "net.read",
+      "net.write"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.exchange",
+      "lobo.0935a528ddd246a79a5f2cd965cced31",
+      "lobo.0c1ef938c6325139c192f42ef8b9870a",
+      "lobo.886c4b0a3dabfb731412c11d8f6510e9",
+      "lobo.902d01e286cd89f72ff730d0e625215c",
+      "lobo.a066d2d1100c7d222d8c4c9a6891123a",
+      "lobo.bcae73410f94fbd16a9d5c65c3b8f724",
+      "lobo.bcfd9ba61989fa8f4c6d0f7b03215317",
+      "lobo.c53cea940d336abcf43be7003bfc003b",
+      "lobo.permissions.restrict"
+    ],
+    "name": "serve",
+    "native": [
+      "lobo.native.capability",
+      "lobo.native.listen",
+      "lobo.native.sqlite_capability"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.setup": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.open",
+      "db.read",
+      "db.transaction",
+      "native.authorize"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.schema",
+      "lobo.sql.close",
+      "lobo.sql.open"
+    ],
+    "name": "setup",
+    "native": [
+      "lobo.native.sqlite_capability"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "fulfillment.transaction": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read",
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "fulfillment.change",
+      "lobo.sql.begin",
+      "lobo.sql.commit",
+      "lobo.sql.rollback"
+    ],
+    "name": "transaction",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.0935a528ddd246a79a5f2cd965cced31": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.permissions.allow",
+      "lobo.permissions.one"
+    ],
+    "name": "server_permissions",
+    "native": [],
+    "permission_mentions": [
+      "ClockRead",
+      "Listen"
+    ],
+    "references": []
+  },
+  "lobo.0c1ef938c6325139c192f42ef8b9870a": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "allow",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.292bec26a2e715e93a50f16e1abdca42": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.902d01e286cd89f72ff730d0e625215c"
+    ],
+    "name": "retrying",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.38aa8ce7f12ae34d85c2d13f0fd2e28c": {
+    "actions": [
+      "clock.read",
+      "net.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.transport.receive"
+    ],
+    "name": "receive_request",
+    "native": [
+      "lobo.native.monotonic_ms"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.51fecacad709be4603162cf590b4d26f": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "abi_mask",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.66a2a8e53fd4163a2e038a2fe5b68546": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "none",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.66f68b42c4adeae5acf0b3216b3eb9ce": {
+    "actions": [
+      "clock.read",
+      "net.write"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.transport.send_all"
+    ],
+    "name": "send_response",
+    "native": [
+      "lobo.native.monotonic_ms"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.852b35fdd21c1b3ce25a6ae27fbf6148": {
+    "actions": [
+      "clock.read",
+      "net.accept",
+      "net.close",
+      "net.listen",
+      "net.read",
+      "net.write"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.c53cea940d336abcf43be7003bfc003b",
+      "lobo.http.transport.serve"
+    ],
+    "name": "serve",
+    "native": [
+      "lobo.native.listen"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.886c4b0a3dabfb731412c11d8f6510e9": {
+    "actions": [
+      "native.authorize"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.51fecacad709be4603162cf590b4d26f"
+    ],
+    "name": "restrict_native",
+    "native": [
+      "lobo.native.sqlite_restrict"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.902d01e286cd89f72ff730d0e625215c": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "serving",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.9208dfdc80f89314742515856200df08": {
+    "actions": [
+      "clock.read",
+      "net.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.38aa8ce7f12ae34d85c2d13f0fd2e28c",
+      "lobo.http.server.error_response",
+      "lobo.http.server.parse",
+      "lobo.http.server.wire"
+    ],
+    "name": "prepare_request",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.a066d2d1100c7d222d8c4c9a6891123a": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.0c1ef938c6325139c192f42ef8b9870a",
+      "lobo.66a2a8e53fd4163a2e038a2fe5b68546"
+    ],
+    "name": "one",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.bcae73410f94fbd16a9d5c65c3b8f724": {
+    "actions": [
+      "net.accept"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.292bec26a2e715e93a50f16e1abdca42",
+      "lobo.f56b0cbe0a96c4c9a372ea7f199aac15"
+    ],
+    "name": "next_connection",
+    "native": [
+      "lobo.native.accept"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.bcfd9ba61989fa8f4c6d0f7b03215317": {
+    "actions": [
+      "net.close"
+    ],
+    "callbacks": 0,
+    "calls": [],
+    "name": "finish_connection",
+    "native": [
+      "lobo.native.close_stream"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.c53cea940d336abcf43be7003bfc003b": {
+    "actions": [
+      "net.close"
+    ],
+    "callbacks": 0,
+    "calls": [],
+    "name": "finish_listener",
+    "native": [
+      "lobo.native.close_listener"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.f56b0cbe0a96c4c9a372ea7f199aac15": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "accept_error",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.fac29eae9b9d398b7a2658f35d3bc68c": {
+    "actions": [
+      "native.authorize"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.886c4b0a3dabfb731412c11d8f6510e9",
+      "lobo.sql.error_details"
+    ],
+    "name": "restrict",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.generic.d4d68ac65536c25f9a8bb20c33abde90": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "__lobo_generic_d4d68ac65536c25f9a8bb20c33abde90",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.generic.e0a8dbd7134945c65b425e06c06f5862": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "__lobo_generic_e0a8dbd7134945c65b425e06c06f5862",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.json_document": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "json_document",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.json_string": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.quote_byte"
+    ],
+    "name": "json_string",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.method_not_allowed": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.text_response"
+    ],
+    "name": "method_not_allowed",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.not_found": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.text_response"
+    ],
+    "name": "not_found",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.quote_byte": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "quote_byte",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.read_method": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "read_method",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.error_response": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.json_response",
+      "lobo.http.server.reason",
+      "lobo.json.field",
+      "lobo.json.object"
+    ],
+    "name": "error_response",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.find_byte": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "find_byte",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.header_end": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "header_end",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.header_name": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.lower"
+    ],
+    "name": "header_name",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.host_value": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "host_value",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.json_response": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.json.stringify"
+    ],
+    "name": "json_response",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.length_value": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "length_value",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.line_end": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "line_end",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.lower": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "lower",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.next_header": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.find_byte",
+      "lobo.http.server.header_name",
+      "lobo.http.server.host_value",
+      "lobo.http.server.length_value",
+      "lobo.http.server.line_end",
+      "lobo.http.server.token_range",
+      "lobo.http.server.trim_end",
+      "lobo.http.server.trim_start",
+      "lobo.http.server.visible_value"
+    ],
+    "name": "next_header",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.parse": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.find_byte",
+      "lobo.http.server.header_end",
+      "lobo.http.server.line_end",
+      "lobo.http.server.next_header",
+      "lobo.http.server.token_range"
+    ],
+    "name": "parse",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.reason": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "reason",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.respond": {
+    "actions": [],
+    "callbacks": 1,
+    "calls": [
+      "lobo.http.server.error_response",
+      "lobo.http.server.parse",
+      "lobo.http.server.wire"
+    ],
+    "name": "respond",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.token": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "token",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.token_range": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.token"
+    ],
+    "name": "token_range",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.trim_end": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.whitespace"
+    ],
+    "name": "trim_end",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.trim_start": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.whitespace"
+    ],
+    "name": "trim_start",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.visible_value": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "visible_value",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.whitespace": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "whitespace",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.server.wire": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.reason",
+      "lobo.json.integer_text"
+    ],
+    "name": "wire",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.strip_prefix": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "strip_prefix",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.text_response": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "text_response",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.transport.receive": {
+    "actions": [
+      "clock.read",
+      "net.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.server.header_end"
+    ],
+    "name": "receive",
+    "native": [
+      "lobo.native.monotonic_ms",
+      "lobo.native.read"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.transport.send_all": {
+    "actions": [
+      "clock.read",
+      "net.write"
+    ],
+    "callbacks": 0,
+    "calls": [],
+    "name": "send_all",
+    "native": [
+      "lobo.native.monotonic_ms",
+      "lobo.native.write"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.transport.serve": {
+    "actions": [
+      "clock.read",
+      "net.accept",
+      "net.close",
+      "net.read",
+      "net.write"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.902d01e286cd89f72ff730d0e625215c",
+      "lobo.bcae73410f94fbd16a9d5c65c3b8f724",
+      "lobo.bcfd9ba61989fa8f4c6d0f7b03215317",
+      "lobo.http.transport.serve_one"
+    ],
+    "name": "serve_listener",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.http.transport.serve_one": {
+    "actions": [
+      "clock.read",
+      "net.read",
+      "net.write"
+    ],
+    "callbacks": 1,
+    "calls": [
+      "lobo.66f68b42c4adeae5acf0b3216b3eb9ce",
+      "lobo.9208dfdc80f89314742515856200df08",
+      "lobo.http.server.wire"
+    ],
+    "name": "serve_one",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.append": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "append",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.array": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "array",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.array_tasks": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "array_tasks",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.field": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.json.has_key"
+    ],
+    "name": "field",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.flatten": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "flatten",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.has_key": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "has_key",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.integer_text": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "integer_text",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.is_number": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.json.skip_digits"
+    ],
+    "name": "is_number",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.number_token": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.json.is_number"
+    ],
+    "name": "number_token",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.object": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "object",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.object_tasks": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.json_string",
+      "lobo.json.unique_fields"
+    ],
+    "name": "object_tasks",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.response": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.json_document",
+      "lobo.json.stringify"
+    ],
+    "name": "json_response",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.skip_digits": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "skip_digits",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.stringify": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.http.json_string",
+      "lobo.json.array_tasks",
+      "lobo.json.flatten",
+      "lobo.json.integer_text",
+      "lobo.json.number_token",
+      "lobo.json.object_tasks"
+    ],
+    "name": "stringify",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.json.unique_fields": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.json.has_key"
+    ],
+    "name": "unique_fields",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.abi_mask": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "abi_mask",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.allow": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "allow",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.none": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "none",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.one": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.permissions.allow",
+      "lobo.permissions.none"
+    ],
+    "name": "one",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.permissions.restrict": {
+    "actions": [
+      "native.authorize"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.permissions.abi_mask"
+    ],
+    "name": "restrict",
+    "native": [
+      "lobo.native.restrict_capability"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.begin": {
+    "actions": [
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.bool_result"
+    ],
+    "name": "begin",
+    "native": [
+      "lobo.native.sqlite_begin"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.bind_all": {
+    "actions": [
+      "db.execute"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.bind_all",
+      "lobo.sql.bind_value"
+    ],
+    "name": "bind_all",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.bind_value": {
+    "actions": [
+      "db.execute"
+    ],
+    "callbacks": 0,
+    "calls": [],
+    "name": "bind_value",
+    "native": [
+      "lobo.native.sqlite_bind_bytes",
+      "lobo.native.sqlite_bind_f64",
+      "lobo.native.sqlite_bind_i64",
+      "lobo.native.sqlite_bind_null",
+      "lobo.native.sqlite_bind_text"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.bool_result": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.error_details"
+    ],
+    "name": "bool_result",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.bytes_at": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.cell_at",
+      "lobo.sql.error_details"
+    ],
+    "name": "bytes_at",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.cell_at": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.error_details"
+    ],
+    "name": "cell_at",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.close": {
+    "actions": [
+      "db.close"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.bool_result"
+    ],
+    "name": "close",
+    "native": [
+      "lobo.native.sqlite_close"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.commit": {
+    "actions": [
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.bool_result"
+    ],
+    "name": "commit",
+    "native": [
+      "lobo.native.sqlite_commit"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.decimal_at": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.cell_at",
+      "lobo.sql.error_details"
+    ],
+    "name": "decimal_at",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.error_code": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "error_code",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.error_details": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.error_kind"
+    ],
+    "name": "error_details",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.error_kind": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "error_kind",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.execute": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.bool_result",
+      "lobo.sql.execute_raw"
+    ],
+    "name": "execute",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.execute_raw": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.run_execute"
+    ],
+    "name": "execute_raw",
+    "native": [
+      "lobo.native.sqlite_finalize",
+      "lobo.native.sqlite_prepare"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.expect_columns": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.error_details"
+    ],
+    "name": "expect_columns",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.integer_at": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.cell_at",
+      "lobo.sql.error_details"
+    ],
+    "name": "integer_at",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.no_params": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "no_params",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.open": {
+    "actions": [
+      "db.open"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.error_details"
+    ],
+    "name": "open",
+    "native": [
+      "lobo.native.sqlite_open"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.params1": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.no_params"
+    ],
+    "name": "params1",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.params2": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.params1"
+    ],
+    "name": "params2",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.query": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.error_details",
+      "lobo.sql.query_raw"
+    ],
+    "name": "query",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.query_raw": {
+    "actions": [
+      "db.close",
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.run_query"
+    ],
+    "name": "query_raw",
+    "native": [
+      "lobo.native.sqlite_finalize",
+      "lobo.native.sqlite_prepare"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.read_row": {
+    "actions": [
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.generic.d4d68ac65536c25f9a8bb20c33abde90",
+      "lobo.sql.read_value"
+    ],
+    "name": "read_row",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.read_rows": {
+    "actions": [
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.generic.e0a8dbd7134945c65b425e06c06f5862",
+      "lobo.sql.read_row"
+    ],
+    "name": "read_rows",
+    "native": [
+      "lobo.native.sqlite_step"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.read_value": {
+    "actions": [
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [],
+    "name": "read_value",
+    "native": [
+      "lobo.native.sqlite_column_bytes",
+      "lobo.native.sqlite_column_f64",
+      "lobo.native.sqlite_column_i64",
+      "lobo.native.sqlite_column_text",
+      "lobo.native.sqlite_column_type"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.restrict": {
+    "actions": [
+      "native.authorize"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.error_details"
+    ],
+    "name": "restrict_mask",
+    "native": [
+      "lobo.native.sqlite_restrict"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.rollback": {
+    "actions": [
+      "db.transaction"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.bool_result"
+    ],
+    "name": "rollback",
+    "native": [
+      "lobo.native.sqlite_rollback"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.run_execute": {
+    "actions": [
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.bind_all"
+    ],
+    "name": "run_execute",
+    "native": [
+      "lobo.native.sqlite_column_count",
+      "lobo.native.sqlite_step"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.run_query": {
+    "actions": [
+      "db.execute",
+      "db.read"
+    ],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.bind_all",
+      "lobo.sql.read_rows"
+    ],
+    "name": "run_query",
+    "native": [
+      "lobo.native.sqlite_column_count"
+    ],
+    "permission_mentions": [],
+    "references": []
+  },
+  "lobo.sql.text_at": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [
+      "lobo.sql.cell_at",
+      "lobo.sql.error_details"
+    ],
+    "name": "text_at",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "shop.initial": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "initial",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  },
+  "shop.step": {
+    "actions": [],
+    "callbacks": 0,
+    "calls": [],
+    "name": "step",
+    "native": [],
+    "permission_mentions": [],
+    "references": []
+  }
+}

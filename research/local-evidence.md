@@ -1,5 +1,12 @@
 # Local evidence for the Lobo paper
 
+## Order service validation
+
+Paper local-055 records the [HTTP and SQLite experiment](fulfillment-2026-12-28.md) and
+[run index](../benchmarks/results/2026-12-28-fulfillment.json). Seven of the eight deliberate
+faults leave the proved domain unchanged. The application checks also identified an unseeded
+method advertisement error. The report corrects the prior README validation gap.
+
 ## External verification preview
 
 Paper local-054 adds the [behavior translation assessment](behavioral-verification-2026-12-28.md)

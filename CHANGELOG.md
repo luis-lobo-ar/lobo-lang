@@ -1,5 +1,14 @@
 # Lobo change ledger
 
+## 2026-12-28 — Order fulfillment through HTTP and SQLite
+
+- Exercise the unchanged order model through a [native service](verification/fulfillment/README.md)
+  and an offline explorer. Correct the application's Allow header for POST-only routes. Both optimized
+  builds agree on 30 state/event pairs and expose all eight deliberately broken implementations.
+- Record [decision 0079](decisions/0079-fulfillment-validation.md) and
+  [validation results](research/fulfillment-2026-12-28.md). Move preview links to the
+  [verification index](verification/README.md) to restore the pinned language reference input.
+
 ## 2026-12-28 — Behavioral verification preview
 
 - Introduce [lobo-verify](verification/behavior/README.md) on the experimental branch. External Lean 4
